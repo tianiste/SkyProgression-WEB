@@ -59,6 +59,8 @@ const sectionOf = (w, re) => {
   return w.slice(heads[i].index + heads[i][0].length, next ? next.index : w.length);
 };
 // Set pages: infobox item ids per tab (helmet_id, helmet_id2, ...), museum category, obtaining sub-headings.
+// Obtaining sub-headings that split a recipe by piece or list totals rather than name a way to get the set.
+const NOT_A_METHOD = /^(Helmets?|Chestplates?|Leggings|Boots|Cumulative Materials|Total|Materials|Raw Materials|Equipment)$/i;
 const wikiSets = [];
 const armorByName = new Map();
 for (const i of armor) armorByName.set(i.name, [...(armorByName.get(i.name) ?? []), i.id]);
@@ -82,7 +84,7 @@ for (const p of wikiPages) {
   if (!tabs.size) continue;
   const param = (k) => w.match(new RegExp(`^\\|\\s*${k}\\s*=\\s*(.*?)\\s*$`, "m"))?.[1] ?? null;
   const obtaining = sectionOf(w, /^Obtaining$/);
-  const methods = obtaining ? [...obtaining.matchAll(/^===+\s*(.+?)\s*===+\s*$/gm)].map((m) => m[1]) : [];
+  const methods = obtaining ? [...obtaining.matchAll(/^===+\s*(.+?)\s*===+\s*$/gm)].map((m) => m[1]).filter((h) => !NOT_A_METHOD.test(h)) : [];
   const bonusNames = [...w.matchAll(/^\|\s*(?:full_set_bonus_name|tiered_bonus_name|piece_bonus_name)\s*=\s*(.+?)\s*$/gm)].map((m) => m[1]);
   for (const [n, ids] of tabs) {
     wikiSets.push({
@@ -625,6 +627,18 @@ write("armor-sets.json", { sets, singlePieces: singles });
 write("enchants.json", { enchants });
 write("reforges.json", { reforges });
 write("upgrades.json", upgrades);
+// Also give each use a flat "steps" list (topic as title, text as detail) for readers that want one list per use.
+const stepKind = (r) => (/gem/i.test(r.topic) ? "gems" : r.enchants?.length ? "enchant" : r.reforges?.length ? "reforge" : r.sets?.length ? "sets" : "note");
+for (const [use, u] of Object.entries(curated.uses)) {
+  u.name = use[0].toUpperCase() + use.slice(1);
+  u.steps = u.recommendations.map((r) => ({
+    kind: stepKind(r),
+    title: r.topic,
+    detail: r.order ? `${r.text} Order: ${r.order.join(" → ")}.` : r.text,
+    items: r.items ?? [],
+    sources: r.sources.map((x) => ({ label: `Hypixel SkyBlock Wiki: ${x.page}${x.section ? ` (${x.section})` : ""}`, url: x.url })),
+  }));
+}
 write("use-cases.json", curated);
 
 const pieces = sets.reduce((n, s) => n + s.pieces.length, 0);

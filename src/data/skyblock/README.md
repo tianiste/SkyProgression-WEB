@@ -10,7 +10,7 @@ by hand (except through `scripts/skyblock/use-cases.curated.json`, see below).
 | `enchants.json` | Armor enchantments: slots, max level, enchanting-table max, conflicts, per-level effect, where each level comes from, Bazaar levels | 41 (9 ultimate) |
 | `reforges.json` | Armor reforges: basic (Blacksmith) and stone, stats per rarity, stone item, apply cost, ability text | 35 (9 basic, 26 stone) |
 | `upgrades.json` | Recombobulator, Hot/Fuming Potato Books, Art of Peace, Master Stars, essence-star rules, gemstone stats and slot types | 9 items + rules |
-| `use-cases.json` | Paraphrased, cited advice per use (dungeons by class, combat, fishing, farming, foraging, mining) and per-set notes | 6 uses, 16 set notes |
+| `use-cases.json` | Paraphrased, cited advice per use (dungeons by class, combat, fishing, farming, foraging, mining) as `recommendations` (with linked set, enchantment, reforge and item ids) and the same as a flat `steps` list per use, plus per-set notes | 6 uses, 16 set notes |
 
 Every file starts with `meta` (generation date, the Hypixel items `lastUpdated` date, the NEU commit, source URLs and
 licenses).
