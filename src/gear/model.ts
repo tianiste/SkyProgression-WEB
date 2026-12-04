@@ -37,6 +37,8 @@ export interface ArmorSet {
   sources: Source[];
   /** Item shown for the set: the chestplate, else the first piece. */
   icon?: string;
+  /** A piece that belongs to no set (Warden Helmet), compared as a one-piece entry. */
+  single?: boolean;
 }
 /** One cited piece of advice: what to apply, in the source's order where it gives one. */
 export interface Step {
@@ -212,6 +214,45 @@ function armorSet(x: unknown): ArmorSet | undefined {
   };
 }
 
+/** Variants that share a name with another single piece, told apart by their id. */
+const VARIANT: [RegExp, string][] = [
+  [/^STARRED_/, "starred"],
+  [/_CELEBRATION$/, "celebration"],
+  [/_2$/, "2"],
+];
+
+/** A single piece (singlePieces[] in armor-sets.json) as a one-piece entry: same reader, one piece, no set bonus. */
+function singlePiece(x: unknown): ArmorSet | undefined {
+  const o = obj(x);
+  const p = piece(o, 0);
+  if (!p) return undefined;
+  const tag = VARIANT.find(([re]) => re.test(p.id))?.[1];
+  const name = tag ? `${p.name} (${tag})` : p.name;
+  const bonus = list(o.bonuses)
+    .map((b) => ({ name: str(obj(b).name), kind: str(obj(b).kind), text: str(first(obj(b), "text", "description")) ?? "" }))
+    .filter((b) => b.text || b.name);
+  const obtain = list(o.obtain)
+    .map((v) => str(v) ?? str(obj(v).method))
+    .filter((v): v is string => !!v)
+    .map(titleCase);
+  return {
+    id: p.id,
+    name,
+    full: name,
+    rarity: p.rarity,
+    uses: o.dungeon === true ? ["dungeons"] : [],
+    pieces: [p],
+    stats: p.stats,
+    bonus,
+    stars: starsText([p]),
+    gemSlots: gemText([p]),
+    obtain: [...new Set(obtain)],
+    sources: sources(o.sources),
+    icon: p.id,
+    single: true,
+  };
+}
+
 /** The full set's stats from its pieces, only when every piece's stats are known. */
 function sumStats(pieces: Piece[]): Stats | null {
   if (pieces.length === 0 || pieces.some((p) => !p.stats)) return null;
@@ -264,8 +305,10 @@ export function readGear(armor: unknown, uses: unknown, enchants?: unknown): Gea
     if (id) names.set(id, str(obj(e).name) ?? titleCase(id));
   }
   const enchantName = (id: string) => names.get(id) ?? titleCase(id.replace(/^ultimate_/, ""));
-  const sets = entries(armor, "sets")
-    .map(([v]) => armorSet(v))
+  const sets = [
+    ...entries(armor, "sets").map(([v]) => armorSet(v)),
+    ...list(obj(armor).singlePieces).map(singlePiece),
+  ]
     .filter((s): s is ArmorSet => !!s)
     .sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
   const useList = entries(uses, "uses")

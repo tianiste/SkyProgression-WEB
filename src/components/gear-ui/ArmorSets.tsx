@@ -97,9 +97,13 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
   );
   const useName = (id: string) => data.uses.find((u) => u.id === id)?.name ?? titleCase(id);
   const q = query.trim().toLowerCase();
+  // Single pieces (Warden Helmet) show under their own filter, and in any search.
   const shown = data.sets.filter(
-    (s) => (filter === "all" || s.uses.includes(filter)) && (!q || s.name.toLowerCase().includes(q) || s.full.toLowerCase().includes(q) || s.pieces.some((p) => p.name.toLowerCase().includes(q))),
+    (s) =>
+      (filter === "single" ? s.single : (filter === "all" || s.uses.includes(filter)) && (!s.single || !!q)) &&
+      (!q || s.name.toLowerCase().includes(q) || s.full.toLowerCase().includes(q) || s.pieces.some((p) => p.name.toLowerCase().includes(q))),
   );
+  const hasSingles = data.sets.some((s) => s.single);
   const sets = picked.map((id) => byId.get(id)).filter((s): s is ArmorSet => !!s);
 
   if (data.sets.length === 0) return <p>No armor data yet.</p>;
@@ -113,10 +117,10 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
           </h2>
           <div className="flex flex-wrap items-center gap-2">
             <Input id="gr-search" type="search" placeholder="Search" aria-label="Search sets" value={query} onInput={(e) => setQuery((e.target as HTMLInputElement).value)} className="w-full sm:w-56" />
-            <Choice label="Filter by use" value={filter} options={[["all", "All"], ...useIds.map((u): [string, string] => [u, useName(u)])]} onPick={setFilter} />
+            <Choice label="Filter by use" value={filter} options={[["all", "All sets"], ...useIds.map((u): [string, string] => [u, useName(u)]), ...(hasSingles ? [["single", "Single pieces"] as [string, string]] : [])]} onPick={setFilter} />
           </div>
           <p className="flex min-h-8 items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
-            {shown.length} sets · {picked.length}/{MAX} picked
+            {shown.length} {(filter === "single" ? "piece" : q ? "result" : "set") + (shown.length === 1 ? "" : "s")} · {picked.length}/{MAX} picked
             {picked.length > 0 && (
               <Button variant="link" size="sm" className="px-2" onClick={() => update([])}>
                 Clear
@@ -234,6 +238,12 @@ function Compare(props: {
 }) {
   const { sets, icons, remove, useName } = props;
   const [tab, setTab] = useState<Tab>("set");
+  // A single piece is compared on its own slot's tab: a helmet against a set's helmet, not its full-set total.
+  const singleSlots = [...new Set(sets.filter((s) => s.single).map((s) => s.pieces[0]?.slot))];
+  const slotKey = singleSlots.join();
+  useEffect(() => {
+    if (singleSlots.length === 1 && SLOTS.includes(singleSlots[0] as never)) setTab(singleSlots[0] as Tab);
+  }, [slotKey]);
   const [diffs, setDiffs] = useState(true);
   const [baseId, setBaseId] = useState("");
   const base = sets.find((s) => s.id === baseId) ?? sets[0];
