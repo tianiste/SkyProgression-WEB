@@ -115,7 +115,7 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
       </section>
 
       {sets.length > 0 && <Compare sets={sets} icons={icons} remove={(id) => update(picked.filter((p) => p !== id))} />}
-      {sets.length > 0 && <Progression sets={sets} uses={data.uses} useIds={useIds} useName={useName} use={use} setUse={(u) => update(picked, u)} icons={icons} />}
+      {sets.length > 0 && <Progression sets={sets} uses={data.uses} setNotes={data.setNotes} useIds={useIds} useName={useName} use={use} setUse={(u) => update(picked, u)} icons={icons} />}
     </div>
   );
 }
@@ -274,57 +274,84 @@ function Sources({ list }: { list: { label: string; url?: string }[] }) {
   );
 }
 
-function Progression(props: { sets: ArmorSet[]; uses: UseCase[]; useIds: string[]; useName: (id: string) => string; use: string; setUse: (u: string) => void; icons: IconTable }) {
+function Progression(props: { sets: ArmorSet[]; uses: UseCase[]; setNotes: Record<string, Step[]>; useIds: string[]; useName: (id: string) => string; use: string; setUse: (u: string) => void; icons: IconTable }) {
   const { sets, uses, useIds, useName, icons } = props;
   const [focus, setFocus] = useState(sets[0].id);
   const set = sets.find((s) => s.id === focus) ?? sets[0];
   const use = props.use || set.uses.find((u) => uses.some((x) => x.id === u)) || uses[0]?.id || "";
   const advice = uses.find((u) => u.id === use);
-  const steps: Step[] = advice ? (advice.sets[set.id] ?? advice.steps).filter((st) => applies(st, set)) : [];
+  // Notes on this set first, then advice that names it, then general advice, then advice about other sets.
+  const rank = (st: Step) => (st.sets.length === 0 ? 1 : st.sets.includes(set.id) ? 0 : 2);
+  const steps = [...(props.setNotes[set.id] ?? []), ...[...(advice?.steps ?? [])].sort((a, b) => rank(a) - rank(b))];
 
   return (
     <section class="gr-progress" aria-labelledby="gr-progress">
-      <h2 id="gr-progress">Upgrade order</h2>
+      <h2 id="gr-progress">Upgrades</h2>
       {sets.length > 1 && <Choice label="Set" value={set.id} options={sets.map((s) => [s.id, s.name])} onPick={setFocus} />}
       {uses.length > 0 && <Choice label="Use" value={use} options={useIds.filter((u) => uses.some((x) => x.id === u)).map((u) => [u, useName(u)])} onPick={props.setUse} />}
       {steps.length > 0 ? (
         <ol class="gr-steps">
           {steps.map((st) => (
             <li>
-              <span class="gr-step-items">
-                {st.items.filter((i) => icons[i]).slice(0, 3).map((i) => (
-                  <Item id={i} icons={icons} size={16} />
-                ))}
-              </span>
-              <span>
-                <b>{st.title}</b>
-                {st.detail && <span class="muted"> {st.detail}</span>}
-                {st.sources.length > 0 && (
-                  <span class="small muted gr-src">
-                    {" "}
-                    <Sources list={st.sources} />
-                  </span>
+              <div class="gr-step">
+                <p class="gr-step-title">
+                  <b>{st.title}</b>
+                  {st.sets.includes(set.id) && st.title !== "For this set" && <span class="tag max">Names this set</span>}
+                </p>
+                {st.order.length > 0 ? (
+                  <p class="gr-order">
+                    {st.order.map((o, i) => (
+                      <>
+                        {i > 0 && <span aria-hidden="true"> → </span>}
+                        <span class="chip">{o}</span>
+                      </>
+                    ))}
+                  </p>
+                ) : (
+                  st.reforges.length > 0 && <Chips label="Reforge" list={st.reforges} />
                 )}
-              </span>
+                {st.enchants.length > 0 && <Chips label="Enchant" list={st.enchants} />}
+                {st.items.length > 0 && (
+                  <p class="gr-chips">
+                    {st.items.map((i) => (
+                      <span class="chip gr-item">
+                        {icons[i] && <Item id={i} icons={icons} size={16} />}
+                        {titleCase(i.replace(/_3000$/, ""))}
+                      </span>
+                    ))}
+                  </p>
+                )}
+                {/* The text sits behind "Details" when chips already say what to apply. */}
+                {st.text && st.order.length + st.reforges.length + st.enchants.length + st.items.length === 0 && <p class="gr-step-text">{st.text}</p>}
+                {st.text && st.order.length + st.reforges.length + st.enchants.length + st.items.length > 0 && (
+                  <details>
+                    <summary>Details</summary>
+                    <p>{st.text}</p>
+                  </details>
+                )}
+                {st.sources.length > 0 && (
+                  <p class="small muted">
+                    <Sources list={st.sources} />
+                  </p>
+                )}
+              </div>
             </li>
           ))}
         </ol>
       ) : (
-        <p class="muted">{use ? `No advice for ${useName(use).toLowerCase()} yet.` : "No upgrade advice yet."}</p>
-      )}
-      {advice && advice.sources.length > 0 && (
-        <p class="small muted">
-          From <Sources list={advice.sources} />.
-        </p>
+        <p class="muted">{use ? `No cited advice for ${useName(use).toLowerCase()} yet.` : "No cited advice yet."}</p>
       )}
     </section>
   );
 }
 
-/** Steps for gems or stars only show for sets that have gem slots or can be starred. */
-function applies(st: Step, s: ArmorSet) {
-  if (/gem/.test(st.kind)) return s.gemSlots.length > 0;
-  if (/star|essence/.test(st.kind)) return !!s.stars;
-  return true;
+function Chips({ label, list }: { label: string; list: string[] }) {
+  return (
+    <p class="gr-chips">
+      <span class="muted small">{label}</span>
+      {list.map((x) => (
+        <span class="chip">{x}</span>
+      ))}
+    </p>
+  );
 }
-

@@ -274,23 +274,75 @@
   list-style: none;
   counter-reset: step;
 }
-.gr-steps li {
+.gr-steps > li {
   counter-increment: step;
   display: grid;
-  grid-template-columns: 2rem auto minmax(0, 1fr);
+  grid-template-columns: 2rem minmax(0, 1fr);
   gap: 0.6rem;
-  align-items: center;
-  padding: 0.5rem 0;
+  padding: 0.75rem 0;
   border-bottom: 1px solid var(--line);
 }
-.gr-steps li::before {
+.gr-steps > li::before {
   content: counter(step);
   font-family: var(--font-pixel);
   font-size: var(--step-1);
+  line-height: 1.2;
   color: var(--accent);
   text-align: right;
 }
-.gr-step-items {
+.gr-step {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.gr-step-title {
   display: flex;
-  gap: 2px;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  align-items: center;
+}
+.gr-chips,
+.gr-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+  font-size: var(--step--1);
+}
+.gr-order > span[aria-hidden] {
+  color: var(--muted);
+}
+.gr .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.gr-item {
+  padding-left: 0.15rem !important;
+}
+.gr-item .slot {
+  padding: 2px;
+}
+.gr-step details {
+  font-size: var(--step--1);
+}
+.gr-step summary {
+  cursor: pointer;
+  color: var(--accent);
+  width: max-content;
+  min-height: 1.75rem;
+}
+.gr-step details p {
+  margin-top: 0.25rem;
+  max-width: var(--measure);
+  color: var(--muted);
+}
+.gr-step-text {
+  font-size: var(--step--1);
+  max-width: var(--measure);
+  color: var(--muted);
 }

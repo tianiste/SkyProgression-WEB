@@ -36,24 +36,29 @@ export interface ArmorSet {
   /** Item shown for the set: the chestplate, else the first piece. */
   icon?: string;
 }
+/** One cited piece of advice: what to apply, in the source's order where it gives one. */
 export interface Step {
-  kind: string;
   title: string;
-  detail?: string;
+  text?: string;
+  /** Early-to-late order the source gives, e.g. reforges. */
+  order: string[];
+  enchants: string[];
+  reforges: string[];
   items: string[];
+  /** Sets the advice names; it is listed first for those. */
+  sets: string[];
   sources: Source[];
 }
 export interface UseCase {
   id: string;
   name: string;
   steps: Step[];
-  /** Advice for one set for this use, replacing the general steps. */
-  sets: Record<string, Step[]>;
-  sources: Source[];
 }
 export interface GearData {
   sets: ArmorSet[];
   uses: UseCase[];
+  /** Advice for one set, whatever the use. */
+  setNotes: Record<string, Step[]>;
 }
 
 export const SLOTS = ["helmet", "chestplate", "leggings", "boots"] as const;
@@ -109,7 +114,8 @@ function sources(x: unknown): Source[] {
       if (typeof v === "string") return /^https?:/.test(v) ? { label: new URL(v).hostname.replace(/^www\./, ""), url: v } : { label: v };
       const o = obj(v);
       const url = str(first(o, "url", "href", "link"));
-      const label = str(first(o, "label", "name", "title", "source")) ?? (url ? new URL(url).hostname.replace(/^www\./, "") : undefined);
+      const page = str(first(o, "page", "source"))?.replace(/^Tutorials?\//, "");
+      const label = (page && `Wiki: ${page}`) ?? str(first(o, "label", "name", "title")) ?? (url ? new URL(url).hostname.replace(/^www\./, "") : undefined);
       return label ? { label, url } : undefined;
     })
     .filter((s): s is Source => !!s);
@@ -210,34 +216,32 @@ function sumStats(pieces: Piece[]): Stats | null {
   return out;
 }
 
-function step(x: unknown): Step | undefined {
-  if (typeof x === "string") return { kind: "note", title: x, items: [], sources: [] };
+/** A recommendation ({ topic, text, order, enchants, enchantNames, reforges, items, sets, sources }) or a flat step. */
+function step(x: unknown, enchantName: (id: string) => string): Step | undefined {
+  if (typeof x === "string") return { title: x, order: [], enchants: [], reforges: [], items: [], sets: [], sources: [] };
   const o = obj(x);
-  const title = str(first(o, "title", "label", "name", "text"));
+  const title = str(first(o, "topic", "title", "label", "name"));
   if (!title) return undefined;
   return {
-    kind: (str(first(o, "kind", "type")) ?? "note").toLowerCase(),
     title,
-    detail: str(first(o, "detail", "note", "description")),
-    items: strs(first(o, "items", "item", "itemIds")),
+    text: str(first(o, "text", "detail", "description")),
+    order: strs(o.order),
+    enchants: [...strs(o.enchants).map(enchantName), ...strs(o.enchantNames)],
+    reforges: strs(o.reforges),
+    items: strs(first(o, "items", "item")),
+    sets: strs(o.sets),
     sources: sources(first(o, "sources", "source")),
   };
 }
-const steps = (x: unknown) => list(x).map(step).filter((s): s is Step => !!s);
 
-function useCase(x: unknown, key?: string): UseCase | undefined {
+function useCase(x: unknown, key: string | undefined, enchantName: (id: string) => string): UseCase | undefined {
   const o = obj(x);
   const id = (str(o.id) ?? key)?.toLowerCase();
   if (!id) return undefined;
-  const sets: Record<string, Step[]> = {};
-  for (const [k, v] of Object.entries(obj(first(o, "sets", "perSet")))) sets[k] = steps(Array.isArray(v) ? v : first(obj(v), "steps", "order"));
-  return {
-    id,
-    name: str(o.name) ?? titleCase(id),
-    steps: steps(first(o, "steps", "order", "upgradeOrder")),
-    sets,
-    sources: sources(o.sources),
-  };
+  const steps = list(first(o, "recommendations", "steps"))
+    .map((v) => step(v, enchantName))
+    .filter((v): v is Step => !!v);
+  return { id, name: str(o.name) ?? titleCase(id), steps };
 }
 
 /** Accepts an array, an object keyed by id, or either wrapped in { sets } / { uses }. */
@@ -249,14 +253,29 @@ function entries(x: unknown, wrap: string): [unknown, string | undefined][] {
     .map(([k, v]) => [{ id: k, ...obj(v) }, k]);
 }
 
-export function readGear(armor: unknown, uses: unknown): GearData {
+export function readGear(armor: unknown, uses: unknown, enchants?: unknown): GearData {
+  const names = new Map<string, string>();
+  for (const [e] of entries(enchants, "enchants")) {
+    const id = str(obj(e).id);
+    if (id) names.set(id, str(obj(e).name) ?? titleCase(id));
+  }
+  const enchantName = (id: string) => names.get(id) ?? titleCase(id.replace(/^ultimate_/, ""));
   const sets = entries(armor, "sets")
     .map(([v]) => armorSet(v))
     .filter((s): s is ArmorSet => !!s)
     .sort((a, b) => a.name.localeCompare(b.name));
   const useList = entries(uses, "uses")
-    .map(([v, k]) => useCase(v, k))
-    .filter((u): u is UseCase => !!u)
-    .sort((a, b) => (USES.indexOf(a.id as never) + 99) % 99 - (USES.indexOf(b.id as never) + 99) % 99);
-  return { sets, uses: useList };
+    .map(([v, k]) => useCase(v, k, enchantName))
+    .filter((u): u is UseCase => u !== undefined && u.steps.length > 0)
+    .sort((a, b) => ((USES.indexOf(a.id as never) + 99) % 99) - ((USES.indexOf(b.id as never) + 99) % 99));
+  const setNotes: Record<string, Step[]> = {};
+  for (const n of list(obj(uses).setNotes)) {
+    const o = obj(n);
+    const set = str(o.set);
+    const text = str(o.text);
+    if (!set || !text) continue;
+    const src = sources([{ source: o.source, url: o.url }]);
+    (setNotes[set] ??= []).push({ title: "For this set", text, order: [], enchants: [], reforges: strs(o.reforges), items: [], sets: [set], sources: src });
+  }
+  return { sets, uses: useList, setNotes };
 }
