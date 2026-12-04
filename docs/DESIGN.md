@@ -74,5 +74,12 @@ read as parent and child. Each is a real link, so a skill can be shared and work
 - **Fast and accessible.** Static HTML, one font file, JavaScript only for the theme button, the skill tabs, the guide filter and the
   player lookup island (loaded when the browser is idle; it fetches the guide's requirements only on lookup).
   Visible focus, AA contrast in both themes, no information only on hover.
+- **The armor sets page uses shadcn/ui.** `/gear/` is the one React island (`src/components/gear-ui`: shadcn's Radix
+  card, toggle, toggle group, badge, tabs, table, tooltip, input and button). React loads only on that page;
+  `@astrojs/react` takes `gear-ui/**` and Preact the rest. Preact's compat layer was tried first and dropped because
+  Radix's tooltip never opened on it. Tailwind lives in `src/styles/gear-ui.css`, imported only by that page, with no
+  preflight and utilities generated only from `gear-ui`, so the rest of the site is untouched. shadcn's colour
+  variables map to the site tokens under `.gr-ui`, so both themes and the theme button still apply. Set names are the
+  short ones (`short` in the data); the official name is in a tooltip and in search.
 - **Icons carry meaning, text stays.** Item icons (FurfSky Reborn first, then Hypixel's own art, Minecraft blocks, then our pixel glyphs) sit
   next to their names, at whole-number scales. Stat symbols use the Hypixel stat colours.
