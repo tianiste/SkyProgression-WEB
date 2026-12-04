@@ -12,13 +12,26 @@
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.1",
+    "@astrojs/react": "^7.1.9",
     "astro": "^7.4.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.87.0",
     "preact": "^11.1.0",
-    "skinview3d": "3.4.2"
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "skinview3d": "3.4.2",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "pngjs": "^7.0.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   }
 }

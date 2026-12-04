@@ -1,0 +1,79 @@
+/*
+ * Tailwind and the shadcn/ui theme, for the armor sets page only (imported by src/pages/gear.astro).
+ * No preflight, so global.css keeps styling the rest of the page; utilities are generated only for the gear UI files.
+ * Nothing is in a cascade layer: global.css is unlayered and would beat any layered utility. The scoped reset below
+ * comes first, so utilities after it win.
+ * shadcn's colour variables are mapped to the site tokens under .gr-ui, so both themes follow the site switch.
+ */
+@import "tailwindcss/theme.css";
+@source "../components/gear-ui";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-card: var(--ui-card);
+  --color-card-foreground: var(--ui-foreground);
+  --color-popover: var(--ui-popover);
+  --color-popover-foreground: var(--ui-popover-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-foreground: var(--ui-foreground);
+  --color-muted: var(--ui-secondary);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-accent: var(--ui-secondary);
+  --color-accent-foreground: var(--ui-foreground);
+  --color-destructive: var(--core);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-border);
+  --color-ring: var(--ui-ring);
+  --color-xp: var(--xp);
+  --color-gold: var(--gold);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-text);
+}
+
+.gr-ui {
+  --ui-background: var(--bg);
+  --ui-foreground: var(--text);
+  --ui-card: var(--surface);
+  --ui-popover: var(--text);
+  --ui-popover-foreground: var(--bg);
+  --ui-primary: var(--accent);
+  --ui-primary-foreground: var(--accent-ink);
+  --ui-secondary: var(--surface-2);
+  --ui-muted-foreground: var(--muted);
+  --ui-border: var(--line);
+  --ui-ring: var(--accent);
+}
+
+/* The parts of Tailwind's preflight the components rely on, scoped to the gear UI. */
+.gr-ui *,
+.gr-ui ::before,
+.gr-ui ::after {
+  box-sizing: border-box;
+  border: 0 solid var(--ui-border);
+}
+.gr-ui button,
+.gr-ui input {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+}
+.gr-ui :where(h2, h3, p, ol, ul, dl, dd, figure) {
+  margin: 0;
+}
+.gr-ui :where(ol, ul) {
+  list-style: none;
+  padding: 0;
+}
+.gr-ui table {
+  border-collapse: collapse;
+}
+
+@tailwind utilities source(none);
