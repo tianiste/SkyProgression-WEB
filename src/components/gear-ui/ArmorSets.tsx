@@ -4,6 +4,7 @@
  * shadcn/ui components (React source, run on Preact through preact/compat; see docs/DESIGN.md).
  */
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { XIcon } from "lucide-react";
 import type { ArmorSet, GearData, Step, UseCase } from "@/gear/model";
 import { SLOTS, USES, titleCase } from "@/gear/model";
@@ -162,6 +163,8 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
             icons={icons}
             open={open}
             onOpenChange={show}
+            clear={() => update([])}
+            useName={useName}
             remove={(id) => {
               const rest = picked.filter((p) => p !== id);
               update(rest, use, rest.length > 0 && open);
@@ -193,131 +196,235 @@ function StatLabel({ k }: { k: string }) {
   );
 }
 
-const SLOT_ORDER = new Map<string, number>(SLOTS.map((sl, i) => [sl, i]));
 
-/** The comparison in a dialog: one row per stat that at least one picked set has, one column per set. */
-function Compare({ sets, icons, open, onOpenChange, remove }: { sets: ArmorSet[]; icons: IconTable; open: boolean; onOpenChange: (o: boolean) => void; remove: (id: string) => void }) {
-  const [perPiece, setPerPiece] = useState(false);
+type Tab = "set" | (typeof SLOTS)[number];
+
+/** Short text with a "more" button when it runs past two lines' worth. */
+function Short({ children, long }: { children: ReactNode; long: boolean }) {
+  const [more, setMore] = useState(false);
+  if (!long) return <>{children}</>;
+  return (
+    <>
+      <span className={more ? undefined : "line-clamp-2"}>{children}</span>
+      <Button variant="link" size="sm" className="h-auto p-0 text-xs" aria-expanded={more} onClick={() => setMore(!more)}>
+        {more ? "less" : "more"}
+      </Button>
+    </>
+  );
+}
+
+/**
+ * The comparison in a dialog: a column per set (empty slots up to four), one row per stat at least one set has, each
+ * with Hypixel's symbol and colour, differences against a chosen baseline set, then the set's other facts.
+ */
+function Compare(props: {
+  sets: ArmorSet[];
+  icons: IconTable;
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  remove: (id: string) => void;
+  clear: () => void;
+  useName: (id: string) => string;
+}) {
+  const { sets, icons, remove, useName } = props;
+  const [tab, setTab] = useState<Tab>("set");
+  const [diffs, setDiffs] = useState(true);
+  const [baseId, setBaseId] = useState("");
+  const base = sets.find((s) => s.id === baseId) ?? sets[0];
+  const statsOf = (s: ArmorSet) => (tab === "set" ? s.stats : (s.pieces.find((p) => p.slot === tab)?.stats ?? null));
+  const all = sets.map(statsOf);
   const order = Object.keys(STAT_LABEL);
-  const keys = [...new Set(sets.flatMap((s) => (s.stats ? Object.keys(s.stats) : [])))]
-    .filter((k) => sets.some((s) => (s.stats?.[k] ?? 0) !== 0))
+  const keys = [...new Set(all.flatMap((st) => (st ? Object.keys(st) : [])))]
+    .filter((k) => all.some((st) => (st?.[k] ?? 0) !== 0))
     .sort((a, b) => ((order.indexOf(a) + 999) % 999) - ((order.indexOf(b) + 999) % 999) || a.localeCompare(b));
   // A set with known stats but no entry for a stat has 0 of it; unknown stats stay null.
-  const value = (s: ArmorSet, k: string) => (s.stats ? (s.stats[k] ?? 0) : null);
-  const best = (k: string) => {
-    const vals = sets.map((s) => value(s, k)).filter((v): v is number => v !== null);
-    const top = Math.max(...vals);
-    return vals.length > 1 && vals.some((v) => v !== top) ? top : null;
-  };
+  const value = (i: number, k: string) => (all[i] ? (all[i]![k] ?? 0) : null);
+  const bi = sets.indexOf(base);
   const num = (k: string, v: number) => `${fmt(v)}${STAT_ICON[k]?.pct ? "%" : ""}`;
-  const pieces = (s: ArmorSet) => [...s.pieces].sort((a, b) => (SLOT_ORDER.get(a.slot) ?? 9) - (SLOT_ORDER.get(b.slot) ?? 9));
-  // Identical bonuses (Witherborn on every Wither set) are listed once, with the sets that have them.
-  const bonuses: { names: string[]; name?: string; text: string }[] = [];
-  for (const s of sets)
-    for (const b of s.bonus) {
-      const same = bonuses.find((x) => x.name === b.name && x.text === b.text);
-      if (same) same.names.push(s.name);
-      else bonuses.push({ names: [s.name], name: b.name, text: b.text });
-    }
-  const noBonus = sets.filter((s) => s.bonus.length === 0).map((s) => s.name);
-  const pad = "px-2 py-1.5 sm:px-3";
+  const tabs: [Tab, string][] = [["set", "Full set"], ...SLOTS.filter((sl) => sets.some((s) => s.pieces.some((p) => p.slot === sl))).map((sl): [Tab, string] => [sl, titleCase(sl)])];
+  const empty = MAX - sets.length;
+  const pad = "px-2 py-2 sm:px-3";
+  const colW = "min-w-[7.5rem] sm:min-w-[9rem]";
+
+  type Row = { label: ReactNode; key: string; cell: (s: ArmorSet, i: number) => ReactNode };
+  const facts: Row[] = [
+    {
+      key: "bonus",
+      label: "Set bonus",
+      cell: (s) =>
+        s.bonus.length
+          ? s.bonus.map((b, n) => (
+              <p key={n}>
+                <Short long={(b.name?.length ?? 0) + b.text.length > 70}>
+                  {b.name && <b>{b.name}: </b>}
+                  {b.text}
+                </Short>
+              </p>
+            ))
+          : muted("None"),
+    },
+    { key: "stars", label: "Stars", cell: (s) => s.stars ?? muted("None") },
+    { key: "gems", label: "Gem slots", cell: (s) => (s.gemSlots.length ? s.gemSlots.map((g) => <p key={g}>{g}</p>) : muted("None")) },
+    { key: "get", label: "How to get", cell: (s) => (s.obtain.length ? <Short long={s.obtain.join(" ").length > 60}>{s.obtain.join("; ")}</Short> : muted("?")) },
+    { key: "src", label: "Sources", cell: (s) => <Sources list={s.sources} /> },
+  ];
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent
         aria-describedby={undefined}
-        className="inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:max-h-[calc(100dvh-4rem)] sm:w-[min(52rem,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border"
+        className="inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:max-h-[calc(100dvh-4rem)] sm:w-[min(60rem,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border"
       >
-        <div className="flex flex-wrap items-center gap-3 border-b py-3 pr-14 pl-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b py-3 pr-14 pl-4">
           <DialogTitle>Compare</DialogTitle>
-          <Toggle variant="outline" size="sm" pressed={perPiece} onPressedChange={setPerPiece} className="px-2.5 data-[state=on]:border-primary">
-            Per piece
-          </Toggle>
+          <span className="text-sm text-muted-foreground tabular-nums">
+            {sets.length}/{MAX} picked
+          </span>
+          <span className="ml-auto flex items-center gap-1">
+            <Toggle variant="outline" size="sm" pressed={diffs} onPressedChange={setDiffs} className="px-2.5 data-[state=on]:border-primary">
+              Show diffs
+            </Toggle>
+            <Button variant="ghost" size="sm" onClick={props.clear}>
+              Clear
+            </Button>
+          </span>
         </div>
-        <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3">
+          <Choice label="Stats for" value={tab} options={tabs} onPick={(v) => setTab(v as Tab)} />
+          <span className="text-xs text-muted-foreground">
+            <span className="text-xp" aria-hidden="true">▲</span> Highest stat in row
+          </span>
+        </div>
+        <div className="mt-3 min-h-0 flex-1 overflow-auto overscroll-contain border-t">
           <table className="w-full border-separate border-spacing-0 text-sm">
             <thead>
               <tr>
-                <th className="sticky top-0 left-0 z-20 border-b bg-card">
-                  <span className="visually-hidden">Stat</span>
+                <th className="sticky top-0 left-0 z-20 border-b bg-card pl-4 text-left align-bottom text-xs font-normal text-muted-foreground">
+                  <span className={pad}>{tab === "set" ? "Full set" : titleCase(tab)}</span>
                 </th>
                 {sets.map((s) => (
-                  <th key={s.id} scope="col" className={cn("sticky top-0 z-10 min-w-[5.5rem] border-b bg-card text-right align-bottom font-normal", pad)}>
-                    <span className="flex flex-col items-end gap-1">
-                      <span className="flex items-center gap-0.5">
-                        <Button variant="ghost" size="icon" className="size-8 text-muted-foreground" aria-label={`Remove ${s.name}`} onClick={() => remove(s.id)}>
-                          <XIcon />
-                        </Button>
-                        <Item id={s.icon} icons={icons} />
-                      </span>
+                  <th key={s.id} scope="col" className={cn("sticky top-0 z-10 border-b bg-card text-left align-top font-normal", pad, colW)}>
+                    <span className="flex flex-col items-start gap-1">
+                      <Item id={s.icon} icons={icons} />
                       <span className="leading-tight font-semibold" style={{ color: rarityColor(s.rarity) }} title={s.full !== s.name ? s.full : undefined}>
                         {s.name}
                         {s.full !== s.name && <span className="visually-hidden"> ({s.full})</span>}
                       </span>
+                      <span className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
+                        {s.rarity && (
+                          <Badge variant="outline" className="px-1 py-0 text-[0.6875rem]" style={{ color: rarityColor(s.rarity) }}>
+                            {titleCase(s.rarity)}
+                          </Badge>
+                        )}
+                        {s.uses.map(useName).join(" · ")}
+                      </span>
+                      <span className="flex flex-wrap items-center gap-1">
+                        {sets.length > 1 &&
+                          (s === base ? (
+                            <Badge variant="outline" className="border-primary text-primary">
+                              Baseline
+                            </Badge>
+                          ) : (
+                            <Button variant="outline" size="sm" className="h-6 px-1.5 text-xs" onClick={() => setBaseId(s.id)}>
+                              Set baseline
+                            </Button>
+                          ))}
+                        <Button variant="ghost" size="sm" className="h-6 px-1.5 text-xs" onClick={() => remove(s.id)}>
+                          Remove<span className="visually-hidden"> {s.name}</span>
+                        </Button>
+                      </span>
                     </span>
+                  </th>
+                ))}
+                {Array.from({ length: empty }, (_, n) => (
+                  <th key={`e${n}`} className={cn("sticky top-0 z-10 hidden border-b bg-card text-left align-top font-normal sm:table-cell", pad, colW)}>
+                    <Button variant="outline" size="sm" className="h-auto w-full flex-col items-start gap-0.5 border-dashed py-2" onClick={() => props.onOpenChange(false)}>
+                      Pick armor set
+                      <span className="text-xs text-muted-foreground">
+                        Slot {sets.length + n + 1} of {MAX}
+                      </span>
+                    </Button>
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="[&_td]:border-b [&_th]:border-b">
               {keys.map((k) => {
-                const b = best(k);
+                const vals = sets.map((_, i) => value(i, k));
+                const known = vals.filter((v): v is number => v !== null);
+                const top = known.length > 1 && known.some((v) => v !== Math.max(...known)) ? Math.max(...known) : null;
+                const b = value(bi, k);
                 return (
-                  <tr key={k} className="[&>*]:border-b">
-                    <th scope="row" className={cn("sticky left-0 z-[1] bg-card pl-4 text-left align-top font-normal max-sm:max-w-[9.5rem]", pad)}>
+                  <tr key={k}>
+                    <th scope="row" className={cn("sticky left-0 z-[1] bg-card pl-4 text-left align-top font-normal max-sm:max-w-[9rem]", pad)}>
                       <StatLabel k={k} />
                     </th>
-                    {sets.map((s) => {
-                      const v = value(s, k);
-                      const top = b !== null && v === b;
+                    {sets.map((s, i) => {
+                      const v = vals[i];
+                      const best = top !== null && v === top;
+                      const d = diffs && i !== bi && v !== null && b !== null ? v - b : 0;
                       return (
-                        <td key={s.id} className={cn("text-right align-top whitespace-nowrap tabular-nums", pad)}>
+                        <td key={s.id} className={cn("align-top whitespace-nowrap tabular-nums", pad)}>
                           {v === null ? (
                             muted("?")
                           ) : (
-                            <span className={top ? "font-semibold text-xp" : undefined}>
-                              {top && <span aria-hidden="true">▲ </span>}
+                            <span className={best ? "font-semibold text-xp" : undefined}>
                               {num(k, v)}
-                              {top && <span className="visually-hidden"> (best)</span>}
+                              {best && (
+                                <>
+                                  <span aria-hidden="true"> ▲</span>
+                                  <span className="visually-hidden"> (highest)</span>
+                                </>
+                              )}
                             </span>
                           )}
-                          {perPiece && (
-                            <span className="mt-0.5 flex flex-col items-end gap-0.5 text-xs text-muted-foreground">
-                              {pieces(s).map((p) => (
-                                <span key={p.id} className="flex items-center gap-1">
-                                  <span className="visually-hidden">{titleCase(p.slot)} </span>
-                                  {p.stats ? (p.stats[k] ? num(k, p.stats[k]) : "–") : "?"}
-                                  <Item id={p.id} icons={icons} size={16} />
-                                </span>
-                              ))}
+                          {d !== 0 && (
+                            <span
+                              className="ml-1.5 rounded-sm px-1 py-px text-xs font-semibold"
+                              style={{ color: d > 0 ? "var(--xp)" : "var(--mc-red)", background: d > 0 ? "color-mix(in srgb, var(--xp) 14%, transparent)" : "color-mix(in srgb, var(--mc-red) 14%, transparent)" }}
+                            >
+                              {d > 0 ? "+" : "−"}
+                              {num(k, Math.abs(d))}
+                              <span className="visually-hidden"> vs {base.name}</span>
                             </span>
                           )}
                         </td>
                       );
                     })}
+                    {Array.from({ length: empty }, (_, n) => (
+                      <td key={`e${n}`} className={cn("hidden text-muted-foreground sm:table-cell", pad)}>
+                        –
+                      </td>
+                    ))}
                   </tr>
                 );
               })}
               {keys.length === 0 && (
                 <tr>
-                  <td colSpan={sets.length + 1} className={cn(pad, "pl-4 text-muted-foreground")}>
+                  <td colSpan={sets.length + 1 + empty} className={cn(pad, "pl-4 text-muted-foreground")}>
                     No stats known.
                   </td>
                 </tr>
               )}
+              {facts.map((r) => (
+                <tr key={r.key}>
+                  <th scope="row" className={cn("sticky left-0 z-[1] bg-card pl-4 text-left align-top font-normal text-muted-foreground", pad)}>
+                    {r.label}
+                  </th>
+                  {sets.map((s, i) => (
+                    <td key={s.id} className={cn("align-top text-[0.8125rem] leading-snug [&_p+p]:mt-1", pad)}>
+                      {r.cell(s, i)}
+                    </td>
+                  ))}
+                  {Array.from({ length: empty }, (_, n) => (
+                    <td key={`e${n}`} className={cn("hidden text-muted-foreground sm:table-cell", pad)}>
+                      –
+                    </td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
           </table>
-          <div className="flex flex-col gap-1.5 px-4 py-4 text-sm leading-snug">
-            <h3 className="text-sm font-semibold">Set bonus</h3>
-            {bonuses.map((b, i) => (
-              <p key={i}>
-                <span className="text-muted-foreground">{b.names.join(", ")}: </span>
-                {b.name && <b>{b.name}. </b>}
-                {b.text}
-              </p>
-            ))}
-            {noBonus.length > 0 && <p className="text-muted-foreground">{noBonus.join(", ")}: none</p>}
-          </div>
         </div>
       </DialogContent>
     </Dialog>

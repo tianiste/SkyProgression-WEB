@@ -85,8 +85,9 @@ read as parent and child. Each is a real link, so a skill can be shared and work
   of an empty search, and no transitions under reduced motion.
   Comparing opens from a floating "Compare (n)" bar (2 to 4 sets; it rests above the footer) in a dialog, full
   screen on phones; `compare=1` in the URL keeps it open in shared links. Rows read like the wiki's stat lines:
-  Hypixel's symbol and colour per stat (`STAT_ICON` in `src/gear/stats.ts`, from the wiki's Module:Stat/Data), totals
-  by default, per-piece values behind one toggle, the best value per row marked, and identical set bonuses listed once.
+  Hypixel's symbol and colour per stat (`STAT_ICON` in `src/gear/stats.ts`, from the wiki's Module:Stat/Data), Full
+  set / piece tabs, the highest value per row marked, diffs (green +, red −) against a chosen baseline set, empty
+  "Pick armor set" slots up to four from 640 px, then set bonus (two lines with "more"), stars, gems, how to get, sources.
   The symbols come from a 11 KB Noto subset (`public/fonts/stat-symbols-*.woff`) loaded only for those glyphs.
 - **Icons carry meaning, text stays.** Item icons (FurfSky Reborn first, then Hypixel's own art, Minecraft blocks, then our pixel glyphs) sit
   next to their names, at whole-number scales. Stat symbols use the Hypixel stat colours.
