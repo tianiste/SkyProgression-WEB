@@ -9,7 +9,7 @@ import { ArrowLeftRightIcon, PlusIcon, XIcon } from "lucide-react";
 import type { ArmorSet, GearData, Stats, Step, UseCase } from "@/gear/model";
 import { SLOTS, USES, titleCase } from "@/gear/model";
 import type { IconTable } from "@/gear/load";
-import { STAT_ICON, STAT_LABEL } from "@/gear/stats";
+import { STAT_ICON, STAT_LABEL, WIKI_ICON } from "@/gear/stats";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/gear-ui/ui/badge";
 import { Button } from "@/components/gear-ui/ui/button";
@@ -185,6 +185,30 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
 }
 
 const muted = (t: string) => <span className="text-muted-foreground">{t}</span>;
+
+/** Bonus text with the wiki's private-use stat icons shown as Hypixel's symbols in their colours. */
+function GameText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  let buf = "";
+  for (const ch of text) {
+    const cp = ch.codePointAt(0)!;
+    if (cp < 0xe000 || cp > 0xf8ff) {
+      buf += ch;
+      continue;
+    }
+    const icon = WIKI_ICON[cp];
+    if (!icon?.sym) continue;
+    if (buf) parts.push(buf);
+    buf = "";
+    parts.push(
+      <span key={parts.length} className="gr-sym" role="img" aria-label={icon.name} style={{ color: `var(--mc-${icon.color})` }}>
+        {icon.sym}
+      </span>,
+    );
+  }
+  if (buf) parts.push(buf);
+  return <>{parts}</>;
+}
 
 /** A stat's name in its Hypixel colour after its in-game symbol; the symbol carries the name for screen readers. */
 function StatLabel({ k }: { k: string }) {
@@ -422,7 +446,7 @@ function Compare(props: {
                             </p>
                             <p>
                               <Short long={b.text.length > 110} lines="line-clamp-3">
-                                {b.text}
+                                <GameText text={b.text} />
                               </Short>
                             </p>
                           </li>

@@ -97,3 +97,38 @@ export const STAT_ICON: Record<string, { sym?: string; color: McColor; pct?: boo
   RIFT_TIME: { sym: "ф", color: "green" },
   RIFT_INTELLIGENCE: { sym: "✎", color: "aqua" },
 };
+
+/**
+ * The wiki's private-use stat icons (its game font) as they appear in imported bonus texts, mapped to the stat they
+ * stand for (`unicode` in https://hypixelskyblock.minecraft.wiki/w/Module:Stat/Data, read 2026-12-04). Other
+ * private-use characters (mob-type icons such as U+E07E, U+E071, U+E084) are dropped; the words beside them remain.
+ */
+export const WIKI_ICON: Record<number, { name: string; sym?: string; color: McColor }> = {
+  0xe010: { name: "Health", sym: "❤", color: "red" },
+  0xe008: { name: "Defense", sym: "❈", color: "green" },
+  0xe050: { name: "Damage", sym: "❁", color: "red" },
+  0xe00d: { name: "Strength", sym: "❁", color: "red" },
+  0xe022: { name: "Speed", sym: "✦", color: "white" },
+  0xe02c: { name: "Crit chance", sym: "☣", color: "blue" },
+  0xe007: { name: "Crit damage", sym: "☠", color: "blue" },
+  0xe003: { name: "Intelligence", sym: "✎", color: "aqua" },
+  0xe001: { name: "Bonus attack speed", sym: "⚔", color: "yellow" },
+  0xe00b: { name: "Ferocity", sym: "⫽", color: "red" },
+  0xe01a: { name: "Magic find", sym: "✯", color: "aqua" },
+  0xe021: { name: "Sea creature chance", sym: "α", color: "dark_aqua" },
+  0xe02a: { name: "Trophy fish chance", sym: "♔", color: "gold" },
+  0xe025: { name: "Treasure chance", sym: "⛃", color: "gold" },
+  0xe00c: { name: "Fishing speed", sym: "☂", color: "aqua" },
+  0xe015: { name: "Mining speed", sym: "⸕", color: "gold" },
+  0xe016: { name: "Mining spread", sym: "▚", color: "yellow" },
+  0xe051: { name: "Farming fortune", sym: "☘", color: "gold" },
+  0xe012: { name: "Heat", color: "red" },
+  0xe011: { name: "Health regen", sym: "❣", color: "red" },
+  0xe028: { name: "Vitality", sym: "♨", color: "dark_red" },
+  0xe014: { name: "Mending", sym: "☄", color: "green" },
+  0xe020: { name: "Rift time", sym: "ф", color: "green" },
+  0xe004: { name: "Mana regen", sym: "⚡", color: "aqua" },
+  0xe01e: { name: "Rift damage", sym: "❁", color: "dark_purple" },
+  0xe024: { name: "Swing range", sym: "Ⓢ", color: "yellow" },
+  0xe01d: { name: "Respiration", sym: "⚶", color: "dark_aqua" },
+};
