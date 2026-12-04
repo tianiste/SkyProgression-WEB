@@ -45,6 +45,17 @@ NotEnoughUpdates-REPO (<https://github.com/NotEnoughUpdates/NotEnoughUpdates-REP
 Moulberry) at commit `10f61150886e2c4a7151aeed0c2172bc0e4d2eca` (`constants/bestiary.json`, `constants/pets.json`,
 `constants/attribute_shards.json`).
 
+## SkyBlock armor dataset
+
+Files: `src/data/skyblock/*.json`, built by `scripts/import-skyblock.mjs` (sources and fields in
+`src/data/skyblock/README.md`). Item data from the Hypixel API resources (`/v2/resources/skyblock/items`,
+`/v2/skyblock/bazaar`). Tooltip text, enchantment, reforge and gemstone tables from NotEnoughUpdates-REPO
+(<https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO>, MIT License, Copyright (c) 2020 Moulberry) at commit
+`034bfc5dca192a75d1a7d7d14d42173468343f77`. Set grouping, obtaining methods and the advice in `use-cases.json` from the
+Official Hypixel SkyBlock Wiki (<https://hypixelskyblock.minecraft.wiki>, CC BY-NC-SA 3.0), stored as facts and our own
+short paraphrases with links to the pages and revisions they come from; that paraphrased advice is shared under
+CC BY-NC-SA 3.0, not the MIT License.
+
 ## Market data
 
 The Magic Find planner's Auction House prices come from SkyCofl (<https://sky.coflnet.com>) through the SkyProgression
