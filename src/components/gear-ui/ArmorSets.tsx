@@ -55,7 +55,7 @@ function Item({ id, icons, size = 32 }: { id?: string; icons: IconTable; size?: 
 /** One choice out of a few (filter, stats view, focused set): a single-select toggle group that wraps on phones. */
 function Choice({ label, value, options, onPick }: { label: string; value: string; options: [string, string][]; onPick: (v: string) => void }) {
   return (
-    <ToggleGroup type="single" variant="outline" size="sm" spacing={1} aria-label={label} value={value} onValueChange={(v) => v && onPick(v)} className="w-auto flex-wrap">
+    <ToggleGroup type="single" variant="outline" size="sm" spacing={2} aria-label={label} value={value} onValueChange={(v) => v && onPick(v)} className="w-auto flex-wrap">
       {options.map(([v, text]) => (
         <ToggleGroupItem key={v} value={v} className="px-2.5 data-[state=on]:border-primary">
           {text}
@@ -111,7 +111,7 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
           <p className="flex min-h-8 items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
             {shown.length} sets · {picked.length}/{MAX} picked
             {picked.length > 0 && (
-              <Button variant="link" size="sm" className="h-auto p-0" onClick={() => update([])}>
+              <Button variant="link" size="sm" className="px-2" onClick={() => update([])}>
                 Clear
               </Button>
             )}
@@ -138,7 +138,14 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
               );
             })}
           </ul>
-          {shown.length === 0 && <p className="text-muted-foreground">No sets match.</p>}
+          {shown.length === 0 && (
+            <p className="flex items-center gap-2 text-muted-foreground">
+              No sets match.
+              <Button variant="outline" size="sm" onClick={() => { setQuery(""); setFilter("all"); }}>
+                Show all
+              </Button>
+            </p>
+          )}
         </section>
 
         {sets.length > 0 && <Compare sets={sets} icons={icons} useName={useName} remove={(id) => update(picked.filter((p) => p !== id))} />}
@@ -214,7 +221,12 @@ function Compare({ sets, icons, useName, remove }: { sets: ArmorSet[]; icons: Ic
   const cell = (r: Row, s: ArmorSet, i: number) => (
     <>
       {r.cell(s, i)}
-      {r.best?.(i) && <span className="visually-hidden"> (best)</span>}
+      {r.best?.(i) && (
+        <>
+          <span aria-hidden="true"> ▲</span>
+          <span className="visually-hidden"> (best)</span>
+        </>
+      )}
     </>
   );
 

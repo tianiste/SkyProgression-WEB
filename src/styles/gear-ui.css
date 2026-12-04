@@ -75,5 +75,13 @@
 .gr-ui table {
   border-collapse: collapse;
 }
+@media (prefers-reduced-motion: reduce) {
+  .gr-ui *,
+  .gr-ui ::before,
+  .gr-ui ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
 
 @tailwind utilities source(none);
