@@ -70,7 +70,7 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
   );
   const useName = (id: string) => data.uses.find((u) => u.id === id)?.name ?? titleCase(id);
   const q = query.trim().toLowerCase();
-  const shown = data.sets.filter((s) => (filter === "all" || s.uses.includes(filter)) && (!q || s.name.toLowerCase().includes(q) || s.pieces.some((p) => p.name.toLowerCase().includes(q))));
+  const shown = data.sets.filter((s) => (filter === "all" || s.uses.includes(filter)) && (!q || s.name.toLowerCase().includes(q) || s.full.toLowerCase().includes(q) || s.pieces.some((p) => p.name.toLowerCase().includes(q))));
   const sets = picked.map((id) => byId.get(id)).filter((s): s is ArmorSet => !!s);
 
   if (data.sets.length === 0) return <p class="gr-empty">No armor data yet.</p>;
@@ -101,7 +101,7 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
             const on = picked.includes(s.id);
             return (
               <li key={s.id}>
-                <button type="button" class="gr-tile" aria-pressed={on} disabled={!on && picked.length >= MAX} onClick={() => toggle(s.id)}>
+                <button type="button" class="gr-tile" title={s.full !== s.name ? s.full : undefined} aria-pressed={on} disabled={!on && picked.length >= MAX} onClick={() => toggle(s.id)}>
                   <Item id={s.icon} icons={icons} />
                   <span class="gr-name" style={{ color: rarityVar(s.rarity) }}>
                     {s.name}

@@ -37,6 +37,8 @@ In order of trust:
 
 ## Field notes
 
+- **Names**: `name` is the official set name; `short` is the display name ("Necron's Armor" -> "Necron", "Armor of
+  Divan" -> "Divan", "Perfect Armor - Tier IX" -> "Perfect 9"). Short names are unique; the importer fails otherwise.
 - **Stats** use Hypixel's keys (`HEALTH`, `CRITICAL_DAMAGE`, `WALK_SPEED`, ...); NEU's reforge keys are mapped to them.
 - **`fullSetStats`** sums one piece per slot. Sets with an alternative piece (Monster Raider accepts Spider's or
   Tarantula Boots) carry `extraPieces: true`; the first piece per slot is summed.

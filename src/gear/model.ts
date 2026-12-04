@@ -22,7 +22,9 @@ export interface Piece {
 }
 export interface ArmorSet {
   id: string;
+  /** Short display name ("Necron"); `full` is the official one ("Necron's Armor"). */
   name: string;
+  full: string;
   rarity?: string;
   uses: string[];
   pieces: Piece[];
@@ -182,8 +184,9 @@ const SLOT_WORDS = new Set(["helmet", "chestplate", "leggings", "boots", "equipm
 function armorSet(x: unknown): ArmorSet | undefined {
   const o = obj(x);
   const id = str(o.id);
-  const name = str(o.name);
-  if (!id || !name) return undefined;
+  const full = str(o.name);
+  if (!id || !full) return undefined;
+  const name = str(o.short) ?? full;
   const pieces = list(first(o, "pieces", "items"))
     .map(piece)
     .filter((p): p is Piece => !!p)
@@ -195,6 +198,7 @@ function armorSet(x: unknown): ArmorSet | undefined {
   return {
     id,
     name,
+    full,
     rarity: str(first(o, "rarity", "tier")) ?? pieces.find((p) => p.rarity)?.rarity,
     uses: strs(first(o, "uses", "use", "mainUse", "category")).map((u) => u.toLowerCase()),
     pieces,
@@ -263,7 +267,7 @@ export function readGear(armor: unknown, uses: unknown, enchants?: unknown): Gea
   const sets = entries(armor, "sets")
     .map(([v]) => armorSet(v))
     .filter((s): s is ArmorSet => !!s)
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
   const useList = entries(uses, "uses")
     .map(([v, k]) => useCase(v, k, enchantName))
     .filter((u): u is UseCase => u !== undefined && u.steps.length > 0)

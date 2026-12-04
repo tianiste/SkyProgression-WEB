@@ -409,9 +409,29 @@ for (const s of sets) {
   const base = s.variantOf && sets.find((o) => o.id === s.variantOf);
   if (!s.uses.length && base?.uses.length) Object.assign(s, { uses: base.uses, usesFrom: ["variant-of"] });
 }
-// Hypixel names some distinct sets identically (old and new Salmon Armor, two Rising Sun sets): add the set id.
-for (const s of sets) if (sets.filter((o) => o.name === s.name).length > 1) s.nameClash = true;
-for (const s of sets) if (s.nameClash) { s.name = `${s.name} (${s.id})`; delete s.nameClash; }
+// Short display names: "Necron's Armor" -> "Necron", "Armor of Divan" -> "Divan", "Perfect Armor - Tier IX" -> "Perfect 9".
+// `name` keeps the official name (for search and the tooltip). Hypixel names a few distinct sets identically; those
+// get a fixed qualifier here, and the import fails if two sets still share a short name.
+const SHORT_FIXED = {
+  SALMON: "Salmon (old)", // the epic set with no way to get it; SALMON_NEW is the craftable one
+  GENERALS_ARMOR_OF_THE_RESISTANCE: "Rising Sun (General's)", // second Rising Sun set, named after its GENERALS_ id
+};
+const NUMERAL = { I: 1, V: 5, X: 10 };
+const roman = (r) => [...r].reduce((n, c, i) => n + (NUMERAL[c] < (NUMERAL[r[i + 1]] ?? 0) ? -NUMERAL[c] : NUMERAL[c]), 0);
+const shortName = (s) => {
+  if (SHORT_FIXED[s.id]) return SHORT_FIXED[s.id];
+  const tier = /^Perfect Armor - Tier ([IVX]+)$/.exec(s.name);
+  if (tier) return `Perfect ${roman(tier[1])}`;
+  const n = s.name.replace(/\s*\(starred variant\)$/, "").replace(/^Armor of (the )?/, "").replace(/\s+(Armor|Set)$/, "").replace(/'s$/, "");
+  return s.id.startsWith("STARRED_") ? `Starred ${n}` : n;
+};
+for (const [i, s] of sets.entries()) {
+  const { id, name, ...rest } = s;
+  sets[i] = { id, name: name.replace(/\s*\(starred variant\)$/, ""), short: shortName(s), ...rest };
+}
+const clash = sets.filter((s) => sets.some((o) => o !== s && o.short.toLowerCase() === s.short.toLowerCase()));
+if (clash.length) throw new Error(`Sets share a short name: ${clash.map((s) => `${s.id}=${s.short}`).join(", ")}`);
+sets.sort((a, b) => a.short.localeCompare(b.short, "en", { numeric: true }));
 const inSets = new Set(sets.flatMap((s) => s.pieces.map((p) => p.id)));
 const singles = armor.filter((i) => !inSets.has(i.id)).map((i) => {
   const p = piece(i.id);
