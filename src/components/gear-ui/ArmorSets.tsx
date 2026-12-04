@@ -1,25 +1,24 @@
 /** @jsxImportSource react */
 /**
- * The armor sets page: a grid to pick up to four sets, a comparison, and the cited upgrade order per use. Built from
+ * The armor sets page: a grid to pick up to four sets, a comparison dialog, and the cited upgrade order per use. Built from
  * shadcn/ui components (React source, run on Preact through preact/compat; see docs/DESIGN.md).
  */
 import { useEffect, useMemo, useState } from "react";
-import type { ReactNode } from "react";
 import { XIcon } from "lucide-react";
-import type { ArmorSet, GearData, Stats, Step, UseCase } from "@/gear/model";
+import type { ArmorSet, GearData, Step, UseCase } from "@/gear/model";
 import { SLOTS, USES, titleCase } from "@/gear/model";
 import type { IconTable } from "@/gear/load";
-import { STAT_LABEL } from "@/gear/stats";
+import { STAT_ICON, STAT_LABEL } from "@/gear/stats";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/gear-ui/ui/badge";
 import { Button } from "@/components/gear-ui/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/gear-ui/ui/card";
+import { Dialog, DialogContent, DialogTitle } from "@/components/gear-ui/ui/dialog";
 import { Input } from "@/components/gear-ui/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/gear-ui/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/gear-ui/ui/tabs";
 import { Toggle } from "@/components/gear-ui/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/gear-ui/ui/toggle-group";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/gear-ui/ui/tooltip";
+import { TooltipProvider } from "@/components/gear-ui/ui/tooltip";
 
 const MAX = 4;
 const rarityColor = (r?: string) => (r ? `var(--r-${r.toLowerCase().replace(/_/g, "-")}, var(--text))` : undefined);
@@ -29,12 +28,14 @@ const statName = (k: string) => STAT_LABEL[k] ?? titleCase(k);
 function readUrl(ids: Set<string>) {
   const q = new URLSearchParams(location.search);
   const sets = (q.get("sets") ?? "").split(",").filter((s) => ids.has(s)).slice(0, MAX);
-  return { sets, use: q.get("use") ?? "" };
+  return { sets, use: q.get("use") ?? "", open: q.has("compare") };
 }
-function writeUrl(sets: string[], use: string) {
+/** The picked sets, use and open comparison live in the URL, so a copied link shows the same comparison. */
+function writeUrl(sets: string[], use: string, open: boolean) {
   const q = new URLSearchParams(location.search);
   sets.length ? q.set("sets", sets.join(",")) : q.delete("sets");
   use ? q.set("use", use) : q.delete("use");
+  open ? q.set("compare", "1") : q.delete("compare");
   const s = q.toString();
   history.replaceState(null, "", `${location.pathname}${s ? `?${s}` : ""}${location.hash}`);
 }
@@ -72,16 +73,21 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
 
+  const [open, setOpen] = useState(false);
+
   useEffect(() => {
     const u = readUrl(new Set(byId.keys()));
     setPicked(u.sets);
     setUse(u.use);
+    setOpen(u.open && u.sets.length > 0);
   }, []);
-  const update = (sets: string[], u = use) => {
+  const update = (sets: string[], u = use, o = open && sets.length > 0) => {
     setPicked(sets);
     setUse(u);
-    writeUrl(sets, u);
+    setOpen(o);
+    writeUrl(sets, u, o);
   };
+  const show = (o: boolean) => update(picked, use, o && picked.length > 0);
   const toggle = (id: string) => update(picked.includes(id) ? picked.filter((p) => p !== id) : picked.length < MAX ? [...picked, id] : picked);
 
   // The main uses first, then any other the data names.
@@ -148,193 +154,188 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
           )}
         </section>
 
-        {sets.length > 0 && <Compare sets={sets} icons={icons} useName={useName} remove={(id) => update(picked.filter((p) => p !== id))} />}
         {sets.length > 0 && <Progression sets={sets} uses={data.uses} setNotes={data.setNotes} useIds={useIds} useName={useName} use={use} setUse={(u) => update(picked, u)} icons={icons} />}
+        {sets.length >= 2 && <CompareBar count={sets.length} onOpen={() => show(true)} onClear={() => update([])} />}
+        {sets.length > 0 && (
+          <Compare
+            sets={sets}
+            icons={icons}
+            open={open}
+            onOpenChange={show}
+            remove={(id) => {
+              const rest = picked.filter((p) => p !== id);
+              update(rest, use, rest.length > 0 && open);
+            }}
+          />
+        )}
       </div>
     </TooltipProvider>
   );
 }
 
-type View = "set" | (typeof SLOTS)[number];
-
-function statsFor(s: ArmorSet, view: View): Stats | null {
-  if (view === "set") return s.stats;
-  const p = s.pieces.find((x) => x.slot === view);
-  return p ? p.stats : null;
-}
-
 const muted = (t: string) => <span className="text-muted-foreground">{t}</span>;
 
-function Compare({ sets, icons, useName, remove }: { sets: ArmorSet[]; icons: IconTable; useName: (id: string) => string; remove: (id: string) => void }) {
-  const [view, setView] = useState<View>("set");
-  const all = sets.map((s) => statsFor(s, view));
-  const order = Object.keys(STAT_LABEL);
-  const keys = [...new Set(all.flatMap((st) => (st ? Object.keys(st) : [])))].sort(
-    (a, b) => ((order.indexOf(a) + 999) % 999) - ((order.indexOf(b) + 999) % 999) || a.localeCompare(b),
+/** A stat's name in its Hypixel colour after its in-game symbol; the symbol carries the name for screen readers. */
+function StatLabel({ k }: { k: string }) {
+  const icon = STAT_ICON[k];
+  const name = statName(k);
+  return (
+    <span className="flex items-center gap-1.5" style={icon ? { color: `var(--mc-${icon.color})` } : undefined}>
+      {icon?.sym ? (
+        <span className="gr-sym inline-block w-4 shrink-0 text-center" role="img" aria-label={name}>
+          {icon.sym}
+        </span>
+      ) : (
+        <span className="inline-block w-4 shrink-0" aria-hidden="true" />
+      )}
+      <span aria-hidden={icon?.sym ? true : undefined}>{name}</span>
+    </span>
   );
+}
+
+const SLOT_ORDER = new Map<string, number>(SLOTS.map((sl, i) => [sl, i]));
+
+/** The comparison in a dialog: one row per stat that at least one picked set has, one column per set. */
+function Compare({ sets, icons, open, onOpenChange, remove }: { sets: ArmorSet[]; icons: IconTable; open: boolean; onOpenChange: (o: boolean) => void; remove: (id: string) => void }) {
+  const [perPiece, setPerPiece] = useState(false);
+  const order = Object.keys(STAT_LABEL);
+  const keys = [...new Set(sets.flatMap((s) => (s.stats ? Object.keys(s.stats) : [])))]
+    .filter((k) => sets.some((s) => (s.stats?.[k] ?? 0) !== 0))
+    .sort((a, b) => ((order.indexOf(a) + 999) % 999) - ((order.indexOf(b) + 999) % 999) || a.localeCompare(b));
   // A set with known stats but no entry for a stat has 0 of it; unknown stats stay null.
-  const value = (i: number, k: string) => (all[i] ? (all[i]![k] ?? 0) : null);
+  const value = (s: ArmorSet, k: string) => (s.stats ? (s.stats[k] ?? 0) : null);
   const best = (k: string) => {
-    const vals = sets.map((_, i) => value(i, k)).filter((v): v is number => v !== null);
+    const vals = sets.map((s) => value(s, k)).filter((v): v is number => v !== null);
     const top = Math.max(...vals);
     return vals.length > 1 && vals.some((v) => v !== top) ? top : null;
   };
-  type Row = { label: string; cell: (s: ArmorSet, i: number) => ReactNode; best?: (i: number) => boolean; num?: boolean };
-  const rows: Row[] = [
-    ...keys.map((k): Row => {
-      const b = best(k);
-      return {
-        label: statName(k),
-        num: true,
-        cell: (_, i) => {
-          const v = value(i, k);
-          return v === null ? muted("?") : fmt(v);
-        },
-        best: (i) => b !== null && value(i, k) === b,
-      };
-    }),
-    ...(keys.length === 0 ? [{ label: "Stats", cell: () => muted("Unknown") }] : []),
-    {
-      label: "Set bonus",
-      cell: (s) =>
-        s.bonus.length
-          ? s.bonus.map((b, i) => (
-              <p key={i}>
-                {b.name && <b>{b.name}</b>}
-                {b.kind && b.kind !== "Full Set Bonus" && <span className="text-muted-foreground"> ({b.kind.toLowerCase()})</span>}
-                {b.name && ": "}
-                {b.text}
-              </p>
-            ))
-          : muted("None"),
-    },
-    { label: "Uses", cell: (s) => (s.uses.length ? <span className="flex flex-wrap gap-1">{s.uses.map((u) => <Badge key={u} variant="secondary">{useName(u)}</Badge>)}</span> : muted("?")) },
-    { label: "Stars", cell: (s) => s.stars ?? muted("None") },
-    { label: "Gem slots", cell: (s) => (s.gemSlots.length ? s.gemSlots.map((g) => <p key={g}>{g}</p>) : muted("None")) },
-    { label: "How to get", cell: (s) => (s.obtain.length ? s.obtain.map((o) => <p key={o}>{o}</p>) : muted("?")) },
-    { label: "Sources", cell: (s) => <Sources list={s.sources} /> },
-  ];
-  const viewOptions: [string, string][] = [
-    ["set", "Full set"],
-    ...SLOTS.filter((sl) => sets.some((s) => s.pieces.some((p) => p.slot === sl))).map((sl): [string, string] => [sl, titleCase(sl)]),
-  ];
-  const cell = (r: Row, s: ArmorSet, i: number) => (
-    <>
-      {r.cell(s, i)}
-      {r.best?.(i) && (
-        <>
-          <span aria-hidden="true"> ▲</span>
-          <span className="visually-hidden"> (best)</span>
-        </>
-      )}
-    </>
-  );
+  const num = (k: string, v: number) => `${fmt(v)}${STAT_ICON[k]?.pct ? "%" : ""}`;
+  const pieces = (s: ArmorSet) => [...s.pieces].sort((a, b) => (SLOT_ORDER.get(a.slot) ?? 9) - (SLOT_ORDER.get(b.slot) ?? 9));
+  // Identical bonuses (Witherborn on every Wither set) are listed once, with the sets that have them.
+  const bonuses: { names: string[]; name?: string; text: string }[] = [];
+  for (const s of sets)
+    for (const b of s.bonus) {
+      const same = bonuses.find((x) => x.name === b.name && x.text === b.text);
+      if (same) same.names.push(s.name);
+      else bonuses.push({ names: [s.name], name: b.name, text: b.text });
+    }
+  const noBonus = sets.filter((s) => s.bonus.length === 0).map((s) => s.name);
+  const pad = "px-2 py-1.5 sm:px-3";
 
   return (
-    <section aria-labelledby="gr-compare">
-    <Card className="gap-4 py-4 sm:py-6">
-      <CardHeader className="px-4 sm:px-6">
-        <CardTitle>
-          <h2 id="gr-compare">Compare</h2>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4 px-4 sm:px-6">
-        <Choice label="Stats for" value={view} options={viewOptions} onPick={(v) => setView(v as View)} />
-        <div className="hidden min-[640px]:block">
-          <Table className="table-fixed">
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-36">
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        aria-describedby={undefined}
+        className="inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:max-h-[calc(100dvh-4rem)] sm:w-[min(52rem,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border"
+      >
+        <div className="flex flex-wrap items-center gap-3 border-b py-3 pr-14 pl-4">
+          <DialogTitle>Compare</DialogTitle>
+          <Toggle variant="outline" size="sm" pressed={perPiece} onPressedChange={setPerPiece} className="px-2.5 data-[state=on]:border-primary">
+            Per piece
+          </Toggle>
+        </div>
+        <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
+          <table className="w-full border-separate border-spacing-0 text-sm">
+            <thead>
+              <tr>
+                <th className="sticky top-0 left-0 z-20 border-b bg-card">
                   <span className="visually-hidden">Stat</span>
-                </TableHead>
+                </th>
                 {sets.map((s) => (
-                  <TableHead key={s.id} scope="col" className="h-auto py-2 align-top whitespace-normal">
-                    <SetHead s={s} icons={icons} remove={remove} />
-                  </TableHead>
+                  <th key={s.id} scope="col" className={cn("sticky top-0 z-10 min-w-[5.5rem] border-b bg-card text-right align-bottom font-normal", pad)}>
+                    <span className="flex flex-col items-end gap-1">
+                      <span className="flex items-center gap-0.5">
+                        <Button variant="ghost" size="icon" className="size-8 text-muted-foreground" aria-label={`Remove ${s.name}`} onClick={() => remove(s.id)}>
+                          <XIcon />
+                        </Button>
+                        <Item id={s.icon} icons={icons} />
+                      </span>
+                      <span className="leading-tight font-semibold" style={{ color: rarityColor(s.rarity) }} title={s.full !== s.name ? s.full : undefined}>
+                        {s.name}
+                        {s.full !== s.name && <span className="visually-hidden"> ({s.full})</span>}
+                      </span>
+                    </span>
+                  </th>
                 ))}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((r) => (
-                <TableRow key={r.label}>
-                  <TableHead scope="row" className={cn("font-normal text-muted-foreground", !r.num && "align-top")}>
-                    {r.label}
-                  </TableHead>
-                  {sets.map((s, i) => (
-                    <TableCell
-                      key={s.id}
-                      className={r.num ? "tabular-nums" : "align-top whitespace-normal [&_p+p]:mt-1"}
-                      data-best={r.best?.(i) || undefined}
-                    >
-                      <span className={r.best?.(i) ? "font-semibold text-xp" : undefined}>{cell(r, s, i)}</span>
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </tr>
+            </thead>
+            <tbody>
+              {keys.map((k) => {
+                const b = best(k);
+                return (
+                  <tr key={k} className="[&>*]:border-b">
+                    <th scope="row" className={cn("sticky left-0 z-[1] bg-card pl-4 text-left align-top font-normal max-sm:max-w-[9.5rem]", pad)}>
+                      <StatLabel k={k} />
+                    </th>
+                    {sets.map((s) => {
+                      const v = value(s, k);
+                      const top = b !== null && v === b;
+                      return (
+                        <td key={s.id} className={cn("text-right align-top whitespace-nowrap tabular-nums", pad)}>
+                          {v === null ? (
+                            muted("?")
+                          ) : (
+                            <span className={top ? "font-semibold text-xp" : undefined}>
+                              {top && <span aria-hidden="true">▲ </span>}
+                              {num(k, v)}
+                              {top && <span className="visually-hidden"> (best)</span>}
+                            </span>
+                          )}
+                          {perPiece && (
+                            <span className="mt-0.5 flex flex-col items-end gap-0.5 text-xs text-muted-foreground">
+                              {pieces(s).map((p) => (
+                                <span key={p.id} className="flex items-center gap-1">
+                                  <span className="visually-hidden">{titleCase(p.slot)} </span>
+                                  {p.stats ? (p.stats[k] ? num(k, p.stats[k]) : "–") : "?"}
+                                  <Item id={p.id} icons={icons} size={16} />
+                                </span>
+                              ))}
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+              {keys.length === 0 && (
+                <tr>
+                  <td colSpan={sets.length + 1} className={cn(pad, "pl-4 text-muted-foreground")}>
+                    No stats known.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+          <div className="flex flex-col gap-1.5 px-4 py-4 text-sm leading-snug">
+            <h3 className="text-sm font-semibold">Set bonus</h3>
+            {bonuses.map((b, i) => (
+              <p key={i}>
+                <span className="text-muted-foreground">{b.names.join(", ")}: </span>
+                {b.name && <b>{b.name}. </b>}
+                {b.text}
+              </p>
+            ))}
+            {noBonus.length > 0 && <p className="text-muted-foreground">{noBonus.join(", ")}: none</p>}
+          </div>
         </div>
-        <div className="flex flex-col gap-3 min-[640px]:hidden">
-          {sets.map((s, i) => (
-            <Card key={s.id} className="gap-2 py-3 shadow-none">
-              <CardHeader className="px-3">
-                <SetHead s={s} icons={icons} remove={remove} />
-              </CardHeader>
-              <CardContent className="px-3">
-                <dl className="grid grid-cols-[auto_1fr] text-sm">
-                  {rows.map((r) => (
-                    <div key={r.label} className={r.num ? "col-span-2 grid grid-cols-subgrid border-t py-1" : "col-span-2 flex flex-col gap-0.5 border-t py-1.5 [&_p+p]:mt-1"}>
-                      <dt className="text-muted-foreground">{r.label}</dt>
-                      <dd className={r.num ? "text-right tabular-nums" : undefined}>
-                        <span className={r.best?.(i) ? "font-semibold text-xp" : undefined}>{cell(r, s, i)}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-    </section>
+      </DialogContent>
+    </Dialog>
   );
 }
 
-function SetHead({ s, icons, remove }: { s: ArmorSet; icons: IconTable; remove: (id: string) => void }) {
-  const name = (
-    <span className="font-semibold" style={{ color: rarityColor(s.rarity) }}>
-      {s.name}
-    </span>
-  );
+/** Floats at the bottom right while the set list is on screen; it rests at the end of the island, above the footer. */
+function CompareBar({ count, onOpen, onClear }: { count: number; onOpen: () => void; onClear: () => void }) {
   return (
-    <div className="flex flex-col items-start gap-1.5">
-      <div className="flex w-full items-start justify-between gap-1">
-        <span className="flex gap-0.5">
-          {s.pieces.map((p) => (
-            <Item key={p.id} id={p.id} icons={icons} size={16} />
-          ))}
-        </span>
-        <Button variant="ghost" size="icon" className="-mt-1 -mr-1 size-8" aria-label={`Remove ${s.name}`} onClick={() => remove(s.id)}>
+    <div className="pointer-events-none sticky bottom-4 z-40 -mt-4 flex justify-end">
+      <div className="pointer-events-auto flex items-center gap-1 rounded-full border bg-card p-1 shadow-lg">
+        <Button variant="ghost" size="icon" className="size-9 rounded-full" aria-label="Clear selection" onClick={onClear}>
           <XIcon />
         </Button>
+        <Button className="h-9 rounded-full px-4 font-semibold" onClick={onOpen}>
+          Compare ({count})
+        </Button>
       </div>
-      {s.full === s.name ? (
-        name
-      ) : (
-        <Tooltip>
-          <TooltipTrigger className="cursor-help rounded-sm text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-            {name}
-            <span className="visually-hidden"> ({s.full})</span>
-          </TooltipTrigger>
-          <TooltipContent>{s.full}</TooltipContent>
-        </Tooltip>
-      )}
-      {s.rarity && (
-        <Badge variant="outline" style={{ color: rarityColor(s.rarity) }}>
-          {titleCase(s.rarity)}
-        </Badge>
-      )}
     </div>
   );
 }
