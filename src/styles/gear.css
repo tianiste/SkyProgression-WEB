@@ -2,25 +2,36 @@
  * Armor sets (/gear/): an icon grid to pick from, a side-by-side comparison and an upgrade order per use. The picked
  * tiles are the page's one bold element (accent outline and a corner tick); the rest stays flat.
  */
-:root {
-  --r-mythic: #ff55ff;
+/* Rarity text colours for small names on --bg and the picked tile's --surface-2: at least 4.5:1 on both. */
+.gr {
+  --r-rare: #8a9cff;
+  --r-epic: #d47aff;
+  --r-mythic: #ff66ff;
   --r-divine: #55ffff;
-  --r-special: #ff5555;
-  --r-very-special: #ff5555;
+  --r-special: #ff7a7a;
+  --r-very-special: #ff7a7a;
 }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --r-mythic: #b0279f;
-    --r-divine: #0b7f86;
-    --r-special: #c22f2f;
-    --r-very-special: #c22f2f;
+  :root:not([data-theme="dark"]) .gr {
+    --r-uncommon: #17701a;
+    --r-rare: #2f4fd0;
+    --r-epic: #8a2bb0;
+    --r-legendary: #8a5a00;
+    --r-mythic: #a0208f;
+    --r-divine: #0a6a70;
+    --r-special: #b02a2a;
+    --r-very-special: #b02a2a;
   }
 }
-:root[data-theme="light"] {
-  --r-mythic: #b0279f;
-  --r-divine: #0b7f86;
-  --r-special: #c22f2f;
-  --r-very-special: #c22f2f;
+:root[data-theme="light"] .gr {
+  --r-uncommon: #17701a;
+  --r-rare: #2f4fd0;
+  --r-epic: #8a2bb0;
+  --r-legendary: #8a5a00;
+  --r-mythic: #a0208f;
+  --r-divine: #0a6a70;
+  --r-special: #b02a2a;
+  --r-very-special: #b02a2a;
 }
 
 .gr h2 {
