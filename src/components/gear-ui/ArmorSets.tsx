@@ -463,14 +463,31 @@ function Compare(props: {
 
 /** Floats at the bottom right while the set list is on screen; it rests at the end of the island, above the footer. */
 function CompareBar({ count, onOpen, onClear }: { count: number; onOpen: () => void; onClear: () => void }) {
+  // Styled like the site's Modrinth button: square corners, accent fill and a hard pixel shadow that drops when pressed.
+  const press = "rounded-[var(--radius)] active:translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--text)] focus-visible:ring-0";
   return (
     <div className="pointer-events-none sticky bottom-4 z-40 -mt-4 flex justify-end">
-      <div className="pointer-events-auto flex items-center gap-1 rounded-full border bg-card p-1 shadow-lg">
-        <Button variant="ghost" size="icon" className="size-9 rounded-full" aria-label="Clear selection" onClick={onClear}>
-          <XIcon />
+      <div className="pointer-events-auto flex items-center gap-2">
+        <Button
+          variant="outline"
+          size="icon"
+          className={cn("size-11 bg-card shadow-[0_4px_0_var(--line)] hover:bg-secondary active:shadow-[0_2px_0_var(--line)]", press)}
+          aria-label="Clear selection"
+          onClick={onClear}
+        >
+          <XIcon className="size-5" />
         </Button>
-        <Button className="h-9 rounded-full px-4 font-semibold" onClick={onOpen}>
-          Compare ({count})
+        <Button
+          className={cn(
+            "h-11 gap-2 px-4 text-base font-bold text-[var(--accent-ink)] shadow-[0_4px_0_var(--accent-deep)] hover:bg-[var(--accent-hover)] active:shadow-[0_2px_0_var(--accent-deep)]",
+            press,
+          )}
+          onClick={onOpen}
+        >
+          Compare
+          <span className="min-w-6 rounded-[2px] bg-[var(--accent-deep)] px-1.5 text-sm leading-6 tabular-nums">
+            {count}
+          </span>
         </Button>
       </div>
     </div>
@@ -579,9 +596,9 @@ function StepCard({ st, setId, icons, n }: { st: Step; setId: string; icons: Ico
         {st.order.length > 0 ? (
           <p className="flex flex-wrap items-center gap-1">
             {st.order.map((o, i) => (
-              <span key={o} className="flex items-center gap-1">
+              <span key={o} className="flex min-w-0 items-center gap-1">
                 {i > 0 && <span aria-hidden="true" className="text-muted-foreground">→</span>}
-                <Badge variant="secondary">{o}</Badge>
+                <Badge variant="secondary" className="shrink whitespace-normal">{o}</Badge>
               </span>
             ))}
           </p>

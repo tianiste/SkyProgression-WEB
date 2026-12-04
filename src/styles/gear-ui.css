@@ -59,8 +59,8 @@
   box-sizing: border-box;
   border: 0 solid var(--ui-border);
 }
-.gr-ui button,
-.gr-ui input {
+/* :where() keeps these at class weight, so a component's own bg-* or text-* utility (later in the file) wins. */
+.gr-ui :where(button, input) {
   font: inherit;
   color: inherit;
   background-color: transparent;
