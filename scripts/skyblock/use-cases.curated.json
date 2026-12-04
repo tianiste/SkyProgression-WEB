@@ -1,0 +1,168 @@
+{
+  "_about": "Hand-written summaries of what Official Hypixel SkyBlock Wiki tutorial and item pages recommend, per use. Paraphrased (the wiki is CC BY-NC-SA 3.0); every entry names its source page, and the importer adds the page URL, revision id, last-edit date and access date. Ids refer to armor-sets.json (sets), enchants.json (enchants), reforges.json (reforges, by name) and Hypixel item ids (items). 'order' lists steps from early to late game where the source gives a progression. Uses with no cited advice are listed in 'gaps'.",
+  "uses": {
+    "dungeons": {
+      "recommendations": [
+        {
+          "topic": "Maxed armor pieces (any combat set)",
+          "text": "A maxed armor piece has 10 Hot and 5 Fuming Potato Books, a Recombobulator, 5 essence stars, and Protection plus Growth on every piece, with Rejuvenate preferred over Respite and plain Protection preferred over the other protection types. Slot-only enchantments (Aqua Affinity, Respiration and Big Brain on helmets, Counter-Strike and True Protection on chestplates, Smarty Pants on leggings, Depth Strider, Feather Falling and Sugar Rush on boots) and Thorns round it out. Most players stop at level V or VI books unless the set is permanent. One ultimate per piece: Legion is generally the strongest, Wisdom for mages; maxed damage sets often run Last Stand.",
+          "items": ["HOT_POTATO_BOOK", "FUMING_POTATO_BOOK", "RECOMBOBULATOR_3000"],
+          "enchants": ["protection", "growth", "rejuvenate", "aqua_affinity", "respiration", "big_brain", "counter_strike", "true_protection", "smarty_pants", "depth_strider", "feather_falling", "sugar_rush", "thorns", "ultimate_legion", "ultimate_wisdom", "ultimate_last_stand"],
+          "reforges": ["Ancient", "Perfect", "Giant"],
+          "sources": [{ "page": "Tutorials/Maxing Items", "section": "Combat > Armor" }]
+        },
+        {
+          "topic": "Example maxed sets by role",
+          "text": "The guide's examples: Necron's Armor for damage, Perfect Armor for defense and Goldor's Armor for health/tank, each recombobulated, 5-starred and potato-booked with Last Stand V, Growth VII and Protection VII. Community consensus it reports: Ancient is the best damage reforge, Perfect the best defense reforge, Giant the best health reforge.",
+          "sets": ["POWER_WITHER", "PERFECT_13", "TANK_WITHER"],
+          "enchants": ["ultimate_last_stand", "growth", "protection"],
+          "reforges": ["Ancient", "Perfect", "Giant"],
+          "sources": [{ "page": "Tutorials/Maxing Items", "section": "Combat > Armor" }]
+        },
+        {
+          "topic": "Berserk armor reforges",
+          "order": ["Fierce (early, basic reforge)", "Renowned (Dragon Horn; usually not worth its price)", "Ancient (Precursor Gear; standard choice)"],
+          "text": "Fierce early for strength and crit; Ancient once affordable because it adds crit damage per Catacombs level. Renowned is a slightly weaker Ancient that costs far more. Perfect Jasper and Perfect Onyx gemstones are suggested if affordable.",
+          "reforges": ["Fierce", "Renowned", "Ancient"],
+          "items": ["PERFECT_JASPER_GEM", "PERFECT_ONYX_GEM"],
+          "sources": [{ "page": "Tutorials/Berserk Guide", "section": "Recommended Reforges > Armor; Other Modifiers" }]
+        },
+        {
+          "topic": "Archer armor",
+          "order": ["Fierce (early)", "Ancient (late)"],
+          "text": "Armor enchantments called out: Rejuvenate for regeneration and Strong Vitality for strength; Legion is named the best armor ultimate. Reforge Fierce early, Ancient late.",
+          "enchants": ["rejuvenate", "strong_mana", "ultimate_legion"],
+          "reforges": ["Fierce", "Ancient"],
+          "sources": [{ "page": "Tutorials/Archer Guide", "section": "Recommended Modifiers" }]
+        },
+        {
+          "topic": "Mage armor",
+          "order": ["Wise (early)", "Necrotic (Necromancer's Brooch) on all pieces", "Loving (Red Scarf) on the chestplate"],
+          "text": "Mages pick one of the four mutually exclusive vitality enchantments (Vampiric, Hardened, Strong or Vivacious Vitality) and add Big Brain on the helmet for intelligence if they can afford it. Wisdom is the mage's ultimate. Wise early; Necrotic gives the most intelligence; Loving on the chestplate trades some intelligence for +5% ability damage and is recommended there.",
+          "enchants": ["mana_vampire", "hardened_mana", "strong_mana", "ferocious_mana", "big_brain", "ultimate_wisdom"],
+          "reforges": ["Wise", "Necrotic", "Loving"],
+          "sources": [{ "page": "Tutorials/Mage Guide", "section": "Recommended Modifiers" }, { "page": "Tutorials/Maxing Items", "section": "Combat > Armor" }]
+        },
+        {
+          "topic": "Tank armor",
+          "order": ["Reinforced (Rare Diamond, early)", "Perfect (Diamond Atom)", "Giant (Giant Tooth, best for tanks)", "Ancient on a separate clearing set"],
+          "text": "Protection and Growth always; Rejuvenate for regeneration; Vampiric or Hardened Vitality because tanks stand near teammates who use mana; True Protection against true damage. Ultimates: Last Stand early, Legion for general use, Refrigerate for the most survivability if coins allow.",
+          "enchants": ["protection", "growth", "rejuvenate", "mana_vampire", "hardened_mana", "true_protection", "ultimate_last_stand", "ultimate_legion", "ultimate_refrigerate"],
+          "reforges": ["Reinforced", "Perfect", "Giant", "Ancient"],
+          "sources": [{ "page": "Tutorials/Tank Guide", "section": "Recommended Modifiers" }]
+        },
+        {
+          "topic": "Healer armor",
+          "order": ["Fierce (early)", "Giant (mid, mainly on a Reaper Mask)", "Ancient (late)"],
+          "text": "Protection and Growth always; Rejuvenate V on every piece as soon as possible; Strong Vitality for boss damage; Sugar Rush on boots for speed; Legion as the ultimate.",
+          "enchants": ["protection", "growth", "rejuvenate", "strong_mana", "sugar_rush", "ultimate_legion"],
+          "reforges": ["Fierce", "Giant", "Ancient"],
+          "sources": [{ "page": "Tutorials/Healer Guide", "section": "Recommended Modifiers" }]
+        }
+      ]
+    },
+    "combat": {
+      "recommendations": [
+        {
+          "topic": "Armor reforges by stat, without reforge stones",
+          "text": "Health and defense: Titanic (Heavy gives more defense but lowers other stats). Intelligence: Wise. Crit chance and damage: Fierce.",
+          "reforges": ["Titanic", "Heavy", "Wise", "Fierce"],
+          "sources": [{ "page": "Tutorials/Reforging Guide", "section": "Recommended Reforges (Without Reforge Stones)" }]
+        },
+        {
+          "topic": "Armor reforges by stat, with reforge stones",
+          "order": ["Reinforced (cheap, early and ironman)", "Giant (better)"],
+          "text": "Health and defense: Reinforced early, Giant later. Intelligence: Necrotic, or Loving on chestplates for its ability-damage bonus. Damage and crit: Ancient, or Renowned at a very low Catacombs level or for extra magic find.",
+          "reforges": ["Reinforced", "Giant", "Necrotic", "Loving", "Ancient", "Renowned"],
+          "sources": [{ "page": "Tutorials/Reforging Guide", "section": "Recommended Reforge (with Reforge Stones)" }]
+        }
+      ]
+    },
+    "fishing": {
+      "recommendations": [
+        {
+          "topic": "Fishing armor progression",
+          "order": ["Angler Armor", "Backwater Armor (Fishing 5)", "Salmon Armor (Fishing 13, optional)", "Sponge Armor (Fishing 17)", "Diver's Armor / Abyssal Armor for treasure (Fishing 20 / 22)", "Shark Scale Armor (Fishing 24)", "Lava Sea Creature Armor (Fishing 35)"],
+          "text": "Angler is the first, very cheap set; Backwater adds treasure chance; Salmon is optional; Sponge doubles defense in water and upgrades into Shark Scale, the main water set until Lava Sea Creature armor; Diver's and Abyssal are for treasure fishing.",
+          "sets": ["ANGLER", "BACKWATER", "SALMON_NEW", "SPONGE", "DIVER", "ABYSSAL", "SHARK_SCALE", "LAVA_SEA_CREATURE"],
+          "sources": [{ "page": "Tutorials/Fishing", "section": "Armor Progression" }, { "page": "Angler Armor", "section": "Tips" }]
+        },
+        {
+          "topic": "Fishing armor reforges",
+          "order": ["Calcified (Calcified Heart, early budget)", "Submerged (Deep Sea Orb) for sea creature chance", "Festive (Frozen Bauble) for fishing speed"],
+          "text": "Calcified is the first fishing reforge and adds fishing speed and defense. Submerged is the best for sea creature chance; Festive is the best for fishing speed once sea creature chance is covered.",
+          "reforges": ["Calcified", "Submerged", "Festive"],
+          "sources": [{ "page": "Tutorials/Fishing", "section": "Fishing Reforges > Armor" }]
+        }
+      ]
+    },
+    "farming": {
+      "recommendations": [
+        {
+          "topic": "Maxed farming armor",
+          "text": "Each piece gets Pesterminator VI (level VI comes from A Beginner's Guide to Pesthunting), the Mossy reforge, Perfect Peridot gemstones and a Recombobulator. The guide names Helianthus Armor the best farming set.",
+          "sets": ["HELIANTHUS"],
+          "enchants": ["pesterminator"],
+          "reforges": ["Mossy"],
+          "items": ["PERFECT_PERIDOT_GEM", "RECOMBOBULATOR_3000"],
+          "sources": [{ "page": "Tutorials/Maxing Items", "section": "Farming > Armor" }]
+        }
+      ]
+    },
+    "foraging": {
+      "recommendations": [
+        {
+          "topic": "Maxed foraging armor",
+          "text": "Each piece gets Forest Pledge VI (via Water Hyacinth), the Groovy reforge, Perfect Citrine gemstones and a Recombobulator. The guide names Helix Armor the best foraging set. Forest Pledge is not in the NEU data this set was built from, so it has no entry in enchants.json.",
+          "sets": ["HELIX_ARMOR"],
+          "enchantNames": ["Forest Pledge"],
+          "reforges": ["Groovy"],
+          "items": ["PERFECT_CITRINE_GEM", "RECOMBOBULATOR_3000"],
+          "sources": [{ "page": "Tutorials/Maxing Items", "section": "Foraging > Armor" }]
+        }
+      ]
+    },
+    "mining": {
+      "recommendations": [
+        {
+          "topic": "Armor of Divan gem slots",
+          "order": ["Topaz slot", "Jade slots", "Amber slots"],
+          "text": "Unlock slots with Gemstone Chambers in the order Topaz, then Jade, then Amber; for non-gemstone mining, unlock Amber and Jade before Topaz.",
+          "sets": ["DIVAN"],
+          "items": ["GEMSTONE_CHAMBER"],
+          "sources": [{ "page": "Armor of Divan", "section": "Tips" }]
+        },
+        {
+          "topic": "Early mining sets",
+          "text": "Glacite Armor is only worth using early, before Yog or Sorrow Armor; Flamebreaker Armor is better upgraded into Yog Armor because upgrading is cheap.",
+          "sets": ["GLACITE", "ARMOR_OF_YOG", "SORROW", "FLAMEBREAKER"],
+          "sources": [{ "page": "Glacite Armor", "section": "Tips" }, { "page": "Flamebreaker Armor", "section": "Tips" }]
+        }
+      ]
+    }
+  },
+  "setNotes": [
+    { "set": "ARMOR_OF_THE_RESISTANCE", "text": "Necrotic or Wise reforges suit it, since the Staff of the Rising Sun's ability scales with intelligence.", "reforges": ["Necrotic", "Wise"], "source": "Armor of the Rising Sun" },
+    { "set": "PROTECTOR_DRAGON", "text": "To lean into its health and defense, use Titanic, Reinforced, Perfect or Giant.", "reforges": ["Titanic", "Reinforced", "Perfect", "Giant"], "source": "Protector Dragon Armor" },
+    { "set": "WISE_DRAGON", "text": "With Necrotic it keeps decent defense and health while matching Necrotic Crystal Armor's effective intelligence (only with the full set bonus active).", "reforges": ["Necrotic"], "source": "Wise Dragon Armor" },
+    { "set": "THUNDER", "text": "One of the fishing sets worth putting Submerged on.", "reforges": ["Submerged"], "source": "Thunder Armor" },
+    { "set": "TARANTULA", "text": "The helmet is commonly worn with other sets for its damage bonus, paired with high-strength sets such as Shadow Assassin or Necron's Armor.", "source": "Tarantula Armor" },
+    { "set": "STRONG_DRAGON", "text": "Swapping in a Tarantula Helmet gives more damage at the cost of the set bonus; the chestplate is a budget stand-in for a Shadow Assassin or Necron's chestplate.", "source": "Strong Dragon Armor" },
+    { "set": "UNSTABLE_DRAGON", "text": "A cheap dungeon alternative to Shadow Assassin Armor with similar effective health and high crit stats; Shadow Assassin is the usual next step.", "source": "Unstable Dragon Armor" },
+    { "set": "SKELETON_MASTER", "text": "Its chestplate can replace a Necron's Chestplate for non-mage classes in the Catacombs, thanks to similar stats and arrow saving.", "source": "Skeleton Master Armor" },
+    { "set": "HEAVY", "text": "Useful for its defense and low requirement on early floors, but not later because it lacks damage stats.", "source": "Heavy Armor" },
+    { "set": "SUPER_HEAVY", "text": "Not recommended: its speed penalty slows Catacombs clears.", "source": "Super Heavy Armor" },
+    { "set": "ADAPTIVE", "text": "Its effective health looks good, but on the same floors Shadow Assassin Armor gives more strength and crit damage.", "source": "Adaptive Armor" },
+    { "set": "FLAMEBREAKER", "text": "Weak stats and a cheap upgrade path: turn it into Yog Armor.", "source": "Flamebreaker Armor" },
+    { "set": "GLACITE", "text": "Only useful early in mining, before Yog or Sorrow Armor.", "source": "Glacite Armor" },
+    { "set": "ANGLER", "text": "Cheap and reduces damage from sea creatures, so it should be the first fishing set.", "source": "Angler Armor" },
+    { "set": "WEREWOLF", "text": "With no Combat requirement it is an early alternative to Unstable or Strong Dragon Armor.", "source": "Werewolf Armor" },
+    { "set": "ZOMBIE_LORD", "text": "A common, cheap budget option for healer and tank sets compared with Necromancer Lord Armor.", "source": "Zombie Lord Armor" }
+  ],
+  "gaps": [
+    "Slayer: the wiki's Slayer Guide is a stub and the Armor Guide's slayer section is marked outdated, so no slayer advice is recorded.",
+    "Mining: no wiki guide gives a mining armor reforge or enchantment order; only Armor of Divan's gem slot order and the early-set tips are recorded.",
+    "Kuudra / Crimson Isle: no cited upgrade order recorded yet.",
+    "The wiki's Armor Guide dungeon section is marked outdated and is not used."
+  ]
+}
