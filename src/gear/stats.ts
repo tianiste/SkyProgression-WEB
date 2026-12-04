@@ -33,4 +33,67 @@ export const STAT_LABEL: Record<string, string> = {
   DOUBLE_HOOK_CHANCE: "Double hook chance",
   TROPHY_FISH_CHANCE: "Trophy fish chance",
   PET_LUCK: "Pet luck",
+  ABILITY_DAMAGE_PERCENT: "Ability damage",
+  BONUS_PEST_CHANCE: "Bonus pest chance",
+  PRESSURE_RESISTANCE: "Pressure resistance",
+  RESPIRATION: "Respiration",
+  FEAR: "Fear",
+  RIFT_TIME: "Rift time",
+  RIFT_INTELLIGENCE: "Rift intelligence",
+};
+
+/** A Minecraft colour name; gear-ui.css maps each to a --mc-* token with AA contrast in both themes. */
+export type McColor =
+  | "red" | "green" | "blue" | "aqua" | "white" | "yellow" | "gold"
+  | "dark_aqua" | "light_purple" | "dark_green" | "dark_purple" | "dark_red";
+
+/**
+ * Hypixel's stat symbol and colour per stat key, as shown in game. Source: the SkyBlock wiki's stat data,
+ * https://hypixelskyblock.minecraft.wiki/w/Module:Stat/Data (`color` and `fallbackCharacter`, read 2026-12-04).
+ * Heat resistance has no character there (only the wiki's own icon font), so it has no symbol here.
+ * pct: the value is a percentage.
+ */
+export const STAT_ICON: Record<string, { sym?: string; color: McColor; pct?: boolean }> = {
+  HEALTH: { sym: "❤", color: "red" },
+  DEFENSE: { sym: "❈", color: "green" },
+  WALK_SPEED: { sym: "✦", color: "white" },
+  STRENGTH: { sym: "❁", color: "red" },
+  CRITICAL_CHANCE: { sym: "☣", color: "blue", pct: true },
+  CRITICAL_DAMAGE: { sym: "☠", color: "blue", pct: true },
+  INTELLIGENCE: { sym: "✎", color: "aqua" },
+  ATTACK_SPEED: { sym: "⚔", color: "yellow", pct: true },
+  FEROCITY: { sym: "⫽", color: "red" },
+  TRUE_DEFENSE: { sym: "❂", color: "white" },
+  MAGIC_FIND: { sym: "✯", color: "aqua" },
+  HEALTH_REGENERATION: { sym: "❣", color: "red" },
+  VITALITY: { sym: "♨", color: "dark_red" },
+  MENDING: { sym: "☄", color: "green" },
+  ABILITY_DAMAGE_PERCENT: { sym: "๑", color: "red", pct: true },
+  MINING_SPEED: { sym: "⸕", color: "gold" },
+  MINING_FORTUNE: { sym: "☘", color: "gold" },
+  ORE_FORTUNE: { sym: "☘", color: "gold" },
+  BLOCK_FORTUNE: { sym: "☘", color: "gold" },
+  GEMSTONE_FORTUNE: { sym: "☘", color: "gold" },
+  DWARVEN_METAL_FORTUNE: { sym: "☘", color: "gold" },
+  PRISTINE: { sym: "✧", color: "dark_purple" },
+  MINING_SPREAD: { sym: "▚", color: "yellow" },
+  BREAKING_POWER: { sym: "Ⓟ", color: "dark_green" },
+  HEAT_RESISTANCE: { color: "red" },
+  COLD_RESISTANCE: { sym: "❄", color: "aqua" },
+  FARMING_FORTUNE: { sym: "☘", color: "gold" },
+  BONUS_PEST_CHANCE: { sym: "ൠ", color: "dark_green", pct: true },
+  FORAGING_FORTUNE: { sym: "☘", color: "gold" },
+  SWEEP: { sym: "∮", color: "dark_green" },
+  SEA_CREATURE_CHANCE: { sym: "α", color: "dark_aqua", pct: true },
+  FISHING_SPEED: { sym: "☂", color: "aqua" },
+  TREASURE_CHANCE: { sym: "⛃", color: "gold", pct: true },
+  DOUBLE_HOOK_CHANCE: { sym: "⚓", color: "blue", pct: true },
+  TROPHY_FISH_CHANCE: { sym: "♔", color: "gold", pct: true },
+  PET_LUCK: { sym: "♣", color: "light_purple" },
+  SWING_RANGE: { sym: "Ⓢ", color: "yellow" },
+  PRESSURE_RESISTANCE: { sym: "❍", color: "blue" },
+  RESPIRATION: { sym: "⚶", color: "dark_aqua" },
+  FEAR: { sym: "☠", color: "dark_purple" },
+  RIFT_TIME: { sym: "ф", color: "green" },
+  RIFT_INTELLIGENCE: { sym: "✎", color: "aqua" },
 };

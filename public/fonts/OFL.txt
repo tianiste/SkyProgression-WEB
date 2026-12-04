@@ -1,4 +1,6 @@
 Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
+stat-symbols-*.woff: subsets of Noto Sans Symbols 2, Noto Sans Symbols and Noto Sans Math,
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols, https://github.com/notofonts/math)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -36,3 +36,80 @@
 .gr-credit {
   margin-top: 2rem;
 }
+
+/*
+ * Hypixel stat symbols. Only the stat glyphs, subset from Noto Sans Symbols 2 / Symbols / Math (OFL, see
+ * public/fonts/OFL.txt); unicode-range keeps the files unloaded until a comparison shows those glyphs. Letters
+ * used as symbols (α, ф, ๑, ൠ) and ⸕ come from the system's fonts.
+ */
+@font-face {
+  font-family: "Stat symbols";
+  src: url("/fonts/stat-symbols-a.woff") format("woff");
+  unicode-range: U+2602, U+2604, U+2618, U+2620, U+2623, U+2654, U+2663, U+2668, U+26C3, U+270E, U+2726-2727, U+272F,
+    U+2741-2742, U+2744, U+2748, U+274D, U+2763-2764;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Stat symbols";
+  src: url("/fonts/stat-symbols-b.woff") format("woff");
+  unicode-range: U+24C5, U+24C8, U+2693-2694, U+26B6;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Stat symbols";
+  src: url("/fonts/stat-symbols-c.woff") format("woff");
+  unicode-range: U+222E, U+2AFD;
+  font-display: swap;
+}
+.gr-sym {
+  font-family: "Stat symbols", "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", "Noto Sans Symbols 2",
+    "Noto Sans Math", Tahoma, var(--font-text);
+  font-variant-emoji: text;
+  font-style: normal;
+}
+
+/* Minecraft text colours for stat names, each at least 4.5:1 on the dialog's --surface in both themes. */
+.gr-ui {
+  --mc-red: #ff5555;
+  --mc-green: #55ff55;
+  --mc-blue: #8a9cff;
+  --mc-aqua: #55ffff;
+  --mc-white: #ffffff;
+  --mc-yellow: #ffff55;
+  --mc-gold: #ffaa00;
+  --mc-dark_aqua: #1fc6c6;
+  --mc-light_purple: #ff55ff;
+  --mc-dark_green: #2fc12f;
+  --mc-dark_purple: #d36bff;
+  --mc-dark_red: #ff7a7a;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .gr-ui {
+    --mc-red: #c22f2f;
+    --mc-green: #17701a;
+    --mc-blue: #2f4fd0;
+    --mc-aqua: #0b7f86;
+    --mc-white: #1c1e26;
+    --mc-yellow: #6f6300;
+    --mc-gold: #8a5a00;
+    --mc-dark_aqua: #0a6a70;
+    --mc-light_purple: #a0208f;
+    --mc-dark_green: #17701a;
+    --mc-dark_purple: #8a2bb0;
+    --mc-dark_red: #9a1c1c;
+  }
+}
+:root[data-theme="light"] .gr-ui {
+  --mc-red: #c22f2f;
+  --mc-green: #17701a;
+  --mc-blue: #2f4fd0;
+  --mc-aqua: #0b7f86;
+  --mc-white: #1c1e26;
+  --mc-yellow: #6f6300;
+  --mc-gold: #8a5a00;
+  --mc-dark_aqua: #0a6a70;
+  --mc-light_purple: #a0208f;
+  --mc-dark_green: #17701a;
+  --mc-dark_purple: #8a2bb0;
+  --mc-dark_red: #9a1c1c;
+}
