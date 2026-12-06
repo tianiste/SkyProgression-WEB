@@ -3,6 +3,8 @@ import { levelFromXp, loadProfiles, type Profile, type ProfilesAnswer } from "..
 import { ISLANDS, TIERS_PER_MILESTONE, WIKI, allProgress, healthLeft, isLocked, killsLeft, rank, type FamilyProgress, type Order } from "../../../lib/bestiary";
 import { LookupError, NAME, age, pageUrl, profileLabel, readQuery, type ProfileInfo, type Query } from "../../../lib/player";
 import { SkillTabs } from "../../player/Shell";
+import { MobIcon } from "../../MobIcon";
+import { mobKey } from "../../../bestiary/mob-icons";
 
 export interface Tip { text: string; anchor: string }
 
@@ -209,7 +211,10 @@ function Row({ p, tip, guided, order, fishing }: { p: FamilyProgress; tip?: Tip;
   return (
     <li class={isLocked(p, fishing) ? "locked" : undefined}>
       <p class="bestiary-row">
-        <strong>{p.family.name}</strong>
+        <span class="bestiary-name">
+          <MobIcon id={mobKey(p.island, p.family.name)} />
+          <strong>{p.family.name}</strong>
+        </span>
         <span class="muted"> {ISLAND_NAME.get(p.island)}</span>
         <span class="bestiary-left">
           {n(left)} {left === 1 ? "kill" : "kills"}
@@ -248,7 +253,7 @@ function ByIsland({ progress, sections }: { progress: FamilyProgress[]; sections
               <tbody>
                 {rows.map((p) => (
                   <tr key={p.family.name}>
-                    <td>{p.family.name}</td>
+                    <td><span class="bestiary-name"><MobIcon id={mobKey(p.island, p.family.name)} />{p.family.name}</span></td>
                     <td class="num">{p.tier} / {p.max}</td>
                     <td class="num">{n(p.kills)}</td>
                     <td class="num">{p.next === null ? "Maxed" : n(p.next)}</td>

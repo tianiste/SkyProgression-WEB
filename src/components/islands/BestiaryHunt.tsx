@@ -6,6 +6,8 @@ import { BESTIARY_MF_PER_TIER } from "../../magic-find/progress";
 import { LookupError, NAME, age, profileLabel } from "../../lib/player";
 import { ACTIVITIES, FAMILIES, USED_ACTIVITIES, activityName, family, familyInputs, familyKills } from "../../bestiary/families";
 import type { FamilyIcons } from "../../bestiary/icons";
+import { hasMobIcon } from "../../bestiary/mob-icons";
+import { MobIcon } from "../MobIcon";
 import type { Tip } from "../../lib/bestiary-tips";
 import type { Filters, Goal, Hunt, Sort, Status } from "../../bestiary/hunt";
 import { HUNT_MAX_MIN, NO_FILTERS, TIER_MAX_MIN, minutesText, optionCounts, sortHunts, tierOf, view, whyText } from "../../bestiary/hunt";
@@ -79,7 +81,10 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
   // A family's tag says what the current view doesn't: its activity in All, its place inside one activity.
   const tagOf = (h: Hunt) => (f.activity ? h.family.island : activityName(h.family.activity ?? ""));
 
+  // The family's head from the mob sheet first (in a slot, or bare in the hero's portrait, which is one), then the
+  // site's item icon, then its initial.
   const Icon = ({ id, size }: { id: string; size: number }) => {
+    if (hasMobIcon(id)) return size >= 64 ? <span class="bh-icon" aria-hidden="true"><MobIcon id={id} size={size} bare /></span> : <MobIcon id={id} size={size} />;
     const t = icons[id];
     return (
       <span class="bh-icon" style={{ width: `${size}px`, height: `${size}px` }} aria-hidden="true">

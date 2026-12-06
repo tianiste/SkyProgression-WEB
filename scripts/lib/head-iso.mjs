@@ -73,11 +73,14 @@ export function renderFace(skin, scale = 2) {
     const i = (ty * png.width + tx) * 4;
     return [png.data[i], png.data[i + 1], png.data[i + 2], png.data[i + 3]];
   };
+  // Minecraft draws no hat layer when its area (x 32-63, y 0-15) has no transparent pixel: old skins fill it solid.
+  let hatUsed = false;
+  for (let y = 0; y < 16 && !hatUsed; y++) for (let x = 32; x < 64; x++) if (texel(x, y)[3] < 128) hatUsed = true;
   for (let y = 0; y < 8; y++)
     for (let x = 0; x < 8; x++) {
       const base = texel(8 + x, 8 + y);
       const hat = texel(40 + x, 8 + y);
-      const a = hat[3] / 255;
+      const a = hatUsed ? hat[3] / 255 : 0;
       const rgb = [0, 1, 2].map((k) => Math.round(hat[k] * a + base[k] * (1 - a)));
       for (let dy = 0; dy < scale; dy++)
         for (let dx = 0; dx < scale; dx++) {

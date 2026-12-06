@@ -67,6 +67,15 @@ conditions, and sea creature fishing levels, weights and baits from the Official
 family's page, stored as facts with the page and revision they come from; those facts are shared under CC BY-NC-SA 3.0,
 not the MIT License.
 
+Files: `public/bestiary/mobs.<hash>.png` and `src/data/bestiary-icons.json` (the mob icons of the player Bestiary tab,
+the `/bestiary/` planner and the Bestiary guide), built by `scripts/bestiary/import-mob-icons.mjs`. Each family's icon is
+the one Hypixel's in-game Bestiary menu shows, as NotEnoughUpdates-REPO
+(<https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO>, MIT License, Copyright (c) 2020 Moulberry) records it in
+`constants/bestiary.json` at commit `0c6de2e39078803bde1bf84fb4bc9503168ccc53`: a player head skin, downloaded from
+Minecraft's texture server (textures.minecraft.net) and cut down to its face, or a Minecraft item texture. The head
+skins are Hypixel's art (© Hypixel Inc.) and the item textures Mojang's (© Mojang Studios); neither is under the MIT
+License.
+
 ## Market data
 
 The Magic Find planner's Auction House prices come from SkyCofl (<https://sky.coflnet.com>) through the SkyProgression
