@@ -1,4 +1,5 @@
 ---
+import { MobIcon } from "../components/MobIcon";
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Credit from "../components/Credit.astro";
@@ -80,6 +81,14 @@ const people = [...credits.entries()]
         <a href="https://hypixel.net/threads/hypixel-skyblock-0-26-skyblock-resource-pack-loadouts-security-quest-and-more.6117801/">Hypixel SkyBlock Resource Pack</a>
         and heads from Hypixel's API, © Hypixel Inc., under the pack's license. Heads drawn as in
         <a href="https://github.com/SkyCryptWebsite/SkyCrypt">SkyCrypt</a>, pet skins via its MIT pet table.
+      </dd>
+    </div>
+    <div>
+      <dt><MobIcon id="dynamic/Zombie" size={32} />Bestiary mob heads</dt>
+      <dd>
+        The heads of Hypixel's in-game Bestiary menu, © Hypixel Inc., as listed in
+        <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO">NotEnoughUpdates-REPO</a> (MIT); skins from
+        Minecraft's texture server.
       </dd>
     </div>
     <div>

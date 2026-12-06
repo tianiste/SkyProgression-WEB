@@ -964,7 +964,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.5rem;
-  align-items: baseline;
+  align-items: center;
+}
+.bestiary-name {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
 }
 .bestiary-left {
   margin-left: auto;

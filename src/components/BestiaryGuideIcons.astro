@@ -1,0 +1,8 @@
+---
+// Wraps the Bestiary guide's rendered Markdown and adds each mob's icon (src/lib/bestiary-guide-icons.ts).
+import { addMobIcons } from "../lib/bestiary-guide-icons";
+
+const html = addMobIcons(await Astro.slots.render("default"));
+---
+
+<Fragment set:html={html} />

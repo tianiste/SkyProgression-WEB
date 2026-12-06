@@ -762,3 +762,16 @@ img {
     border-radius: var(--radius);
   }
 }
+
+/* A Bestiary family's head from the mob sheet (src/bestiary/mob-icons.ts), pixel art at a whole-number scale. */
+.mob {
+  display: block;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+/* In running text (the Bestiary guide's mob lines): a smaller slot that sits on the line. */
+.slot.inline {
+  padding: 2px;
+  margin-right: 0.4em;
+  vertical-align: middle;
+}

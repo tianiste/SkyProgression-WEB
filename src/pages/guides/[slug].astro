@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
+import BestiaryGuideIcons from "../../components/BestiaryGuideIcons.astro";
 import Base from "../../layouts/Base.astro";
 import Requirement from "../../components/Requirement.astro";
 import UpgradePath from "../../components/UpgradePath.astro";
@@ -275,7 +276,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
       }
 
       <div class="prose">
-        <Content />
+        {g.category === "bestiary" ? <BestiaryGuideIcons><Content /></BestiaryGuideIcons> : <Content />}
       </div>
 
       {
