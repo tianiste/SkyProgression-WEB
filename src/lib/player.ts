@@ -103,8 +103,18 @@ export interface Upgrade {
   grind: boolean;
   priceSource: string;
   bestGain?: number | null;
+  /** Gain % per 100M coins; null when the cost is unknown or free. Older services omit it. */
+  gainPer100m?: number | null;
 }
-export interface Step { upgrade: Upgrade; totalGain: number; totalCost: number; rate: number | null }
+export interface Step {
+  upgrade: Upgrade;
+  totalGain: number;
+  totalCost: number;
+  rate: number | null;
+  /** The earlier step this one depends on, and its note ("Needs step N" or ""). Older services omit them. */
+  needsStep?: number | null;
+  needsNote?: string;
+}
 
 export interface Rate {
   supported: boolean;
@@ -171,6 +181,9 @@ export interface Upgrades extends Common {
   bestMethod: { id: string; label: string; coinsPerHour: number } | null;
   ranked: Upgrade[];
   plan: Step[];
+  /** Captions saying how Plan and All upgrades count gains. Older services omit them. */
+  planGainBasis?: string;
+  rankedGainBasis?: string;
   other: {
     unchecked: OtherEntry[];
     grinding: OtherEntry[];
@@ -198,6 +211,8 @@ export interface Methods extends Common {
     nextAir?: number;
     instamineInAbility?: number;
     perHour?: number;
+    /** The unit of perHour, e.g. "Flawless Amber/h". Older services omit it. */
+    perHourUnit?: string;
     coins?: { mode: string; label: string; each: number | null; perHour: number | null; source: string }[];
     secondary?: DropValue[];
     error?: string;
@@ -364,12 +379,12 @@ export function num(n: number | null | undefined, digits = 2): string {
   return (digits === 1 ? ONE : digits === 0 ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }) : GROUPED).format(n);
 }
 
-/** Coins as 24.3m, 850k or 1.2b. */
+/** Coins as SkyBlock writes them: 24.3M, 850k or 1.2B. */
 export function coins(n: number | null | undefined): string {
   if (n === null || n === undefined || !Number.isFinite(n)) return "?";
   const a = Math.abs(n);
-  if (a >= 1e9) return `${ONE.format(n / 1e9)}b`;
-  if (a >= 1e6) return `${ONE.format(n / 1e6)}m`;
+  if (a >= 1e9) return `${ONE.format(n / 1e9)}B`;
+  if (a >= 1e6) return `${ONE.format(n / 1e6)}M`;
   if (a >= 1e4) return `${Math.round(n / 1e3)}k`;
   return GROUPED.format(Math.round(n));
 }

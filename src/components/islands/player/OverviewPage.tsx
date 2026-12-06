@@ -1,6 +1,6 @@
 import { Shell, usePlayer } from "../../player/Shell";
 import { ItemIcon } from "../../player/ItemIcon";
-import { Head, Meter, UpgradeLine, MethodChart } from "../../player/parts";
+import { Head, Meter, UpgradeLine, MethodChart, perHour, rateUnit } from "../../player/parts";
 import { PlayerModel } from "../../player/PlayerModel";
 import { coins, num, pageUrl, type Overview } from "../../../lib/player";
 
@@ -8,6 +8,9 @@ import { coins, num, pageUrl, type Overview } from "../../../lib/player";
 export default function OverviewPage() {
   const state = usePlayer<Overview>("overview");
   const { data: d, q, update } = state;
+  // The model wears what the player has on now; the stats use the best owned loadout, which can be other armor.
+  const used = new Set(d?.loadout.map((p) => p.id) ?? []);
+  const sameArmor = !d || d.model.armor.every((a) => used.has(a.id));
   return (
     <Shell view="overview" state={state} prices cost god>
       {d && q && (
@@ -21,7 +24,12 @@ export default function OverviewPage() {
           <div class="stack">
             <section class="panel" aria-labelledby="model-title">
               <h2 id="model-title" class="visually-hidden">{d.player} in their armor</h2>
-              <PlayerModel data={d} />
+              <PlayerModel data={d} note={
+                <p class="model-caption small">
+                  <strong>Wearing now.</strong>{" "}
+                  {sameArmor ? "The stats use this armor." : <>The stats use your best owned gear: see <a href="#loadout-title">Gear used</a>.</>}
+                </p>
+              } />
             </section>
             <section class="panel" aria-labelledby="rate-title">
               <Head id="rate-title" info={<>{num(d.efficiency)}% efficiency, {d.rate.model}. {d.rate.window[0]?.toUpperCase()}{d.rate.window.slice(1)}.</>}>Rate</Head>
@@ -30,9 +38,9 @@ export default function OverviewPage() {
               ) : (
                 <>
                   <p class="big-number">
-                    <strong>{d.rate.lowerBound ? "≥ " : ""}{num(d.rate.perHour, d.rate.perHour < 100 ? 2 : 0)}</strong> {d.rate.unit}/h
+                    <strong>{d.rate.lowerBound ? "≥ " : ""}{perHour(d.rate.perHour)}</strong> {rateUnit(d.rate.unit)}
                   </p>
-                  <p>{d.rate.coinsPerHour === null ? <span class="muted">No price for {d.rate.unit}</span> : <><strong class="coins">{coins(d.rate.coinsPerHour)}</strong> coins/h <span class="muted small">at {num(d.rate.coinsEach, (d.rate.coinsEach ?? 0) >= 100 ? 0 : 2)}</span></>}</p>
+                  <p>{d.rate.coinsPerHour === null ? <span class="muted">No price for {d.rate.unit}</span> : <><strong class="coins">{coins(d.rate.coinsPerHour)}</strong> coins/h <span class="muted small">at {num(d.rate.coinsEach, (d.rate.coinsEach ?? 0) >= 100 ? 0 : 2)} each</span></>}</p>
                   <p class="small"><a href={pageUrl({ ...q, view: "methods" })}>Details</a></p>
                 </>
               )}

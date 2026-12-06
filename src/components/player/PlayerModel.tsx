@@ -1,3 +1,4 @@
+import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { SITE } from "../../config";
 import { compose, frontView, loadImage, type ArmorTexture } from "../../lib/skin";
@@ -21,7 +22,7 @@ function webgl(): boolean {
  * motion is not reduced) a slowly turning 3D model; skinview3d and three.js load only then. With reduced motion the 3D
  * model is one click away and does not turn by itself.
  */
-export function PlayerModel({ data }: { data: Common }) {
+export function PlayerModel({ data, note }: { data: Common; note?: ComponentChildren }) {
   const flat = useRef<HTMLDivElement>(null);
   const holder = useRef<HTMLDivElement>(null);
   const [tex, setTex] = useState<HTMLCanvasElement | null>(null);
@@ -121,6 +122,7 @@ export function PlayerModel({ data }: { data: Common }) {
         <div ref={holder} class="model-3d" hidden={mode !== "3d"} />
       </div>
       <figcaption>
+        {note}
         <ul class="small">
           {[...worn].sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot)).map((a) => <li key={a.slot}>{a.name || a.id}</li>)}
           {worn.length === 0 && <li class="muted">No armor worn, or the Inventory API is off.</li>}

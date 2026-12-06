@@ -1,6 +1,6 @@
 import { Shell, usePlayer } from "../../player/Shell";
 import { ItemIcon } from "../../player/ItemIcon";
-import { Head } from "../../player/parts";
+import { Head, perHour, rateUnit } from "../../player/parts";
 import { abilityText, coins, num, signed, type Start } from "../../../lib/player";
 
 const SLOTS = ["Helmet", "Chestplate", "Leggings", "Boots", "Necklace", "Cloak", "Belt", "Gloves", "Bracelet"];
@@ -17,7 +17,7 @@ export default function StartPage() {
   const { data: d } = state;
   if (!d) return <Shell view="start" state={state} prices god />;
   const before = d.current?.rate ?? null, after = d.bestOwned?.rate ?? null;
-  const rate = (r: number | null) => r === null ? "rate unavailable" : `${d.lowerBound ? "≥ " : ""}${num(r)} ${d.unit}/h${d.coinsEach === null ? "" : `, ${coins(r * d.coinsEach)} coins`}`;
+  const rate = (r: number | null) => r === null ? "rate unavailable" : `${d.lowerBound ? "≥ " : ""}${perHour(r)} ${rateUnit(d.unit)}${d.coinsEach === null ? "" : `, ${coins(r * d.coinsEach)} coins`}`;
   const pieces = [...d.best].sort((a, b) => order(a.slot) - order(b.slot));
   return (
     <Shell view="start" state={state} prices god>

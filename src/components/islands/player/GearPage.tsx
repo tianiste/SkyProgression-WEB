@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { Shell, usePlayer } from "../../player/Shell";
 import { ItemIcon } from "../../player/ItemIcon";
-import { Head, maxOf, sourceValue } from "../../player/parts";
+import { Head, OPEN_END, maxOf, sourceValue } from "../../player/parts";
 import { abilityText, amount, num, type Gear, type Ledger, type Source } from "../../../lib/player";
 
 /** Where a source's category goes in the stat bar (the mod's buckets). */
@@ -83,7 +83,9 @@ function StatCard({ l, d }: { l: Ledger; d: Gear }) {
   let sum = 0;
   for (const s of counted) { sums.set(bucket(s.category), sums.get(bucket(s.category))! + (s.share ?? 0)); sum += s.share ?? 0; }
   const factor = l.stat === "PICKAXE_ABILITY_COOLDOWN" && sum > 0 ? l.total / sum : 1;
-  const scale = Math.max(l.total, max, 1e-9);
+  // A maximum that is only a lower bound takes OPEN_END of the bar; the hatched rest stands for the unknown part.
+  const open = l.attainable === null;
+  const scale = Math.max(l.total, max, 1e-9) / (open ? OPEN_END : 1);
   const hiddenCounts = new Map<string, number>();
   for (const s of hidden) hiddenCounts.set(STATE[s.state], (hiddenCounts.get(STATE[s.state]) ?? 0) + 1);
   const relevant = d.relevant.includes(l.stat);
@@ -97,17 +99,18 @@ function StatCard({ l, d }: { l: Ledger; d: Gear }) {
           {maxed && <span class="tick"> ✔</span>}
         </p>
       </header>
-      <div class="split" role="img" aria-label={BUCKETS.filter((b) => Math.abs(sums.get(b)!) > 1e-9).map((b) => `${b} ${amount(sums.get(b)! * factor, l.percent)}`).join(", ") || "No counted sources"}>
+      <div class={open ? "split open" : "split"} role="img" aria-label={(BUCKETS.filter((b) => Math.abs(sums.get(b)!) > 1e-9).map((b) => `${b} ${amount(sums.get(b)! * factor, l.percent)}`).join(", ") || "No counted sources") + (open ? "; maximum not fully known" : "")}>
         {BUCKETS.map((b) => {
           const v = sums.get(b)! * factor;
           return v > 1e-9 ? <span key={b} class={`b-${b.toLowerCase()}`} style={{ width: `${(100 * v) / scale}%` }} /> : null;
         })}
+        {open && <span class="xp-unknown" />}
       </div>
       <p class="muted small">
         {l.stat === "PICKAXE_ABILITY_COOLDOWN" ? <>Multiplies; parts sum {amount(l.flat, true)}</> : <>Flat {amount(l.flat, l.percent)}{l.multiplier !== 1 && <> ×{num(l.multiplier, 3)}</>}</>}
         {d.bestGear && l.equipped !== null && <> · worn {amount(l.equipped, l.percent)}</>}
         {!d.bestGear && l.bestOwned !== null && <> · best owned {amount(l.bestOwned, l.percent)}</>}
-        {l.attainable === null && l.unknownMaxima > 0 && <> · {l.unknownMaxima} unknown max</>}
+        {open && <> · max unknown{l.unknownMaxima > 0 ? ` (${l.unknownMaxima} ${l.unknownMaxima === 1 ? "source" : "sources"})` : ""}</>}
       </p>
       {l.stat === "BREAKING_POWER" && d.breakingPower !== null && l.total < d.breakingPower && <p class="warn small">Needs {d.breakingPower} for {d.methodLabel}</p>}
       <ul class="sources">

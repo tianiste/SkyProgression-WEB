@@ -310,6 +310,33 @@
   background: var(--accent-deep);
   box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.25);
 }
+/* A maximum that is only a lower bound: the known part fills up to the hatched end, which stays empty-looking. */
+.xp.open,
+.split.open {
+  display: flex;
+}
+.xp.open > span:first-child {
+  flex: none;
+}
+.xp-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1;
+}
+.xp-row > .xp {
+  flex: 1;
+}
+.xp > .xp-unknown,
+.split > .xp-unknown {
+  flex: 0 0 12%;
+  margin-left: auto;
+  height: 100%;
+  border-left: 1px dashed var(--muted);
+  background: repeating-linear-gradient(135deg, var(--muted) 0 1px, transparent 1px 5px);
+  box-shadow: none;
+}
 .meter.maxed .xp > span,
 .meter.maxed .tick {
   background: var(--xp);
@@ -371,6 +398,10 @@
   grid-area: cost;
   text-align: right;
   font-size: var(--step--1);
+}
+.upgrade-cost .per-coin {
+  display: block;
+  font-weight: 400;
 }
 .upgrade.blocked .upgrade-name {
   color: var(--core);
@@ -818,4 +849,97 @@
   .model-stage {
     width: 100%;
   }
+}
+
+/* Overview: what the model shows, next to it what the numbers use. */
+.model-caption {
+  margin: 0 0 0.35rem;
+}
+
+/* The page's options: always open on wider screens (no summary); on phones one "Options" line with the current method. */
+.player-options > summary {
+  display: none;
+}
+@media (max-width: 640px) {
+  .player-options {
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .player-options > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  .player-options > summary::-webkit-details-marker {
+    display: none;
+  }
+  .player-options > summary .muted {
+    font-weight: 400;
+    font-size: var(--step--1);
+  }
+  .player-options > summary::after {
+    content: "▾";
+    margin-left: auto;
+    color: var(--muted);
+  }
+  .player-options[open] > summary::after {
+    content: "▴";
+  }
+  .player-options .player-controls {
+    padding: 0 0.75rem 0.75rem;
+    margin: 0;
+  }
+  .player-options .player-controls select {
+    background: var(--bg);
+  }
+
+  /* Skill tabs: one compact row, icon over the name, still 48 px tall. */
+  .player-head .skill-tabs {
+    margin: 0.5rem 0 0.75rem;
+  }
+  .player-head .skill-tabs ul {
+    gap: 0.25rem;
+  }
+  .player-head .skill-tabs a {
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.25rem 0.15rem;
+    font-size: var(--step--1);
+    line-height: 1.1;
+  }
+  .player-name {
+    margin-bottom: 0.25rem;
+  }
+  .player-age {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Page tabs wrap instead of running off the edge. */
+  .player-tabs ul {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0 1rem;
+  }
+  .player-tabs a {
+    padding: 0.45rem 0;
+  }
+}
+
+/* Upgrades plan: a run of the same item opens to its single steps. */
+.run-steps {
+  margin-left: 1.5rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line);
+}
+.step-needs {
+  margin: 0;
+  color: var(--gold);
 }
