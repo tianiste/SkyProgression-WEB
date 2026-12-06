@@ -141,13 +141,14 @@ function Summary({ progress }: { progress: FamilyProgress[] }) {
   );
 }
 
+// Least health first: kills alone put one-kill bosses (Dragon, Ashfang) on top, and a kill is not the effort.
 const ORDERS: { id: Order; label: string; note: string }[] = [
-  { id: "kills", label: "Fewest kills", note: "Kills to the next tier." },
   { id: "health", label: "Least health", note: "Kills to the next tier × the mob's health (wiki): the damage the tier takes. Not time: no source has spawn or kill rates." },
+  { id: "kills", label: "Fewest kills", note: "Kills to the next tier." },
 ];
 
 function Closest({ progress, tips, sections, fishing }: { progress: FamilyProgress[]; tips: Record<string, Tip>; sections: Record<string, string>; fishing: number | null }) {
-  const [order, setOrder] = useState<Order>("kills");
+  const [order, setOrder] = useState<Order>("health");
   const [island, setIsland] = useState("");
   const [locked, setLocked] = useState(false);
   const all = rank(progress, order, fishing, locked).filter((p) => !island || p.island === island);
