@@ -33,8 +33,8 @@ Home                                  Guide
 +--------------------------------+    +--------------------------+--------+
 | logo   Guides  Ref  About    ◐ |    | Guides / Gemstones       | On this|
 +--------------------------------+    | Title (pixel)            | page   |
-| [mark] Mining guides for ...   |    | summary, byline          |  ...   |
-| [ Player name ][Pick a guide]   |    | [XP bar] [name][Check]   |        |
+| [mark] Guides and lookup ...   |    | summary, byline          |  ...   |
+| [ Player name ][Look up]       |    | [XP bar] [name][Check]   |        |
 | Guides                         |    | Where / Key blocks / Rate|        |
 |  ■ Gemstones  ■ Metals  ■ Ores |    | Gear          | HOTM     |        |
 |  links ...                     |    |  □ item, chips| powder   |        |

@@ -9,8 +9,9 @@ import GuideList from "../../components/GuideList.astro";
   <div class="seam" aria-hidden="true"></div>
   <GuideList filter showSummary={false} />
   <script>
-    // From the home page lookup: open each guide checked for that player.
-    const player = new URLSearchParams(location.search).get("player")?.trim() ?? "";
+    // From the home page lookup ("name", or "player" in older links): open each guide checked for that player.
+    const q = new URLSearchParams(location.search);
+    const player = (q.get("player") ?? q.get("name"))?.trim() ?? "";
     if (/^[A-Za-z0-9_]{1,16}$/.test(player)) {
       document.querySelectorAll<HTMLAnchorElement>('a[href^="/guides/"]').forEach((a) => {
         const url = new URL(a.href);
