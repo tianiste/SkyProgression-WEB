@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { SITE } from "../config";
 import ModrinthButton from "../components/ModrinthButton.astro";
+import ApiNotice from "../components/ApiNotice.astro";
 import { loadGear } from "../gear/load";
 
 interface Props {
@@ -11,10 +12,12 @@ interface Props {
   noindex?: boolean;
   /** A page's own 1200 x 630 share card; guides have one each (scripts/og-guides.mjs). */
   ogImage?: { src: string; alt: string };
+  /** Pages with player lookup: show a notice under the header while the hosted API reports lookups failing. */
+  lookups?: boolean;
 }
 
 const DEFAULT_OG = { src: "/brand/og-card.png", alt: "SkyProgression: a diamond pickaxe over an XP bar, and the name in pixel letters" };
-const { title, description = SITE.description, noindex = false, ogImage = DEFAULT_OG } = Astro.props;
+const { title, description = SITE.description, noindex = false, ogImage = DEFAULT_OG, lookups = false } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: Hypixel SkyBlock guides and player lookup`;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = new URL(path === "/" ? "/" : `${path}/`, SITE.url).href;
@@ -120,6 +123,7 @@ const current = (href: string, match?: string) => {
         </div>
       </div>
     </header>
+    {lookups && <ApiNotice />}
 
     <main id="main">
       <slot />

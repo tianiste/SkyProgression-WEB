@@ -1,0 +1,82 @@
+---
+import { SITE } from "../config";
+
+/**
+ * A small notice under the header on pages with player lookup, shown only when the hosted API reports lookups failing
+ * (src/lib/health.ts: one /health request per browser session, when the browser is idle; no polling). Static and hidden
+ * until then, so pages without a script or with a healthy API show nothing.
+ */
+---
+
+<div class="api-notice" data-api-notice hidden>
+  <p role="status">
+    <strong>Lookups down.</strong> <span data-api-notice-text></span>
+    <a href={SITE.companion} rel="noopener">Run the mod's local companion</a> to look players up with your own Hypixel key.
+  </p>
+  <button type="button" class="dismiss" data-api-notice-dismiss aria-label="Dismiss the notice about lookups">
+    <svg width="14" height="14" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="currentColor" d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  import { apiHealth, dismiss, dismissed, healthMessage } from "../lib/health";
+
+  const box = document.querySelector<HTMLElement>("[data-api-notice]");
+  async function check() {
+    if (!box || dismissed()) return;
+    const h = await apiHealth();
+    if (h.kind !== "outage") return;
+    box.querySelector("[data-api-notice-text]")!.textContent = healthMessage(h.code);
+    box.hidden = false;
+  }
+  box?.querySelector("[data-api-notice-dismiss]")?.addEventListener("click", () => {
+    dismiss();
+    box.hidden = true;
+  });
+  if ("requestIdleCallback" in window) requestIdleCallback(() => void check(), { timeout: 4000 });
+  else setTimeout(() => void check(), 1500);
+</script>
+
+<style>
+  .api-notice {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0.5rem 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .api-notice[hidden] {
+    display: none;
+  }
+  p {
+    flex: 1;
+    margin: 0;
+    max-width: none;
+    padding: 0.45rem 0.75rem;
+    border-left: 3px solid var(--gold);
+    background: var(--surface-2);
+    font-size: var(--step--1);
+  }
+  strong {
+    color: var(--gold);
+  }
+  .dismiss {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -0.15rem -0.5rem 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .dismiss:hover {
+    color: var(--text);
+  }
+</style>
