@@ -39,6 +39,12 @@ export const PEOPLE = {
   xwafless: { name: "xWafless", links: [] },
   minerle: { name: "Minerle", links: [] },
   lemoneater: { name: "LemonEater", links: [] },
+  "bestiary-community": { name: "Bestiary guide Discord", links: [] },
+  brayan: { name: "Brayan (BrayanOP)", links: [] },
+  parrot: { name: "Parrot", links: [] },
+  cocoagirlm4: { name: "cocoagirlm4", links: [] },
+  sq: { name: "Sq", links: [] },
+  strikaaaa: { name: "Strikaaaa", links: [] },
 } satisfies Record<string, Person>;
 
 export type PersonId = keyof typeof PEOPLE;

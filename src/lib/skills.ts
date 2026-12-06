@@ -57,4 +57,11 @@ export const SKILLS: Skill[] = [
       links: [{ href: "/reference/attributes/#fam-fishing", label: "Fishing attributes" }],
     },
   },
+  {
+    id: "bestiary",
+    label: "Bestiary",
+    community: "bestiary-community",
+    icon: "ROGUE_SWORD",
+    page: "bestiary",
+  },
 ];

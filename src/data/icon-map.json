@@ -33,7 +33,8 @@
     "magma-fields-fishing": "MAGMA_LORD_CHESTPLATE",
     "worm-fishing": "#d9622b",
     "squid-fishing": "ROD_OF_THE_SEA",
-    "trophy-fishing": "minecraft:item/tropical_fish"
+    "trophy-fishing": "minecraft:item/tropical_fish",
+    "bestiary": "ROGUE_SWORD"
   },
   "category": {
     "gemstones": "PERFECT_RUBY_GEM",
@@ -43,7 +44,8 @@
     "foraging": "WOOD",
     "fishing-basics": "FISHING_ROD",
     "fishing-methods": "minecraft:item/tropical_fish",
-    "other": "MITHRIL_ORE"
+    "other": "MITHRIL_ORE",
+    "bestiary": "ROGUE_SWORD"
   },
   "group": {
     "drill": "DIVAN_DRILL",

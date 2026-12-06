@@ -819,3 +819,39 @@
     width: 100%;
   }
 }
+
+/* Bestiary tab */
+.bestiary .skill-progress,
+.bestiary-closest {
+  max-width: 44rem;
+  margin-bottom: 1.25rem;
+}
+.bestiary-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+}
+.bestiary-list li + li {
+  margin-top: 0.5rem;
+}
+.bestiary-list p {
+  margin: 0;
+}
+.bestiary-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  align-items: baseline;
+}
+.bestiary-left {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.bestiary-islands {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 44rem;
+}
+.bestiary-islands summary {
+  cursor: pointer;
+  padding-bottom: 0.25rem;
+}
