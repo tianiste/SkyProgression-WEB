@@ -82,6 +82,8 @@ read as parent and child. Each is a real link, so a skill can be shared and work
   preflight and utilities generated only from `gear-ui`, so the rest of the site is untouched. shadcn's colour
   variables map to the site tokens under `.gr-ui`, so both themes and the theme button still apply. Set names are the
   short ones (`short` in the data); the official name is in a tooltip and in search.
+  Numbered tiers of one set (Perfect 1 to 13) share one tile with a tier picker; the toggle picks the tier shown, so
+  tiers can still be compared, and search ("perfect 12") narrows the picker.
   UX checks applied there: 8 px between toggles, best values marked with ▲ as well as colour, a "Show all" way out
   of an empty search, and no transitions under reduced motion.
   Comparing opens from a floating "Compare (n)" bar (2 to 4 sets; it rests above the footer) in a dialog, full
