@@ -10,6 +10,10 @@ contributors:
   - { id: meow, role: Maniac Miner HOTM tree picture }
 source: { name: Mining Cult Discord }
 updated: 2026-10-27
+notices:
+  - status: stale
+    date: 2026-10-06
+    text: "The max drill's note to use Blue Cheese if you do not drill swap predates update 0.27.2. Since then the guide says not to drill swap for Magma Fields gemstones (see How to mine): put Sunny Side on the main drill when it reaches the next tick threshold, otherwise keep Blue Cheese."
 where: The Magma Fields of the Crystal Hollows, in a lobby with steady 19 to 20 TPS, little structure grief and a day count under 10.
 blocks:
   - "Ruby, Amber, Sapphire, Jade, Amethyst and Topaz veins on a prepared route"
@@ -86,7 +90,7 @@ requirements:
     group: drill
     kind: item
     item: DIVAN_DRILL
-    note: Use the Blue Cheese omelette instead of Sunny Side if you do not drill swap.
+    note: "Use the Blue Cheese omelette instead of Sunny Side if you do not drill swap. (Dated note, 6 Oct 2026: this line predates update 0.27.2, after which the guide says not to drill swap here. Its How to mine rule: Sunny Side on the main drill when it reaches the next tick threshold, Blue Cheese otherwise.)"
     modifiers:
       - { kind: recomb }
       - { kind: reforge, id: heated }
