@@ -741,3 +741,20 @@ img {
   background: var(--surface);
   box-shadow: inset 0 -3px 0 var(--xp);
 }
+/* Four tabs do not fit one row on a phone: two rows of two. */
+@media (max-width: 36rem) {
+  .skill-tabs ul {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .skill-tabs li {
+    flex: 1 1 calc(50% - 0.25rem);
+    max-width: none;
+  }
+  .skill-tabs a {
+    min-height: 2.5rem;
+    font-size: var(--step-0);
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+}

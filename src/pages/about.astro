@@ -11,7 +11,7 @@ const guides = (await getCollection("guides")).sort((a, b) => a.data.title.local
 const trees = (await getCollection("trees")).filter((t) => t.data.status === "published");
 const hotfTrees = await getCollection("hotf");
 
-const COMMUNITIES = new Set<PersonId>(["mining-cult", "foraging-community", "casters"]);
+const COMMUNITIES = new Set<PersonId>(["mining-cult", "foraging-community", "casters", "bestiary-community"]);
 
 /** What each person made, collected from the guide and tree data. */
 const credits = new Map<PersonId, string[]>();
@@ -35,7 +35,7 @@ const people = [...credits.entries()]
 
   <h2>Authors</h2>
   <p>
-    Mining guides: <Credit id="mining-cult" />. Foraging: <Credit id="foraging-community" />. Fishing: <Credit id="casters" />.
+    Mining guides: <Credit id="mining-cult" />. Foraging: <Credit id="foraging-community" />. Fishing: <Credit id="casters" />. Bestiary: <Credit id="brayan" />.
     Published with the authors' permission; the content is theirs.
     {SITE.miningCultInvite && <> <a href={SITE.miningCultInvite}>Join the Mining Cult Discord</a> to ask the authors questions.</>}
   </p>
