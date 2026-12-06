@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import { Shell, usePlayer } from "../../player/Shell";
-import { Head } from "../../player/parts";
+import { Head, perHour } from "../../player/parts";
 import generated from "../../../data/icons.generated.json";
 import { PERKS, perkById, tierOf, type Perk } from "../../../data/perks";
 import { formatPowder } from "../../../lib/format";
@@ -67,7 +67,7 @@ function TreeGrid({ levels, off = [], mark, title, label }: {
 
 const POWDER = ["MITHRIL", "GEMSTONE", "GLACITE"] as const;
 const powderName = (k: string) => k[0]! + k.slice(1).toLowerCase();
-const rate = (n: number | null | undefined) => num(n, n !== null && n !== undefined && Math.abs(n) >= 1000 ? 0 : 1);
+const rate = perHour;
 const pct = (a: number | null | undefined, b: number | null | undefined) => (a == null || b == null || b <= 0 ? null : (a / b - 1) * 100);
 const powderText = (m: PowderMap) => POWDER.filter((k) => (m[k] ?? 0) > 0).map((k) => `${formatPowder(m[k]!)} ${powderName(k)}`).join(", ");
 
