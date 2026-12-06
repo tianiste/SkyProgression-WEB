@@ -9,9 +9,12 @@ interface Props {
   description?: string;
   /** Shells that only make sense with a player name in the URL. */
   noindex?: boolean;
+  /** A page's own 1200 x 630 share card; guides have one each (scripts/og-guides.mjs). */
+  ogImage?: { src: string; alt: string };
 }
 
-const { title, description = SITE.description, noindex = false } = Astro.props;
+const DEFAULT_OG = { src: "/brand/og-card.png", alt: "SkyProgression: a diamond pickaxe over an XP bar, and the name in pixel letters" };
+const { title, description = SITE.description, noindex = false, ogImage = DEFAULT_OG } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: Hypixel SkyBlock guides and player lookup`;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = new URL(path === "/" ? "/" : `${path}/`, SITE.url).href;
@@ -49,11 +52,11 @@ const current = (href: string, match?: string) => {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
-    {/* One wide card for every page (scripts/og-card.mjs). */}
-    <meta property="og:image" content={new URL("/brand/og-card.png", SITE.url).href} />
+    {/* The site's wide card (scripts/og-card.mjs) unless the page has its own. */}
+    <meta property="og:image" content={new URL(ogImage.src, SITE.url).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SkyProgression: a diamond pickaxe over an XP bar, and the name in pixel letters" />
+    <meta property="og:image:alt" content={ogImage.alt} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>

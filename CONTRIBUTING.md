@@ -8,6 +8,8 @@ Thanks for helping. Corrections to guides, new guides and fixes to the site are 
   first, or open an issue and we will check with them.
 - New guides need the author's permission to be published here. Say in the pull request that you have it.
 - Keep numbers as the author wrote them and set `updated:` to the day you checked the guide.
+- After adding a guide or changing its title, category or icon, run `node scripts/og-guides.mjs` and commit its share card
+  (`public/og/guides/<slug>.png`); `npm test` fails while a card is missing.
 - Use Hypixel IDs for items, pets, perks and attributes. The README explains the data format.
 
 ## Code

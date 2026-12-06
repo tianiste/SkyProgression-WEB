@@ -75,7 +75,11 @@ const toc: { id: string; label: string; icon: IconT }[] = [
 const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
 ---
 
-<Base title={`${g.title} guide`} description={g.summary}>
+<Base
+  title={`${g.title} guide`}
+  description={g.summary}
+  ogImage={{ src: `/og/guides/${guide.id}.png`, alt: `${g.title}: a ${skill.label} guide (${category.label}) on SkyProgression` }}
+>
   <div class="layout">
     <article>
       <header class="guide-head">
