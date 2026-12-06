@@ -178,6 +178,9 @@ function Closest({ progress, tips, sections, fishing }: { progress: FamilyProgre
         )}
       </div>
       <p class="small muted">{ORDERS.find((o) => o.id === order)!.note}</p>
+      <p class="small">
+        Which to hunt next and to which tier, with times: <a href={`/bestiary/?name=${encodeURIComponent(readQuery("bestiary").name)}`}>Bestiary planner</a>
+      </p>
       {rows.length === 0 ? (
         <p>Nothing left here.</p>
       ) : (
