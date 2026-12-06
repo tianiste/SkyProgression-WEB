@@ -4,6 +4,11 @@ export const SITE = {
   url: "https://skyprogression.dev",
   description: "Hypixel SkyBlock mining, foraging and fishing guides checked against your profile, player lookup, a Bestiary planner, a Magic Find planner and every armor set compared.",
   modrinth: "https://modrinth.com/mod/GUp2Satn",
+  /**
+   * Whether the mod's Modrinth listing is public. While false, every Modrinth link and button (header, home, guide
+   * pages, footer) is hidden, because the listing is not up yet. Set to true once it is: see docs/PLAN.md.
+   */
+  modrinthListed: false,
   /** The SkyProgression API (player lookup). PUBLIC_API_URL overrides it, e.g. a local `wrangler dev` on :8787. */
   api: (import.meta.env.PUBLIC_API_URL as string | undefined) ?? "https://api.skyprogression.dev",
   github: "https://github.com/tianiste/SkyProgression",

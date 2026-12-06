@@ -21,6 +21,11 @@ Design: **minimalist and responsive.** Mobile first, readable on a phone at 360 
 - **The engine stays in Java.** The site never re-implements calculations. Player features call our API, which forwards
   to the relay VM, where the companion service runs the same `core/` engine as the mod. Locally the companion also
   serves `/prices` and `/resale`; in relay mode it answers `/health`, `/profile`, `/uuid` and `POST /checklist` (phase 2).
+- **Modrinth links are hidden until the listing is public** (2026-12-06). The mod is not on Modrinth yet, so the
+  "Download on Modrinth" buttons (header, home "The mod", the "Get the mod" box on mining guides) and the footer's
+  Modrinth link render nothing; the GitHub links next to them stay. To add them back: make sure `SITE.modrinth` in
+  `src/config.ts` is the public project URL, set `SITE.modrinthListed` to `true`, run `npm run build` and check the header
+  on a phone (the button shrinks to an icon there). Both `ModrinthButton.astro` and the footer link read that one switch.
 - **Guides are data, not prose,** so they can become a checklist (see "Guide data model").
 - **License MIT,** README, CONTRIBUTING, no AI attribution anywhere, small commits pushed straight away, no secrets, item
   icons from FurfSky Reborn (with permission), then Hypixel's own SkyBlock pack and API (under Hypixel's license), then

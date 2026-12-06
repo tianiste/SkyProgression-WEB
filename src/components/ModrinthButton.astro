@@ -1,7 +1,7 @@
 ---
 /**
  * The site's main call to action: download the mod from Modrinth. Text and a pixel download arrow; Modrinth's own
- * logo is not used. "compact" is the header version.
+ * logo is not used. "compact" is the header version. Renders nothing while SITE.modrinthListed is false.
  */
 import { SITE } from "../config";
 
@@ -13,12 +13,12 @@ interface Props {
 const { size = "large", label = "Download on Modrinth" } = Astro.props;
 ---
 
-<a class:list={["dl", size]} href={SITE.modrinth}>
+{SITE.modrinthListed && <a class:list={["dl", size]} href={SITE.modrinth}>
   <svg width="16" height="16" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges">
     <path fill="currentColor" d="M3 0h2v3h2v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h2zM0 6h1v1h6v-1h1v2h-8z"></path>
   </svg>
   <span>{label}</span>
-</a>
+</a>}
 
 <style>
   /* A filled diamond-coloured button with a hard pixel shadow that drops away when pressed. */

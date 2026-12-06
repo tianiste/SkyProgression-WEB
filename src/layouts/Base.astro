@@ -130,7 +130,7 @@ const current = (href: string, match?: string) => {
         </p>
         <p>Not affiliated with Hypixel, Mojang or Microsoft.</p>
         <p class="links">
-          <a href={SITE.modrinth}>Modrinth</a>
+          {SITE.modrinthListed && <a href={SITE.modrinth}>Modrinth</a>}
           <a href={SITE.github}>Mod source</a>
           <a href={SITE.webGithub}>Site source</a>
         </p>
