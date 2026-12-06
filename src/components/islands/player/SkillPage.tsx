@@ -2,7 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { API_NAMES, apply, count, progressPercent, requestChecklist, reset, type Answer } from "../../../lib/checklist";
 import { LookupError, NAME, age, pageUrl, profileLabel, readQuery, type Query } from "../../../lib/player";
 import { SKILLS } from "../../../lib/skills";
-import { SkillTabs, joinList } from "../../player/Shell";
+import { COMPANION, SkillTabs, joinList } from "../../player/Shell";
 
 interface Props {
   skill: string;
@@ -99,6 +99,7 @@ export default function SkillPage({ skill: id }: Props) {
           <div class="player-error" role="alert">
             <p><strong>{error.message}</strong></p>
             {error.retry && <p><button type="button" class="link-button" onClick={() => setAttempt(attempt + 1)}>Try again</button></p>}
+            {(error as LookupError & { kind?: string }).kind === "outage" && <p><a href={COMPANION}>Set up the companion</a></p>}
             <p><a href="/player/">Other player</a></p>
           </div>
         )}

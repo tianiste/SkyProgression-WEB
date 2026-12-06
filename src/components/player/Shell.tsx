@@ -3,6 +3,10 @@ import { useEffect, useState } from "preact/hooks";
 import { ItemIcon } from "./ItemIcon";
 import { VIEWS, age, load, pageUrl, profileLabel, readQuery, LookupError, NAME, type Common, type Option, type Query, type View } from "../../lib/player";
 import { SKILLS } from "../../lib/skills";
+import { SITE } from "../../config";
+
+/** Where the local companion is set up; SITE.companion once the config has it. */
+export const COMPANION = (SITE as { companion?: string }).companion ?? "https://github.com/tianiste/SkyProgression/blob/main/docs/SETUP.md#local-companion";
 
 /** The page's query, its answer, and a setter that updates the URL and loads again. */
 export function usePlayer<T extends Common>(view: View) {
@@ -177,6 +181,7 @@ export function Shell<T extends Common>({ view, state, prices = false, cost = fa
           <div class="player-error" role="alert">
             <p><strong>{error.message}</strong></p>
             {error.retry && <p><button type="button" class="link-button" onClick={() => q && update({})}>Try again</button></p>}
+            {(error as LookupError & { kind?: string }).kind === "outage" && <p><a href={COMPANION}>Set up the companion</a></p>}
             <p><a href="/player/">Other player</a></p>
           </div>
         )}
