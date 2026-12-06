@@ -45,7 +45,8 @@ Home                                  Guide
 
 The HOTM column sits beside the gear from 1100 px up and above it below that. Below 1000 px the sticky contents list
 becomes a collapsed "On this page" menu under the XP bar, and each gear group can be collapsed. Below 640 px tables turn into stacked
-rows, the gear columns stack, and the navigation moves under the logo.
+rows, the gear columns stack, and below 720 px the navigation folds into a
+Menu button (a `<details>`, no script) with the download button reduced to its arrow.
 
 ## Skill tabs
 
