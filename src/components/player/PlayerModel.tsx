@@ -18,20 +18,20 @@ function webgl(): boolean {
 }
 
 /**
- * The player in their worn armor: a flat front view first, then (when the browser has WebGL, the panel is on screen and
+ * The player in their armor (worn by default; {@code armor} picks another set, such as the one the stats use): a flat front view first, then (when the browser has WebGL, the panel is on screen and
  * motion is not reduced) a slowly turning 3D model; skinview3d and three.js load only then. With reduced motion the 3D
  * model is one click away and does not turn by itself.
  */
-export function PlayerModel({ data, note }: { data: Common; note?: ComponentChildren }) {
+export function PlayerModel({ data, note, armor = data.model.armor }: { data: Common; note?: ComponentChildren; armor?: Common["model"]["armor"] }) {
   const flat = useRef<HTMLDivElement>(null);
   const holder = useRef<HTMLDivElement>(null);
   const [tex, setTex] = useState<HTMLCanvasElement | null>(null);
   const [mode, setMode] = useState<"flat" | "loading" | "3d">("flat");
   const [can3d, setCan3d] = useState(false);
   const [spin, setSpin] = useState(true);
-  const viewer = useRef<{ dispose(): void; autoRotate: boolean } | null>(null);
+  const viewer = useRef<{ dispose(): void; autoRotate: boolean; loadSkin(skin: HTMLCanvasElement, options: { model: "slim" | "default" }): void } | null>(null);
   const slim = data.model.skin?.slim ?? false;
-  const key = `${data.model.skin?.hash ?? ""}|${data.model.armor.map((a) => `${a.id}${a.color}${a.texture}`).join(",")}`;
+  const key = `${data.model.skin?.hash ?? ""}|${armor.map((a) => `${a.id}${a.color}${a.texture}`).join(",")}`;
 
   // Texture: skin, then any player-head helmets.
   useEffect(() => {
@@ -39,7 +39,7 @@ export function PlayerModel({ data, note }: { data: Common; note?: ComponentChil
     (async () => {
       const skin = await loadImage(texture(data.model.skin?.hash ?? STEVE)).catch(() => null);
       const heads = new Map<string, HTMLImageElement>();
-      for (const a of data.model.armor) {
+      for (const a of armor) {
         if (a.texture && !heads.has(a.texture)) {
           const img = await loadImage(texture(a.texture)).catch(() => null);
           if (img) heads.set(a.texture, img);
@@ -47,8 +47,8 @@ export function PlayerModel({ data, note }: { data: Common; note?: ComponentChil
       }
       // FurfSky Reborn armor textures by item ID ("name", or "name:1" when the set has one layer); see scripts/import-armor.mjs.
       const textures = new Map<string, ArmorTexture>();
-      const map = data.model.armor.length === 0 ? {} : await fetch("/armor/map.json").then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : {})).catch(() => ({}));
-      for (const a of data.model.armor) {
+      const map = armor.length === 0 ? {} : await fetch("/armor/map.json").then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : {})).catch(() => ({}));
+      for (const a of armor) {
         const entry = (map as Record<string, string>)[a.id];
         if (!entry) continue;
         const [name, only] = entry.split(":");
@@ -57,7 +57,7 @@ export function PlayerModel({ data, note }: { data: Common; note?: ComponentChil
         const img = await loadImage(`/armor/${name}_layer_${n}.png`).catch(() => null);
         if (img) textures.set(a.id, n === 2 ? { layer2: img } : { layer1: img });
       }
-      if (live) setTex(compose(skin, data.model.armor, heads, textures));
+      if (live) setTex(compose(skin, armor, heads, textures));
     })();
     return () => { live = false; };
   }, [key]);
@@ -68,6 +68,8 @@ export function PlayerModel({ data, note }: { data: Common; note?: ComponentChil
     const c = frontView(tex, slim, 6);
     c.setAttribute("aria-hidden", "true");
     flat.current.replaceChildren(c);
+    // An open 3D model takes the new armor in place, keeping its angle and turning.
+    viewer.current?.loadSkin(tex, { model: slim ? "slim" : "default" });
   }, [tex]);
 
   // 3D when visible and allowed.
@@ -113,7 +115,6 @@ export function PlayerModel({ data, note }: { data: Common; note?: ComponentChil
     }
   }
 
-  const worn = data.model.armor;
   const order = ["helmet", "chestplate", "leggings", "boots"];
   return (
     <figure class="model">
@@ -124,8 +125,8 @@ export function PlayerModel({ data, note }: { data: Common; note?: ComponentChil
       <figcaption>
         {note}
         <ul class="small">
-          {[...worn].sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot)).map((a) => <li key={a.slot}>{a.name || a.id}</li>)}
-          {worn.length === 0 && <li class="muted">No armor worn, or the Inventory API is off.</li>}
+          {[...armor].sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot)).map((a) => <li key={a.slot}>{a.name || a.id}</li>)}
+          {armor.length === 0 && <li class="muted">{armor === data.model.armor ? "No armor worn, or the Inventory API is off." : "No armor counted."}</li>}
         </ul>
         {mode === "flat" && can3d && <button type="button" class="link-button" onClick={() => void show(false)}>Show in 3D</button>}
         {mode === "loading" && <span class="muted small">Loading the 3D model…</span>}

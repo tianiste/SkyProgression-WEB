@@ -40,7 +40,18 @@ export interface Common {
   costModes?: Option[];
   godPotion: boolean;
   efficiency: number;
-  model: { skin: { hash: string; slim: boolean } | null; armor: ArmorPiece[] };
+  model: {
+    skin: { hash: string; slim: boolean } | null;
+    /** What is worn now. */
+    armor: ArmorPiece[];
+    /**
+     * The armor the page's stats use (best owned for the method), same shape; absent from older services, when the stats
+     * use the worn gear, or when the inventory cannot be read.
+     */
+    usedArmor?: ArmorPiece[];
+    /** True when usedArmor is the worn armor. */
+    usedArmorWorn?: boolean;
+  };
 }
 
 export interface Source {

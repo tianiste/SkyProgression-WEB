@@ -1,3 +1,4 @@
+import { useState } from "preact/hooks";
 import { Shell, usePlayer } from "../../player/Shell";
 import { ItemIcon } from "../../player/ItemIcon";
 import { Head, Meter, UpgradeLine, MethodChart, perHour, rateUnit } from "../../player/parts";
@@ -8,9 +9,13 @@ import { coins, num, pageUrl, type Overview } from "../../../lib/player";
 export default function OverviewPage() {
   const state = usePlayer<Overview>("overview");
   const { data: d, q, update } = state;
-  // The model wears what the player has on now; the stats use the best owned loadout, which can be other armor.
+  // The model wears what the player has on now; the stats use the best owned loadout, which can be other armor. Services
+  // that send that armor (model.usedArmor) let the model show it; older ones only get the caption pointing to Gear used.
+  const [shown, setShown] = useState<"worn" | "used">("worn");
   const used = new Set(d?.loadout.map((p) => p.id) ?? []);
-  const sameArmor = !d || d.model.armor.every((a) => used.has(a.id));
+  const sameArmor = !d || (d.model.usedArmor ? d.model.usedArmorWorn !== false : d.model.armor.every((a) => used.has(a.id)));
+  const choose = !!d?.model.usedArmor && d.model.usedArmorWorn === false;
+  const usedShown = choose && shown === "used";
   return (
     <Shell view="overview" state={state} prices cost god>
       {d && q && (
@@ -24,11 +29,25 @@ export default function OverviewPage() {
           <div class="stack">
             <section class="panel" aria-labelledby="model-title">
               <h2 id="model-title" class="visually-hidden">{d.player} in their armor</h2>
-              <PlayerModel data={d} note={
-                <p class="model-caption small">
-                  <strong>Wearing now.</strong>{" "}
-                  {sameArmor ? "The stats use this armor." : <>The stats use your best owned gear: see <a href="#loadout-title">Gear used</a>.</>}
-                </p>
+              <PlayerModel data={d} armor={usedShown ? d.model.usedArmor : d.model.armor} note={
+                <>
+                  {choose && (
+                    <div class="chips" role="group" aria-label="Armor on the model">
+                      <button type="button" aria-pressed={!usedShown} onClick={() => setShown("worn")}>Worn now</button>
+                      <button type="button" aria-pressed={usedShown} onClick={() => setShown("used")}>Used for stats</button>
+                    </div>
+                  )}
+                  <p class="model-caption small">
+                    {usedShown ? (
+                      <><strong>Used for stats.</strong> Your best owned armor; the rest is in <a href="#loadout-title">Gear used</a>.</>
+                    ) : (
+                      <>
+                        <strong>Wearing now.</strong>{" "}
+                        {sameArmor ? "The stats use this armor." : choose ? "The stats use other armor." : <>The stats use your best owned gear: see <a href="#loadout-title">Gear used</a>.</>}
+                      </>
+                    )}
+                  </p>
+                </>
               } />
             </section>
             <section class="panel" aria-labelledby="rate-title">
