@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import BestiaryHunt from "../components/islands/BestiaryHunt";
+import { familyIcons } from "../bestiary/icons";
+import { guideTips } from "../lib/bestiary-tips";
+
+const { tips } = await guideTips();
+import "../styles/bestiary.css";
+---
+
+<Base title="Bestiary" description="Which Hypixel SkyBlock Bestiary family to hunt next, and to which tier, from your profile's kills.">
+  <h1>Bestiary</h1>
+  <p class="lead">Your next hunt: which mob, to which tier. How to hunt each one: the <a href="/guides/bestiary/">Bestiary guide</a>.</p>
+  <div class="seam" aria-hidden="true"></div>
+  <BestiaryHunt client:only="preact" icons={familyIcons()} tips={tips} />
+  <noscript><p>The Bestiary guide needs JavaScript.</p></noscript>
+  <p class="muted small bh-foot">
+    Kill tables: <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO">NotEnoughUpdates-REPO</a>. Fishing levels: <a href="https://hypixelskyblock.minecraft.wiki">Official Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0). Tips: the <a href="/guides/bestiary/">Bestiary guide</a>. Kills per hour are estimates until you
+    set your own. Bestiary Magic Find of +3 a tier is not checked since the 0.27.3 Magic Find
+    rework.
+  </p>
+</Base>

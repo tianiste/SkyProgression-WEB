@@ -56,6 +56,17 @@ Official Hypixel SkyBlock Wiki (<https://hypixelskyblock.minecraft.wiki>, CC BY-
 short paraphrases with links to the pages and revisions they come from; that paraphrased advice is shared under
 CC BY-NC-SA 3.0, not the MIT License.
 
+## Bestiary data
+
+File: `src/data/bestiary.json` (read by the player Bestiary tab and the `/bestiary/` planner), built by
+`scripts/import-bestiary.mjs` from `scripts/bestiary/fetch-wiki.mjs` downloads. Families, kill thresholds and API kill keys from NotEnoughUpdates-REPO
+(<https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO>, MIT License, Copyright (c) 2020 Moulberry),
+`constants/bestiary.json` at commit `0c6de2e39078803bde1bf84fb4bc9503168ccc53`. Mob levels, health, spawn places and
+conditions, and sea creature fishing levels, weights and baits from the Official Hypixel SkyBlock Wiki
+(<https://hypixelskyblock.minecraft.wiki>, CC BY-NC-SA 3.0): its `mob_bestiary` and `mob_stats` buckets and each
+family's page, stored as facts with the page and revision they come from; those facts are shared under CC BY-NC-SA 3.0,
+not the MIT License.
+
 ## Market data
 
 The Magic Find planner's Auction House prices come from SkyCofl (<https://sky.coflnet.com>) through the SkyProgression

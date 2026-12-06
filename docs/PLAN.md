@@ -301,6 +301,22 @@ Formulas, Attributes, Magic Find, Parties and Loot Share. Ways to fish: Striders
   until `scripts/import-icons.mjs` is run.
 - **Permission:** get the authors' permission before publishing. The worm and squid guides have no named author in the paste.
 
+## Bestiary (2026-12-06)
+
+A Bestiary skill tab: the community Bestiary guide (Brayan and editors, posted before the Foraging update) and a player
+tab ranking every family the player has not maxed.
+
+- **Second exception to "the engine stays in Java",** after the Magic Find planner: `src/lib/bestiary.ts` turns kills
+  into tiers and ranks families on the site. It is table lookups over `src/data/bestiary.json`, not a stats model, and
+  it needs no relay redeploy. Move it to `core/` if the mod ever shows Bestiary.
+- **Data:** NEU's kill thresholds (359 families) and, for every family, wiki facts: level, health, spawn place and
+  condition, and for sea creatures fishing level, weight and bait. Milestones are 10 family tiers (wiki Bestiary page).
+- **No kill rates:** the wiki has spawn timings for 4 mobs, so there is no time per tier. "Least health" (kills left ×
+  the weakest mob's health) is the damage the next tier takes. A time model needs measured kill rates per family.
+- **Gates:** only the fishing level is checked. Slayer tiers, dungeon floors and Garden levels show as text, because the
+  profile route does not give Garden levels and slayer tiers need their own rules.
+- **Permission:** get Brayan's permission and the guide Discord's real name ("Bestiary guide Discord" is a placeholder).
+
 ## To do
 
 - **Redeploy the relay** with the mod's `7842b64` (foraging attribute rarities) and the fishing attribute rarities, so maxed attributes stop showing

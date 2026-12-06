@@ -9,6 +9,7 @@ export const CATEGORIES = [
   { id: "foraging", label: "Foraging", swatch: "#6f8f3a", skill: "foraging" },
   { id: "fishing-basics", label: "Progression and setup", swatch: "#3f7fbf", skill: "fishing" },
   { id: "fishing-methods", label: "Ways to fish", swatch: "#d9622b", skill: "fishing" },
+  { id: "bestiary", label: "Bestiary", swatch: "#9c2f2f", skill: "bestiary" },
   { id: "other", label: "Other", swatch: "#8ef04a", skill: "mining" },
 ] as const;
 

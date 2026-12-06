@@ -1,0 +1,566 @@
+/*
+ * Bestiary next-hunt guide (/bestiary/). One colour code everywhere: XP green is done, gold is this hunt, slot grey
+ * is later. The hero card is the page's one bold element; the queue and the grid stay flat.
+ */
+.bh p {
+  margin: 0;
+}
+.bh-note {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.bh-t {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* Profile box: a quiet line once loaded, a framed prompt while empty. */
+.bh-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.bh-profile.empty {
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+.bh-profile .lookup-who {
+  font-weight: 600;
+}
+
+/* Filters: activity (one row, scrolls sideways on phones), then place, status and search, then the active chips. */
+.bh-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.bh-activities {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+.bh-activities button {
+  flex: none;
+  font: 600 var(--step-0) var(--font-pixel);
+  min-height: 2.5rem;
+  padding: 0.2rem 0.85rem;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.bh-activities button:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+.bh-activities button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.bh-activities button:disabled,
+.bh-seg button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.bh-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.bh-select select {
+  max-width: 16rem;
+}
+.bh-search {
+  flex: 1 1 10rem;
+  max-width: 16rem;
+}
+.bh-search input {
+  width: 100%;
+}
+.bh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.bh-chip {
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.bh-chip:hover {
+  border-color: var(--gold);
+}
+.bh-chip span {
+  margin-left: 0.2rem;
+  color: var(--muted);
+}
+.bh-clear {
+  margin-left: 0.25rem;
+  font-size: var(--step--1);
+}
+.bh .bh-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+/* Goal buttons and the "I farm" picker. */
+.bh-goals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.bh-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.bh-seg button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.5rem;
+  padding: 0.2rem 0.9rem;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.bh-seg button:hover {
+  border-color: var(--gold);
+}
+.bh-seg button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--surface-2);
+}
+.bh-farm {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+.bh-farm select,
+.bh-sort select,
+.bh-select select,
+.bh-search input,
+.bh-rate input {
+  font: inherit;
+  min-height: 2.5rem;
+  padding: 0.2rem 0.5rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Hero card. */
+.bh-hero {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow:
+    inset 0 0 0 2px var(--surface),
+    inset 0 0 0 4px color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: var(--radius);
+}
+.bh-portrait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  align-self: start;
+  background: color-mix(in srgb, var(--gold) 14%, var(--slot-bg));
+  box-shadow:
+    inset 3px 3px 0 var(--slot-dark),
+    inset -3px -3px 0 var(--slot-light);
+  font: 600 var(--step-4) / 1 var(--font-pixel);
+  color: var(--xp);
+}
+.bh-body {
+  min-width: 0;
+}
+.bh-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.75rem;
+}
+.bh-name h2 {
+  margin: 0;
+  font: 600 var(--step-3) / 1.05 var(--font-pixel);
+}
+.bh-tag {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  padding: 0.05rem 0.5rem;
+}
+.bh .bh-jump {
+  margin: 0.5rem 0 0.9rem;
+  font: 600 clamp(2.25rem, 7vw, 3.75rem) / 1 var(--font-pixel);
+  color: var(--gold);
+  white-space: nowrap;
+}
+.bh-jump small {
+  font-size: 0.45em;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Tier track: one pip per tier, the stop flag over the last gold pip. */
+.bh-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding-top: 1.35rem;
+}
+.bh-pip {
+  height: 1.1rem;
+  background: var(--slot-bg);
+  box-shadow: inset 0 -2px 0 var(--slot-dark);
+}
+.bh-pip.done {
+  background: var(--xp);
+}
+.bh-pip.now {
+  background: var(--gold);
+}
+.bh-flag {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.bh-flag::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.9rem;
+  height: 1.9rem;
+  border-left: 2px dashed var(--gold);
+}
+.bh-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.bh-legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.35rem;
+  vertical-align: -1px;
+  background: var(--slot-bg);
+  outline: 1px solid var(--line);
+}
+.bh-legend i.done {
+  background: var(--xp);
+}
+.bh-legend i.now {
+  background: var(--gold);
+}
+
+.bh-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin: 1.1rem 0;
+}
+.bh-fact {
+  padding: 0.6rem 0.75rem;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+.bh-fact b {
+  display: block;
+  font: 600 var(--step-1) / 1.15 var(--font-pixel);
+  white-space: nowrap;
+}
+.bh-fact span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.bh-mf {
+  color: var(--stat-aqua);
+}
+
+.bh-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.bh-btn {
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.bh-btn:hover {
+  border-color: var(--gold);
+}
+.bh-btn.main {
+  color: var(--accent-ink);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.bh-btn.main:hover {
+  filter: brightness(1.08);
+}
+.bh .bh-why {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+/* Section heads. */
+.bh-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin: 2rem 0 0.75rem;
+  font: 600 var(--step-1) / 1.2 var(--font-pixel);
+}
+.bh-h h2 {
+  margin: 0;
+  font: inherit;
+}
+.bh-h span {
+  font: 400 var(--step--1) var(--font-text);
+  color: var(--muted);
+}
+.bh-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 400 var(--step--1) var(--font-text);
+  color: var(--muted);
+}
+
+/* Queue of the next four hunts. */
+.bh-queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bh-q {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.bh-q:hover,
+.bh-tile:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+.bh-q b,
+.bh-tile b {
+  display: block;
+  font: 600 1rem / 1.2 var(--font-pixel);
+}
+.bh-qr {
+  text-align: right;
+}
+.bh-n {
+  display: block;
+  font: 600 0.8125rem var(--font-pixel);
+  color: var(--muted);
+}
+.bh-m {
+  font: 600 1rem var(--font-pixel);
+  white-space: nowrap;
+}
+
+/* Every family. */
+.bh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.6rem;
+}
+.bh-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.75rem 0.6rem 0.6rem;
+  font: inherit;
+  text-align: center;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.bh-tile b {
+  font-size: 0.875rem;
+}
+.bh-tile .bh-tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0 0.35rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bh-tile.next {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+.bh-tile.max {
+  opacity: 0.6;
+  cursor: default;
+}
+.bh-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--slot-bg);
+  overflow: hidden;
+}
+.bh-bar i {
+  display: block;
+  height: 100%;
+  background: var(--xp);
+}
+.bh-st {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.bh-st.go {
+  color: var(--gold);
+}
+.bh-st.later {
+  color: var(--muted);
+}
+.bh-st.max {
+  color: var(--xp);
+}
+
+/* Icons: an item texture in a slot, or the family's initial. */
+.bh-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.bh-icon img {
+  width: 100%;
+  height: 100%;
+}
+.bh-initial {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font: 600 calc(100% + 0.5rem) / 1 var(--font-pixel);
+  color: var(--muted);
+  background: var(--slot-bg);
+  box-shadow:
+    inset 2px 2px 0 var(--slot-dark),
+    inset -2px -2px 0 var(--slot-light);
+}
+.bh-portrait .bh-initial {
+  font-size: var(--step-4);
+  background: transparent;
+  box-shadow: none;
+  color: var(--gold);
+}
+
+/* Kills per hour. */
+.bh-rates {
+  margin-top: 2rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.bh-rates summary {
+  font: 600 var(--step-0) var(--font-pixel);
+  cursor: pointer;
+}
+.bh-rates[open] summary {
+  margin-bottom: 0.5rem;
+}
+.bh-rate-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.4rem 1.5rem;
+  margin: 0.75rem 0;
+}
+.bh-rate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem 3rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bh-rate input {
+  width: 100%;
+  min-height: 2.25rem;
+}
+.bh-foot {
+  margin-top: 2rem;
+}
+
+@media (max-width: 600px) {
+  .bh-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bh-portrait {
+    width: 6rem;
+  }
+  .bh-grid {
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  }
+}

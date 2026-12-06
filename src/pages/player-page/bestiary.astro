@@ -1,0 +1,12 @@
+---
+import PlayerLayout from "../../layouts/PlayerLayout.astro";
+import Page from "../../components/islands/player/BestiaryPage";
+import { guideTips } from "../../lib/bestiary-tips";
+
+/** The Bestiary tab, with the Bestiary guide's tips (src/lib/bestiary-tips.ts). */
+const { tips, sections } = await guideTips();
+---
+
+<PlayerLayout title="Bestiary">
+  <Page client:load tips={tips} sections={sections} />
+</PlayerLayout>

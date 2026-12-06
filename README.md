@@ -18,6 +18,7 @@ npm install
 npm run dev       # http://localhost:4321
 npm run build     # type check, then a static build in dist/
 npm run preview   # serve dist/
+npm test          # unit tests (Node's test runner): the Bestiary planner and its data
 ```
 
 ## Project layout
@@ -31,9 +32,10 @@ npm run preview   # serve dist/
 | `src/schema/guide.ts` | The guide data model (zod); also served as JSON Schema at `/schema/guide.json` |
 | `src/data/` | Perk layout, item names, credited people |
 | `src/lib/skills.ts`, `src/lib/categories.ts` | The skills, in tab order, and the guide categories under each |
-| `src/pages/` | Routes: `/`, `/guides` (a tab per skill: `#mining`, `#foraging`, `#fishing`), `/guides/<guide>` (with its HOTM trees), `/player`, `/magic-find`, `/reference/*`, `/about` |
+| `src/pages/` | Routes: `/`, `/guides` (a tab per skill: `#mining`, `#foraging`, `#fishing`), `/guides/<guide>` (with its HOTM trees), `/player`, `/magic-find`, `/bestiary`, `/reference/*`, `/about` |
 | `src/pages/player-page/` | Static shells for `/player/<name>/` (Mining: Overview, `gear/`, `upgrades/`, `methods/`, `start/`, `hotm/`) and `/player/<name>/foraging/` and `/player/<name>/fishing/` (the upgrade paths) |
 | `src/magic-find/`, `src/components/magic-find/`, `src/components/islands/MagicFindPlanner.tsx` | The Magic Find planner at `/magic-find/` (see below) |
+| `src/bestiary/`, `src/components/islands/BestiaryHunt.tsx` | The Bestiary guide at `/bestiary/` (see below) |
 | `src/config.ts` | Site settings, including the Mining Cult Discord invite |
 
 ## Add a guide
@@ -115,6 +117,48 @@ keeps its member reader) and only the UI, the API calls and number formatting (`
   saved in `localStorage` under `mf-planner`.
 - Icons: `src/magic-find/icon-map.json` names an item per source; the site's own icon wins, then
   `src/magic-find/icons.json` (files in `public/magic-find/icons/`). The page resolves them at build time.
+
+## Bestiary
+
+The Bestiary tab (`/player/<name>/bestiary/`) reads kill counts from the API's `/magic-find/profile` and ranks the
+families a player has not maxed by kills to the next tier, or by the health those kills add up to. The engine is
+`src/lib/bestiary.ts`; its data is `src/data/bestiary.json` (NEU's kill table plus wiki mob facts, see
+THIRD_PARTY_NOTICES.md). Sea creatures above the player's fishing level are hidden. Tips come from the Bestiary guide:
+`src/pages/player-page/bestiary.astro` matches its `- **Mob** - tip` lines to families by name, with `ALIASES` for
+renamed mobs. To refresh the data:
+
+```sh
+node scripts/bestiary/fetch-wiki.mjs <raw folder>
+node scripts/import-bestiary.mjs <NEU-REPO constants/bestiary.json> <NEU commit> <raw folder>
+```
+
+### Next-hunt planner
+
+`/bestiary/` (in the top navigation) tells the player which family to hunt next and to which tier. It reads the same
+`src/data/bestiary.json` through `ISLANDS` in `src/lib/bestiary.ts`. The plan and the filters are `src/bestiary/hunt.ts`
+(pure functions, tested by `npm test`):
+
+- A hunt takes every tier that costs at most 10 minutes on its own, up to about 40 minutes in all, and always at
+  least the next tier.
+- Goals: Fastest (most tiers per minute, with 3 minutes of travel per hunt), Magic Find (the family the player farms
+  first) and One island (the place with the most tiers in its hunts first). A tapped family goes first.
+- Filters, in this order: activity (one row of buttons), island or place, status (Unfinished, Almost there = the next
+  tier under 5 minutes, Maxed) and a name search. They limit the next hunt, the queue and the grid together; options
+  that would leave nothing are greyed out, and the active ones show as chips. The grid sorts by time to the next tier,
+  tiers left or name.
+- `src/bestiary/families.ts` maps each NEU island id to an activity in one table (critters are always Hunting;
+  Lotus Atoll is Other until it is clear where it belongs).
+- Kills: the profile's `bestiary.kills`, as on the player tab; without a profile every family starts at 0, and
+  "Reached tier" marks count where they are higher.
+- Kills per hour are not measured (the player tab shows no times for that reason). The planner needs a rate, so
+  `families.ts` estimates one from the family's last tier (about 60 hours to max, faster for the Private Island,
+  Farming Islands and critters), with hand estimates for some families and the Magic Find mobs' own guesses. The page
+  labels them as estimates until the player sets their own.
+- Bestiary Magic Find is shown as +3 a tier (`BESTIARY_MF_PER_TIER`), which has not been checked since the 0.27.3
+  Magic Find rework; the page says so.
+- Icons: a family with a fitting site icon (`ICON` in `families.ts`) shows it, others their initial. Settings and
+  filters are saved in `localStorage` under `bestiary-hunt`.
+
 
 ## Deploy
 
