@@ -1,5 +1,5 @@
 import { SITE } from "../config";
-import { LookupError, NOT_AVAILABLE, lookupMessage } from "../lib/player";
+import { LookupError, SERVER_DOWN, lookupError } from "../lib/player";
 import type { BossId } from "./sources";
 import { BOSSES } from "./sources";
 
@@ -18,14 +18,11 @@ export async function loadProfiles(name: string): Promise<ProfilesAnswer> {
   try {
     response = await fetch(`${SITE.api}/magic-find/profile?ign=${encodeURIComponent(name)}`);
   } catch {
-    // An API without the route refuses the page's origin, which the browser reports as a network error.
-    throw new LookupError(UNAVAILABLE);
+    // No answer: the server is down, or a failed answer came without CORS headers.
+    throw new LookupError(SERVER_DOWN);
   }
   const body = (await response.json().catch(() => ({}))) as { player?: string; uuid?: string; fetchedAt?: string; data?: { profiles?: Profile[] | null }; error?: string; code?: string };
-  if (!response.ok) {
-    const text = lookupMessage(response.status, body.code, body.error, name);
-    throw new LookupError(text === NOT_AVAILABLE ? UNAVAILABLE : text);
-  }
+  if (!response.ok) throw lookupError(response.status, body.code, body.error, name, UNAVAILABLE);
   return { player: body.player ?? name, uuid: body.uuid ?? "", fetchedAt: body.fetchedAt ?? "", profiles: body.data?.profiles ?? [] };
 }
 

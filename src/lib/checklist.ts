@@ -3,7 +3,7 @@
  * answer into a static page, whose to-do rows carry data-requirement. Used by guide pages and by a skill's player page.
  */
 import { SITE } from "../config";
-import { LookupError, type ProfileInfo } from "./player";
+import { LookupError, SERVER_DOWN, lookupError, type ProfileInfo } from "./player";
 
 export type State = "owned" | "partial" | "missing" | "unknown" | "manual";
 interface Part { part: string; modifier?: number; text: string; have?: string }
@@ -59,23 +59,12 @@ export async function requestChecklist(guide: string, player: string, profile = 
     });
   } catch (e) {
     if (signal?.aborted) throw e;
-    // An API without /checklist refuses the page's origin, which the browser reports as a network error.
-    throw new LookupError(NOT_AVAILABLE);
+    // No answer: the server is down, or a failed answer came without CORS headers.
+    throw new LookupError(SERVER_DOWN);
   }
   const body = (await response.json().catch(() => ({}))) as Partial<Answer> & { error?: string; code?: string };
-  if (!response.ok) throw new LookupError(message(response.status, body.code, body.error, player), response.status !== 404 && response.status !== 400);
+  if (!response.ok) throw lookupError(response.status, body.code, body.error, player, NOT_AVAILABLE);
   return body as Answer;
-}
-
-function message(status: number, code: string | undefined, error: string | undefined, player: string): string {
-  if (status === 404 && code === "unknown_endpoint") return NOT_AVAILABLE;
-  if (code === "unavailable") return NOT_AVAILABLE;
-  if (status === 404) return error && !/^Minecraft player not found/.test(error) ? `${error}.`.replace(/\.\.$/, ".") : `No player named ${player}.`;
-  if (status === 429) return "Too many lookups. Try again in a minute.";
-  if (code === "bad_key") return "Can't reach Hypixel. Try again later.";
-  if (status === 400) return error ?? "That request was not valid.";
-  if (status === 403) return NOT_AVAILABLE;
-  return "Server down. Try again later.";
 }
 
 export interface Counts {

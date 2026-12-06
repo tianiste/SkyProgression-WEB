@@ -278,9 +278,27 @@ export function pageUrl(q: Query): string {
   return `/player/${encodeURIComponent(q.name)}/${q.view === "overview" ? "" : `${q.view}/`}${search ? `?${search}` : ""}`;
 }
 
+/**
+ * Why a lookup failed, from the API's status and code. "outage": the server can't read Hypixel (its development key
+ * lapsed: code bad_key) or the profile server is down (relay, upstream, 5xx, no answer). The rest are about the request.
+ */
+export type LookupKind = "outage" | "not_found" | "rate_limited" | "busy" | "unavailable" | "invalid";
+
 export class LookupError extends Error {
-  constructor(message: string, readonly retry = true) { super(message); }
+  constructor(message: string, readonly retry = true, readonly kind: LookupKind = "outage") { super(message); }
 }
+
+export function lookupKind(status: number, code: string | undefined): LookupKind {
+  if (code === "unavailable" || code === "unknown_endpoint" || status === 403) return "unavailable";
+  if (status === 404) return "not_found";
+  if (status === 429) return "rate_limited";
+  if (code === "prices_loading") return "busy";
+  if (status === 400 || status === 413) return "invalid";
+  return "outage";
+}
+
+/** Shown when the server can't be reached at all (no answer, or the browser blocked a failed one). */
+export const SERVER_DOWN = "Can't reach the profile server. Try again later, or run the mod's local companion with your own Hypixel key.";
 
 const cache = new Map<string, Common>();
 
@@ -300,25 +318,41 @@ export async function load<T extends Common>(q: Query, signal?: AbortSignal): Pr
     response = await fetch(url, { signal });
   } catch (e) {
     if (signal?.aborted) throw e;
-    // An API without /player refuses the page's origin, which the browser reports as a network error.
-    throw new LookupError(NOT_AVAILABLE);
+    // No answer: the server is down, or a failed answer came without CORS headers.
+    throw new LookupError(SERVER_DOWN);
   }
   const body = (await response.json().catch(() => ({}))) as Partial<T> & { error?: string; code?: string };
-  if (!response.ok) throw new LookupError(lookupMessage(response.status, body.code, body.error, q.name), response.status !== 404 && response.status !== 400);
+  if (!response.ok) throw lookupError(response.status, body.code, body.error, q.name);
   if (cache.size > 24) cache.clear();
   cache.set(url, body as T);
   return body as T;
 }
 
-/** A friendly line for an API error answer (also used by the Magic Find planner). */
-export function lookupMessage(status: number, code: string | undefined, error: string | undefined, player: string): string {
-  if (code === "unavailable" || code === "unknown_endpoint" || status === 403) return NOT_AVAILABLE;
-  if (status === 404) return error && !/^Minecraft player not found/.test(error) ? `${error}.`.replace(/\.\.$/, ".") : `No Minecraft player is called ${player}.`;
-  if (status === 429) return "Too many lookups right now. Try again in a minute.";
-  if (code === "bad_key") return "The server can't read Hypixel profiles right now. Try again later.";
-  if (code === "prices_loading") return "Prices are still loading on the server. Try again in a few minutes.";
-  if (status === 400) return error ?? "That request was not valid.";
-  return "The profile server is down. Try again later.";
+/** A friendly line for an API error answer (also used by the Magic Find planner and the guide checklist). */
+export function lookupMessage(status: number, code: string | undefined, error: string | undefined, player: string, unavailable = NOT_AVAILABLE): string {
+  switch (lookupKind(status, code)) {
+    case "unavailable":
+      return unavailable;
+    case "not_found":
+      return error && !/^(Minecraft )?player not found/i.test(error) ? `${error}.`.replace(/\.\.$/, ".") : `No Minecraft player is called ${player}.`;
+    case "rate_limited":
+      return "Too many lookups right now. Try again in a minute.";
+    case "busy":
+      return "Prices are still loading on the server. Try again in a few minutes.";
+    case "invalid":
+      return error ?? "That request was not valid.";
+    case "outage":
+      // The hosted API runs on a Hypixel development key that lapses every few days until it is renewed by hand.
+      return code === "bad_key"
+        ? "The server can't read Hypixel right now: its API key has lapsed and lookups fail until it is renewed. Try again later, or run the mod's local companion with your own key."
+        : "The profile server is down. Try again later, or run the mod's local companion with your own Hypixel key.";
+  }
+}
+
+/** The LookupError for an API error answer: its text, whether trying again can help, and its kind. */
+export function lookupError(status: number, code: string | undefined, error: string | undefined, player: string, unavailable = NOT_AVAILABLE): LookupError {
+  const kind = lookupKind(status, code);
+  return new LookupError(lookupMessage(status, code, error, player, unavailable), kind !== "not_found" && kind !== "invalid", kind);
 }
 
 // Numbers.

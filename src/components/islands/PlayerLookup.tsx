@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { API_NAMES, apply, count, requestChecklist, reset, type Answer } from "../../lib/checklist";
-import { profileLabel } from "../../lib/player";
+import { LookupError, profileLabel, type LookupKind } from "../../lib/player";
+import { SITE } from "../../config";
 
 /**
  * "Check a player" on a guide page: sends the guide's requirements and a player name to the API, then ticks off the
@@ -20,13 +21,13 @@ interface Props {
 export default function PlayerLookup({ guide, total, tiers = ["Budget setup", "Max setup"], playerLink }: Props) {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ message: string; kind?: LookupKind } | null>(null);
   const [answer, setAnswer] = useState<Answer | null>(null);
 
   async function check(player: string, profile = "") {
     player = player.trim();
     if (!/^[A-Za-z0-9_]{1,16}$/.test(player)) {
-      setError("Not a Minecraft name.");
+      setError({ message: "Not a Minecraft name." });
       return;
     }
     setBusy(true);
@@ -41,7 +42,7 @@ export default function PlayerLookup({ guide, total, tiers = ["Budget setup", "M
       else url.searchParams.set("profile", a.profile.name);
       history.replaceState(null, "", url);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(e instanceof LookupError ? { message: e.message, kind: e.kind } : { message: e instanceof Error ? e.message : String(e) });
     } finally {
       setBusy(false);
     }
@@ -100,7 +101,12 @@ export default function PlayerLookup({ guide, total, tiers = ["Budget setup", "M
       </form>
 
       <div aria-live="polite">
-        {error && <p class="lookup-error" role="alert">{error}</p>}
+        {error && (
+          <p class="lookup-error" role="alert">
+            {error.message}
+            {error.kind === "outage" && <> <a href={SITE.companion}>Set up the companion</a>.</>}
+          </p>
+        )}
         {!answer && !error && (
           <p class="lookup-hint">
             <strong>0 of {total}</strong>

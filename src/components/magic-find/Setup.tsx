@@ -2,6 +2,7 @@ import { useState } from "preact/hooks";
 import type { ProfilesAnswer } from "../../magic-find/profile";
 import { loadProfiles, readMember } from "../../magic-find/profile";
 import { LookupError, NAME, age, coins, num, profileLabel } from "../../lib/player";
+import { SITE } from "../../config";
 import type { GearScan } from "../../magic-find/gear";
 import { scanGear } from "../../magic-find/gear";
 import type { BossId, ProgressStat } from "../../magic-find/sources";
@@ -27,6 +28,7 @@ export function ProfilePanel({ s, update }: { s: State; update: Update }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [outage, setOutage] = useState(false);
   const [answer, setAnswer] = useState<ProfilesAnswer | null>(null);
   const [profileId, setProfileId] = useState("");
   const [gear, setGear] = useState<GearScan | null>(null);
@@ -110,6 +112,7 @@ export function ProfilePanel({ s, update }: { s: State; update: Update }) {
     }
     setLoading(true);
     setError("");
+    setOutage(false);
     setMessage("");
     try {
       const a = await loadProfiles(name);
@@ -121,6 +124,7 @@ export function ProfilePanel({ s, update }: { s: State; update: Update }) {
     } catch (err) {
       setAnswer(null);
       setError(err instanceof LookupError ? err.message : "The profile server is down. Try again later.");
+      setOutage(!(err instanceof LookupError) || err.kind === "outage");
     } finally {
       setLoading(false);
     }
@@ -149,7 +153,12 @@ export function ProfilePanel({ s, update }: { s: State; update: Update }) {
           </button>
         </div>
       </form>
-      {error && <p class="lookup-error small">{error}</p>}
+      {error && (
+        <p class="lookup-error small" role="alert">
+          {error}
+          {outage && <> <a href={SITE.companion}>Set up the companion</a>.</>}
+        </p>
+      )}
       {answer && answer.profiles.length > 1 && (
         <label class="lookup-who small">
           <span>Profile</span>
