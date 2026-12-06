@@ -12,6 +12,23 @@ const SOURCE_GROUP: Record<string, string> = { Gear: "drill", Equipment: "equipm
 const sourceIcon = (g: string): IconT => (g === "HOTM" ? { kind: "glyph", glyph: "skill" } : groupIcon(SOURCE_GROUP[g] ?? "other"));
 
 const stats = (await getCollection("stats")).sort((a, b) => a.data.order - b.data.order);
+
+/** Thousands separators like the rest of the site: "2052 / 8706" reads "2,052 / 8,706". Only numbers of 4+ digits. */
+const separators = (v: string) => v.replace(/(?<![\d.,])\d{4,}(\.\d+)?(?![\d,])/g, (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 }));
+/** Sections whose bare "A / B" values are Fortune / Speed (their summaries say so). */
+const PAIRED = new Set(["fortune-speed", "max"]);
+/**
+ * One format for every value in a section: bare pairs get their stat names ("680 / 1360" → "680 Fortune / 1,360 Speed",
+ * like "25 Fortune / 100 Speed"), and "100 Speed, 50 Fortune" turns round to Fortune first. The numbers stay as written.
+ */
+function value(section: string, v: string): string {
+  let out = v.trim();
+  const pair = PAIRED.has(section) ? /^([\d.]+) \/ (.+)$/.exec(out) : null;
+  if (pair) out = `${pair[1]} Fortune / ${/^[\d.]+$/.test(pair[2]!) ? `${pair[2]} Speed` : pair[2]}`;
+  const swapped = /^([\d.]+) Speed, ([\d.]+) Fortune$/.exec(out);
+  if (swapped) out = `${swapped[2]} Fortune / ${swapped[1]} Speed`;
+  return separators(out);
+}
 ---
 
 <Base title="Mining stat sources" description="Where every mining stat comes from in Hypixel SkyBlock: gear, pets, HOTM, accessories, attributes and more.">
@@ -35,7 +52,7 @@ const stats = (await getCollection("stats")).sort((a, b) => a.data.order - b.dat
             {s.data.totals.map((t) => (
               <div>
                 <dt>{t.label}</dt>
-                <dd>{t.value}</dd>
+                <dd>{value(s.id, t.value)}</dd>
               </div>
             ))}
           </dl>
@@ -54,7 +71,7 @@ const stats = (await getCollection("stats")).sort((a, b) => a.data.order - b.dat
               <tr>
                 <td data-label="Type" class="muted type"><Icon icon={sourceIcon(r.group)} size={16} />{r.group}</td>
                 <td data-label="Source">{r.source}</td>
-                <td data-label="Value" class="num"><strong>{r.value}</strong></td>
+                <td data-label="Value" class="num"><strong>{value(s.id, r.value)}</strong></td>
                 <td data-label="Notes" class="muted">{r.note ?? ""}</td>
               </tr>
             ))}
