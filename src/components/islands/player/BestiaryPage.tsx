@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { loadProfiles, type Profile, type ProfilesAnswer } from "../../../magic-find/profile";
-import { ISLANDS, allProgress, easiest, type FamilyProgress } from "../../../lib/bestiary";
+import { levelFromXp, loadProfiles, type Profile, type ProfilesAnswer } from "../../../magic-find/profile";
+import { ISLANDS, TIERS_PER_MILESTONE, WIKI, allProgress, healthLeft, isLocked, killsLeft, rank, type FamilyProgress, type Order } from "../../../lib/bestiary";
 import { LookupError, NAME, age, pageUrl, profileLabel, readQuery, type ProfileInfo, type Query } from "../../../lib/player";
 import { SkillTabs } from "../../player/Shell";
 
@@ -16,10 +16,14 @@ interface Props {
 const GUIDE = "/guides/bestiary/";
 const SHOWN = 20;
 const ISLAND_NAME = new Map(ISLANDS.map((i) => [i.id, i.name]));
+const n = (x: number) => x.toLocaleString("en-US");
+const short = (x: number) => (x >= 1e9 ? `${+(x / 1e9).toFixed(1)}B` : x >= 1e6 ? `${+(x / 1e6).toFixed(1)}M` : x >= 1e4 ? `${+(x / 1e3).toFixed(1)}k` : n(x));
+const range = ([a, b]: [number, number], f = n) => (a === b ? f(a) : `${f(a)}–${f(b)}`);
+const tipKey = (p: FamilyProgress) => `${p.island}|${p.family.name}`;
 
 /**
  * The Bestiary tab: the profile's kill counts through the API's /magic-find/profile (the planner's route, which returns
- * whole profiles), turned into tiers with NEU's table. It never calls GET /player, which only answers for mining.
+ * whole profiles), ranked by the engine in lib/bestiary.ts. It never calls GET /player, which only answers for mining.
  */
 export default function BestiaryPage({ tips, sections }: Props) {
   const [q, setQ] = useState<Query | null>(null);
@@ -27,8 +31,6 @@ export default function BestiaryPage({ tips, sections }: Props) {
   const [error, setError] = useState<LookupError | null>(null);
   const [busy, setBusy] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [island, setIsland] = useState("");
-  const [tipped, setTipped] = useState(false);
 
   useEffect(() => setQ(readQuery("bestiary")), []);
   useEffect(() => {
@@ -54,7 +56,12 @@ export default function BestiaryPage({ tips, sections }: Props) {
   }, [q?.name, attempt]);
 
   const profile = answer && q ? pickProfile(answer.profiles, q.profile) : null;
-  const kills = (profile?.members?.[answer!.uuid] as { bestiary?: { kills?: Record<string, number> } } | undefined)?.bestiary?.kills;
+  const member = profile?.members?.[answer!.uuid] as
+    | { bestiary?: { kills?: Record<string, number> }; player_data?: { experience?: { SKILL_FISHING?: number } } }
+    | undefined;
+  const kills = member?.bestiary?.kills;
+  const fishingXp = member?.player_data?.experience?.SKILL_FISHING;
+  const fishing = typeof fishingXp === "number" ? Math.min(50, levelFromXp(fishingXp)) : null;
   const progress = useMemo(() => (kills ? allProgress(kills) : null), [kills]);
 
   function pick(p: Profile) {
@@ -105,56 +112,57 @@ export default function BestiaryPage({ tips, sections }: Props) {
         {answer && !progress && <p class="player-error">No Bestiary kills in this profile's API data.</p>}
       </div>
 
+      {progress && <Summary progress={progress} />}
+      {progress && <Closest progress={progress} tips={tips} sections={sections} fishing={fishing} />}
+      {progress && <ByIsland progress={progress} sections={sections} />}
       {known && (
-        <p class="skill-note">
-          Sorted by kills to the next tier, not by how hard the mob is. Tips from the <a href={GUIDE}>Bestiary guide</a>,
-          which predates the Foraging update.
+        <p class="small muted bestiary-sources">
+          Kill tables: NotEnoughUpdates. Mob levels, health, spawns and fishing levels:{" "}
+          <a href={WIKI}>Official Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0). Tips: the <a href={GUIDE}>Bestiary guide</a>.
         </p>
       )}
-
-      {progress && <Summary progress={progress} />}
-      {progress && (
-        <Closest progress={progress} tips={tips} sections={sections} island={island} setIsland={setIsland} tipped={tipped} setTipped={setTipped} />
-      )}
-      {progress && <ByIsland progress={progress} sections={sections} />}
     </div>
   );
 }
 
 function Summary({ progress }: { progress: FamilyProgress[] }) {
-  const tiers = progress.reduce((n, p) => n + p.tier, 0);
-  const max = progress.reduce((n, p) => n + p.max, 0);
+  const tiers = progress.reduce((t, p) => t + p.tier, 0);
+  const max = progress.reduce((t, p) => t + p.max, 0);
   const maxed = progress.filter((p) => p.next === null).length;
   return (
     <section class="panel skill-progress" aria-labelledby="bestiary-total">
-      <h2 id="bestiary-total">{tiers.toLocaleString("en-US")} of {max.toLocaleString("en-US")} tiers</h2>
+      <h2 id="bestiary-total">{n(tiers)} of {n(max)} tiers</h2>
       <div class="xp" aria-hidden="true"><span style={{ width: `${(100 * tiers) / Math.max(1, max)}%` }} /></div>
       <p class="small">
-{maxed} of {progress.length} families maxed
+        Milestone {Math.floor(tiers / TIERS_PER_MILESTONE)} · next in {TIERS_PER_MILESTONE - (tiers % TIERS_PER_MILESTONE)} tiers ·{" "}
+        {maxed} of {progress.length} families maxed
       </p>
     </section>
   );
 }
 
-interface ClosestProps {
-  progress: FamilyProgress[];
-  tips: Record<string, Tip>;
-  sections: Record<string, string>;
-  island: string;
-  setIsland: (id: string) => void;
-  tipped: boolean;
-  setTipped: (on: boolean) => void;
-}
+const ORDERS: { id: Order; label: string; note: string }[] = [
+  { id: "kills", label: "Fewest kills", note: "Kills to the next tier." },
+  { id: "health", label: "Least health", note: "Kills to the next tier × the mob's health (wiki): the damage the tier takes. Not time: no source has spawn or kill rates." },
+];
 
-function Closest({ progress, tips, sections, island, setIsland, tipped, setTipped }: ClosestProps) {
-  const rows = easiest(progress)
-    .filter((p) => !island || p.island === island)
-    .filter((p) => !tipped || tips[`${p.island}|${p.name}`])
-    .slice(0, SHOWN);
+function Closest({ progress, tips, sections, fishing }: { progress: FamilyProgress[]; tips: Record<string, Tip>; sections: Record<string, string>; fishing: number | null }) {
+  const [order, setOrder] = useState<Order>("kills");
+  const [island, setIsland] = useState("");
+  const [locked, setLocked] = useState(false);
+  const all = rank(progress, order, fishing, locked).filter((p) => !island || p.island === island);
+  const rows = all.slice(0, SHOWN);
+  const hidden = fishing === null ? 0 : progress.filter((p) => p.next !== null && isLocked(p, fishing)).length;
   return (
     <section class="panel bestiary-closest" aria-labelledby="bestiary-closest">
-      <h2 id="bestiary-closest">Closest tiers</h2>
+      <h2 id="bestiary-closest">Next tiers</h2>
       <div class="player-controls">
+        <label title={ORDERS.find((o) => o.id === order)?.note}>
+          <span>Order</span>
+          <select value={order} onChange={(e) => setOrder((e.target as HTMLSelectElement).value as Order)}>
+            {ORDERS.map((o) => <option value={o.id} key={o.id}>{o.label}</option>)}
+          </select>
+        </label>
         <label>
           <span>Island</span>
           <select value={island} onChange={(e) => setIsland((e.target as HTMLSelectElement).value)}>
@@ -162,38 +170,56 @@ function Closest({ progress, tips, sections, island, setIsland, tipped, setTippe
             {ISLANDS.map((i) => <option value={i.id} key={i.id}>{i.name}</option>)}
           </select>
         </label>
-        <label class="check">
-          <input type="checkbox" checked={tipped} onChange={(e) => setTipped((e.target as HTMLInputElement).checked)} />
-          Only mobs the guide covers
-        </label>
+        {hidden > 0 && (
+          <label class="check">
+            <input type="checkbox" checked={locked} onChange={(e) => setLocked((e.target as HTMLInputElement).checked)} />
+            Above Fishing {fishing} ({hidden})
+          </label>
+        )}
       </div>
+      <p class="small muted">{ORDERS.find((o) => o.id === order)!.note}</p>
       {rows.length === 0 ? (
         <p>Nothing left here.</p>
       ) : (
         <ol class="bestiary-list">
-          {rows.map((p) => {
-            const tip = tips[`${p.island}|${p.name}`];
-            const left = p.next! - p.kills;
-            return (
-              <li key={`${p.island}|${p.name}`}>
-                <p class="bestiary-row">
-                  <strong>{p.name}</strong>
-                  <span class="muted"> {ISLAND_NAME.get(p.island)}</span>
-                  <span class="bestiary-left">
-                    {left.toLocaleString("en-US")} {left === 1 ? "kill" : "kills"} to tier {p.tier + 1} of {p.max}
-                  </span>
-                </p>
-                {tip ? (
-                  <p class="small">{tip.text} <a href={`${GUIDE}#${tip.anchor}`}>Guide</a></p>
-                ) : (
-                  sections[p.island] === undefined && <p class="small muted">Not in the guide yet.</p>
-                )}
-              </li>
-            );
-          })}
+          {rows.map((p) => <Row p={p} tip={tips[tipKey(p)]} guided={sections[p.island] !== undefined} order={order} fishing={fishing} key={tipKey(p)} />)}
         </ol>
       )}
     </section>
+  );
+}
+
+function Row({ p, tip, guided, order, fishing }: { p: FamilyProgress; tip?: Tip; guided: boolean; order: Order; fishing: number | null }) {
+  const w = p.family.wiki;
+  const left = killsLeft(p);
+  const health = healthLeft(p);
+  const facts = [
+    w?.level && `Lv ${range(w.level)}`,
+    w?.health && `${range(w.health, short)} HP`,
+    w?.where,
+    w?.condition && `Needs ${w.condition}`,
+    w?.sea?.fishing !== undefined && `Fishing ${w.sea.fishing}`,
+    w?.sea?.weight !== undefined && `weight ${w.sea.weight}`,
+    w?.sea?.bait,
+  ].filter(Boolean);
+  return (
+    <li class={isLocked(p, fishing) ? "locked" : undefined}>
+      <p class="bestiary-row">
+        <strong>{p.family.name}</strong>
+        <span class="muted"> {ISLAND_NAME.get(p.island)}</span>
+        <span class="bestiary-left">
+          {n(left)} {left === 1 ? "kill" : "kills"}
+          {order === "health" && health !== null && <> · {short(health)} HP</>} to tier {p.tier + 1}/{p.max}
+        </span>
+      </p>
+      {facts.length > 0 && (
+        <p class="small muted">
+          {facts.join(" · ")}
+          {w && <> · <a href={`${WIKI}/w/${encodeURIComponent(w.page.replace(/ /g, "_"))}`}>Wiki</a></>}
+        </p>
+      )}
+      {tip ? <p class="small">{tip.text} <a href={`${GUIDE}#${tip.anchor}`}>Guide</a></p> : !guided && <p class="small muted">Not in the guide yet.</p>}
+    </li>
   );
 }
 
@@ -203,8 +229,8 @@ function ByIsland({ progress, sections }: { progress: FamilyProgress[]; sections
       <h2 id="bestiary-islands">By island</h2>
       {ISLANDS.map((i) => {
         const rows = progress.filter((p) => p.island === i.id);
-        const tiers = rows.reduce((n, p) => n + p.tier, 0);
-        const max = rows.reduce((n, p) => n + p.max, 0);
+        const tiers = rows.reduce((t, p) => t + p.tier, 0);
+        const max = rows.reduce((t, p) => t + p.max, 0);
         return (
           <details class="panel" key={i.id}>
             <summary>
@@ -213,15 +239,16 @@ function ByIsland({ progress, sections }: { progress: FamilyProgress[]; sections
             {sections[i.id] && <p class="small"><a href={`${GUIDE}#${sections[i.id]}`}>{i.name} in the guide</a></p>}
             <table class="table">
               <thead>
-                <tr><th>Family</th><th class="num">Tier</th><th class="num">Kills</th><th class="num">Next tier at</th></tr>
+                <tr><th>Family</th><th class="num">Tier</th><th class="num">Kills</th><th class="num">Next tier at</th><th class="num">Health</th></tr>
               </thead>
               <tbody>
                 {rows.map((p) => (
-                  <tr key={p.name}>
-                    <td>{p.name}</td>
+                  <tr key={p.family.name}>
+                    <td>{p.family.name}</td>
                     <td class="num">{p.tier} / {p.max}</td>
-                    <td class="num">{p.kills.toLocaleString("en-US")}</td>
-                    <td class="num">{p.next === null ? "Maxed" : p.next.toLocaleString("en-US")}</td>
+                    <td class="num">{n(p.kills)}</td>
+                    <td class="num">{p.next === null ? "Maxed" : n(p.next)}</td>
+                    <td class="num">{p.family.wiki?.health ? range(p.family.wiki.health, short) : "–"}</td>
                   </tr>
                 ))}
               </tbody>

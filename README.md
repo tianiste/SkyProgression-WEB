@@ -116,6 +116,20 @@ keeps its member reader) and only the UI, the API calls and number formatting (`
 - Icons: `src/magic-find/icon-map.json` names an item per source; the site's own icon wins, then
   `src/magic-find/icons.json` (files in `public/magic-find/icons/`). The page resolves them at build time.
 
+## Bestiary
+
+The Bestiary tab (`/player/<name>/bestiary/`) reads kill counts from the API's `/magic-find/profile` and ranks the
+families a player has not maxed by kills to the next tier, or by the health those kills add up to. The engine is
+`src/lib/bestiary.ts`; its data is `src/data/bestiary.json` (NEU's kill table plus wiki mob facts, see
+THIRD_PARTY_NOTICES.md). Sea creatures above the player's fishing level are hidden. Tips come from the Bestiary guide:
+`src/pages/player-page/bestiary.astro` matches its `- **Mob** - tip` lines to families by name, with `ALIASES` for
+renamed mobs. To refresh the data:
+
+```sh
+node scripts/bestiary/fetch-wiki.mjs <raw folder>
+node scripts/import-bestiary.mjs <NEU-REPO constants/bestiary.json> <NEU commit> <raw folder>
+```
+
 ## Deploy
 
 The site is static and hosted on Cloudflare Pages: build command `npm run build`, output directory `dist`.

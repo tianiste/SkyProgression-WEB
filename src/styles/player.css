@@ -855,3 +855,13 @@
   cursor: pointer;
   padding-bottom: 0.25rem;
 }
+.bestiary-list li.locked {
+  opacity: 0.6;
+}
+.bestiary-closest > .small.muted {
+  margin: 0.25rem 0 0;
+}
+.bestiary-sources {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+}
