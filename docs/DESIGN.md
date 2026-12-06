@@ -33,8 +33,8 @@ Home                                  Guide
 +--------------------------------+    +--------------------------+--------+
 | logo   Guides  Ref  About    ◐ |    | Guides / Gemstones       | On this|
 +--------------------------------+    | Title (pixel)            | page   |
-| [mark] Mining guides for ...   |    | summary, byline          |  ...   |
-| [ Player name ][Pick a guide]   |    | [XP bar] [name][Check]   |        |
+| [mark] Guides and lookup ...   |    | summary, byline          |  ...   |
+| [ Player name ][Look up]       |    | [XP bar] [name][Check]   |        |
 | Guides                         |    | Where / Key blocks / Rate|        |
 |  ■ Gemstones  ■ Metals  ■ Ores |    | Gear          | HOTM     |        |
 |  links ...                     |    |  □ item, chips| powder   |        |
@@ -45,7 +45,8 @@ Home                                  Guide
 
 The HOTM column sits beside the gear from 1100 px up and above it below that. Below 1000 px the sticky contents list
 becomes a collapsed "On this page" menu under the XP bar, and each gear group can be collapsed. Below 640 px tables turn into stacked
-rows, the gear columns stack, and the navigation moves under the logo.
+rows, the gear columns stack, and below 720 px the navigation folds into a
+Menu button (a `<details>`, no script) with the download button reduced to its arrow.
 
 ## Skill tabs
 
@@ -81,6 +82,8 @@ read as parent and child. Each is a real link, so a skill can be shared and work
   preflight and utilities generated only from `gear-ui`, so the rest of the site is untouched. shadcn's colour
   variables map to the site tokens under `.gr-ui`, so both themes and the theme button still apply. Set names are the
   short ones (`short` in the data); the official name is in a tooltip and in search.
+  Numbered tiers of one set (Perfect 1 to 13) share one tile with a tier picker; the toggle picks the tier shown, so
+  tiers can still be compared, and search ("perfect 12") narrows the picker.
   UX checks applied there: 8 px between toggles, best values marked with ▲ as well as colour, a "Show all" way out
   of an empty search, and no transitions under reduced motion.
   Comparing opens from a floating "Compare (n)" bar (2 to 4 sets; it rests above the footer) in a dialog, full

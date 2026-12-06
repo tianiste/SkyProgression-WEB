@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { title, description = SITE.description, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: mining, foraging and fishing guides for Hypixel SkyBlock`;
+const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: Hypixel SkyBlock guides and player lookup`;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = new URL(path === "/" ? "/" : `${path}/`, SITE.url).href;
 const nav = [
@@ -47,8 +47,15 @@ const current = (href: string, match?: string) => {
     <link rel="preload" href="/fonts/pixelify-sans-600.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL("/brand/icon-512.png", SITE.url).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    {/* One wide card for every page (scripts/og-card.mjs). */}
+    <meta property="og:image" content={new URL("/brand/og-card.png", SITE.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SkyProgression: a diamond pickaxe over an XP bar, and the name in pixel letters" />
     <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       try {
         const t = localStorage.getItem("theme");
@@ -64,7 +71,7 @@ const current = (href: string, match?: string) => {
           <img class="pixelated logo-on-dark" src="/brand/lockup-horizontal-dark-bg.svg" width="204" height="32" alt="" />
           <img class="pixelated logo-on-light" src="/brand/lockup-horizontal-light-bg.svg" width="204" height="32" alt="" />
         </a>
-        <nav aria-label="Main">
+        <nav class="nav-wide" aria-label="Main">
           <ul>
             {
               nav.map((n) => (
@@ -78,6 +85,28 @@ const current = (href: string, match?: string) => {
           </ul>
         </nav>
         <div class="actions">
+          {/* Phones: the same links behind a menu button. <details> opens and closes without a script. */}
+          <details class="nav-menu">
+            <summary>
+              <svg width="20" height="20" viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges">
+                <path fill="currentColor" d="M1 2h8v1H1zM1 4.5h8v1H1zM1 7h8v1H1z"></path>
+              </svg>
+              <span>Menu</span>
+            </summary>
+            <nav aria-label="Main">
+              <ul>
+                {
+                  nav.map((n) => (
+                    <li>
+                      <a href={n.href} aria-current={current(n.href, n.match) ? "page" : undefined}>
+                        {n.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+          </details>
           <ModrinthButton size="compact" />
           <button class="theme-toggle" type="button" aria-label="Switch to light theme" data-theme-toggle>
           <svg width="20" height="20" viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges">
@@ -123,6 +152,14 @@ const current = (href: string, match?: string) => {
             localStorage.setItem("theme", next);
           } catch {}
           label();
+        });
+        // The phone menu closes with Escape and returns focus to its button.
+        const menu = document.querySelector(".nav-menu");
+        menu?.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && menu.open) {
+            menu.open = false;
+            menu.querySelector("summary").focus();
+          }
         });
       })();
     </script>
@@ -222,7 +259,88 @@ const current = (href: string, match?: string) => {
       display: none;
     }
   }
-  /* On phones the logo crops to its pickaxe mark so the download button fits beside it. */
+  /* Phone menu: hidden on wide screens, where the links sit in the bar. */
+  .nav-menu {
+    display: none;
+  }
+  .nav-menu summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.75rem;
+    padding: 0 0.75rem;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .nav-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-menu summary:hover,
+  .nav-menu[open] summary {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  /* The open menu drops below the header bar, full width. */
+  .nav-menu nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 0.25rem 16px 0.75rem;
+  }
+  .nav-menu ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  .nav-menu nav a {
+    display: block;
+    padding: 0.7rem 0;
+    border-bottom: 0;
+    border-left: 3px solid transparent;
+    padding-left: 0.75rem;
+  }
+  .nav-menu nav a[aria-current="page"] {
+    border-left-color: var(--xp);
+  }
+  @media (max-width: 720px) {
+    .site-header {
+      position: relative;
+    }
+    .bar {
+      grid-template-columns: 1fr auto;
+    }
+    .nav-wide {
+      display: none;
+    }
+    .nav-menu {
+      display: block;
+    }
+    .actions {
+      gap: 0.5rem;
+    }
+    /* The download button shrinks to its arrow; the label stays for screen readers. */
+    .actions :global(.dl) {
+      width: 2.75rem;
+      padding: 0;
+      justify-content: center;
+    }
+    .actions :global(.dl span) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* On phones the logo crops to its pickaxe mark so the menu and buttons fit beside it. */
   @media (max-width: 480px) {
     .brand {
       width: 32px;
@@ -230,18 +348,6 @@ const current = (href: string, match?: string) => {
     }
     .brand img {
       max-width: none;
-    }
-    .actions {
-      gap: 0.5rem;
-    }
-  }
-  @media (max-width: 720px) {
-    .bar {
-      grid-template-columns: 1fr auto;
-    }
-    nav {
-      grid-column: 1 / -1;
-      grid-row: 2;
     }
   }
   .site-footer {

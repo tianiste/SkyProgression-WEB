@@ -162,7 +162,7 @@ requirements:
   - { id: mason-jar, group: consumables, kind: manual, label: Celestial Mason Jar }
   - { id: grahams, group: consumables, kind: consumable, item: DWARVEN_OS_GEMSTONE_GRAHAMS, count: 5 }
   - { id: rhinestone, group: progress, kind: essence, essence: DIAMOND, perk: rhinestone_infusion, level: 10 }
-  - { id: eager-adventurer, group: progress, kind: essence, essence: GOLD, perk: eager_adventurer, level: 10 }
+  - { id: eager-miner, group: progress, kind: essence, essence: GOLD, perk: eager_miner, level: 10 }
   - { id: mining-60, group: progress, kind: skill, skill: MINING, level: 60 }
   - { id: umber-collection, group: progress, kind: collection, collection: UMBER, level: 8 }
   - { id: tungsten-collection, group: progress, kind: collection, collection: TUNGSTEN, level: 9 }

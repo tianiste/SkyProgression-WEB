@@ -5,6 +5,7 @@ import "../../styles/player.css";
 
 <Base title="Players" description="Look up a Hypixel SkyBlock player's mining stats, rates, upgrades and HOTM tree, and their foraging and fishing upgrade paths.">
   <h1>Look up a player</h1>
+  <div class="seam" aria-hidden="true"></div>
   <dl class="player-skills">
     <div><dt>Mining</dt><dd>stats, rates, coins/h, upgrades, HOTM</dd></div>
     <div><dt>Foraging</dt><dd>upgrade path</dd></div>
@@ -18,7 +19,6 @@ import "../../styles/player.css";
     </div>
   </form>
   <p class="muted small">Needs SkyBlock API on (Inventory, Collections, Skills). Updates after a few minutes.</p>
-  <div class="seam" aria-hidden="true"></div>
   <script>
     // /player/?name=X (the form, or a link) opens /player/X/.
     const go = (name: string) => {

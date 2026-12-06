@@ -1,15 +1,34 @@
 ---
-/** Player lookup on the home page: a plain form to the guide list, which carries the name into every guide link. */
+/**
+ * Player lookup on the home page. "Look up" opens the player's page (/player/?name=X, which goes on to /player/X/);
+ * "Pick a guide" sends the same name to the guide list, which carries it into every guide link.
+ */
 ---
 
-<form class="lookup" action="/guides/" method="get" aria-describedby="lookup-note">
-  <label for="player">Check your progress</label>
+<form class="lookup" action="/player/" method="get" aria-describedby="lookup-note" data-lookup>
+  <label for="player">Look up a player</label>
   <div class="row">
-    <input id="player" name="player" type="text" autocomplete="off" spellcheck="false" placeholder="Minecraft name" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" required />
-    <button type="submit">Pick a guide</button>
+    <input id="player" name="name" type="text" autocomplete="off" spellcheck="false" placeholder="Minecraft name" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" required />
+    <button type="submit">Look up</button>
   </div>
-  <p id="lookup-note">Guides then tick off what you own. Stats and rates: <a href="/player/">Players</a>.</p>
+  <p id="lookup-note">
+    Stats, rates and upgrades for mining, foraging and fishing. Or
+    <button class="link" type="submit" formaction="/guides/">pick a guide to check</button> against this name.
+  </p>
 </form>
+
+<script>
+  // Skip the hop through /player/?name=X when scripts run.
+  const form = document.querySelector<HTMLFormElement>("form[data-lookup]")!;
+  form.addEventListener("submit", (e) => {
+    const submitter = (e as SubmitEvent).submitter as HTMLButtonElement | null;
+    if (submitter?.getAttribute("formaction")) return;
+    const name = (form.elements.namedItem("name") as HTMLInputElement).value.trim();
+    if (!/^[A-Za-z0-9_]{1,16}$/.test(name)) return;
+    e.preventDefault();
+    location.assign(`/player/${encodeURIComponent(name)}/`);
+  });
+</script>
 
 <style>
   .lookup {
@@ -38,7 +57,7 @@
     border: 2px solid var(--line);
     border-radius: var(--radius);
   }
-  button {
+  .row button {
     font: inherit;
     font-weight: 600;
     padding: 0.55rem 1rem;
@@ -47,11 +66,26 @@
     border: 0;
     border-radius: var(--radius);
   }
-  button {
+  .row button {
     cursor: pointer;
   }
-  button:hover {
+  .row button:hover {
     background: var(--accent-hover);
+  }
+  /* The secondary way in: reads as a link, submits the same name to the guide list. */
+  .link {
+    font: inherit;
+    padding: 0;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
   }
   p {
     margin: 0.6rem 0 0;

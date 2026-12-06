@@ -54,6 +54,30 @@ function Item({ id, icons, size = 32 }: { id?: string; icons: IconTable; size?: 
   );
 }
 
+/** Numbered tiers of one set (Perfect 1 to 13) share a tile: "Perfect" and a tier picker. Three or more make a family. */
+const TIER = /^(.+?) (\d+)$/;
+type Tile = { kind: "set"; set: ArmorSet } | { kind: "tiers"; name: string; tiers: ArmorSet[] };
+function tilesOf(sets: ArmorSet[]): Tile[] {
+  const families = new Map<string, ArmorSet[]>();
+  for (const s of sets) {
+    const m = TIER.exec(s.name);
+    if (m && !s.single) families.set(m[1]!, [...(families.get(m[1]!) ?? []), s]);
+  }
+  const tiles: Tile[] = [];
+  const placed = new Set<string>();
+  for (const s of sets) {
+    const base = TIER.exec(s.name)?.[1];
+    const family = base ? families.get(base) : undefined;
+    if (!family || family.length < 3) tiles.push({ kind: "set", set: s });
+    else if (!placed.has(base!)) {
+      placed.add(base!);
+      tiles.push({ kind: "tiers", name: base!, tiers: [...family].sort((a, b) => Number(TIER.exec(a.name)![2]) - Number(TIER.exec(b.name)![2])) });
+    }
+  }
+  return tiles;
+}
+const tierOf = (s: ArmorSet) => TIER.exec(s.name)?.[2] ?? s.name;
+
 /** One choice out of a few (filter, stats view, focused set): a single-select toggle group that wraps on phones. */
 function Choice({ label, value, options, onPick, className = "flex-wrap" }: { label: string; value: string; options: [string, string][]; onPick: (v: string) => void; className?: string }) {
   return (
@@ -98,11 +122,18 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
   const useName = (id: string) => data.uses.find((u) => u.id === id)?.name ?? titleCase(id);
   const q = query.trim().toLowerCase();
   // Single pieces (Warden Helmet) show under their own filter, and in any search.
-  const shown = data.sets.filter(
-    (s) =>
-      (filter === "single" ? s.single : (filter === "all" || s.uses.includes(filter)) && (!s.single || !!q)) &&
-      (!q || s.name.toLowerCase().includes(q) || s.full.toLowerCase().includes(q) || s.pieces.some((p) => p.name.toLowerCase().includes(q))),
-  );
+  const matches = (s: ArmorSet) =>
+    (filter === "single" ? s.single : (filter === "all" || s.uses.includes(filter)) && (!s.single || !!q)) &&
+    (!q || s.name.toLowerCase().includes(q) || s.full.toLowerCase().includes(q) || s.pieces.some((p) => p.name.toLowerCase().includes(q)));
+  const tiles = useMemo(() => tilesOf(data.sets), [data]);
+  // A tier family shows when any of its tiers matches ("perfect 12" finds tier 12); its picker lists only those tiers.
+  const shown = tiles
+    .map((t): Tile | null => {
+      if (t.kind === "set") return matches(t.set) ? t : null;
+      const family = t.tiers.filter(matches);
+      return family.length > 0 ? { ...t, tiers: family } : null;
+    })
+    .filter((t): t is Tile => !!t);
   const hasSingles = data.sets.some((s) => s.single);
   const sets = picked.map((id) => byId.get(id)).filter((s): s is ArmorSet => !!s);
 
@@ -128,7 +159,9 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
             )}
           </p>
           <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
-            {shown.map((s) => {
+            {shown.map((t) => {
+              if (t.kind === "tiers") return <TierTile key={t.name} name={t.name} tiers={t.tiers} picked={picked} full={picked.length >= MAX} toggle={toggle} icons={icons} />;
+              const s = t.set;
               const on = picked.includes(s.id);
               return (
                 <li key={s.id} className="flex">
@@ -181,6 +214,54 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
         )}
       </div>
     </TooltipProvider>
+  );
+}
+
+/**
+ * One tile for a numbered family (Perfect 1 to 13): the toggle picks the tier shown in the picker beside it, so several
+ * tiers can still be compared. The picker opens on the highest picked tier, else the top one.
+ */
+function TierTile({ name, tiers, picked, full, toggle, icons }: { name: string; tiers: ArmorSet[]; picked: string[]; full: boolean; toggle: (id: string) => void; icons: IconTable }) {
+  const pickedHere = tiers.filter((s) => picked.includes(s.id));
+  const [focus, setFocus] = useState<string>("");
+  const current = tiers.find((s) => s.id === focus) ?? pickedHere.at(-1) ?? tiers.at(-1)!;
+  const on = picked.includes(current.id);
+  const others = pickedHere.filter((s) => s.id !== current.id);
+  return (
+    <li className="flex gap-1">
+      <Toggle
+        variant="outline"
+        pressed={on}
+        disabled={!on && full}
+        onPressedChange={() => toggle(current.id)}
+        aria-label={`${current.name} (${current.full})`}
+        className="h-auto min-w-0 flex-1 justify-start gap-2 p-1.5 text-left whitespace-normal data-[state=on]:border-primary"
+      >
+        <Item id={current.icon} icons={icons} />
+        <span className="flex flex-col">
+          <span className="font-semibold" style={{ color: rarityColor(current.rarity) }}>
+            {name}
+          </span>
+          {others.length > 0 && <span className="text-xs text-muted-foreground">also {others.map(tierOf).join(", ")}</span>}
+        </span>
+      </Toggle>
+      {tiers.length > 1 ? (
+        <select
+          aria-label={`${name} tier`}
+          value={current.id}
+          onChange={(e) => setFocus(e.target.value)}
+          className="w-14 shrink-0 cursor-pointer rounded-md border border-input bg-transparent px-1 text-center text-sm font-semibold tabular-nums shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
+          {tiers.map((s) => (
+            <option key={s.id} value={s.id}>
+              {tierOf(s)}
+            </option>
+          ))}
+        </select>
+      ) : (
+        <span className="flex w-14 shrink-0 items-center justify-center rounded-md border border-input text-sm font-semibold tabular-nums">{tierOf(current)}</span>
+      )}
+    </li>
   );
 }
 
