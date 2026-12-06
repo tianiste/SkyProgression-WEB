@@ -30,6 +30,9 @@ export function attributeName(id: string, names: Map<string, string>): string {
   return names.get(id) ?? titleCase(id);
 }
 
+/** A minimum level: "level 5+", so it does not read as a contradiction next to the player's found level 95. */
+const atLeast = (level: number) => `level ${level}+`;
+
 /** The main text of a requirement. */
 export function title(r: Requirement | LeafRequirement, attributeNames = new Map<string, string>()): string {
   if (r.label) return r.label;
@@ -41,14 +44,14 @@ export function title(r: Requirement | LeafRequirement, attributeNames = new Map
     case "consumable":
       return (r.count > 1 ? `${r.count}x ` : "") + itemName(r.item);
     case "pet":
-      return `${rarity(r.pet.minTier)} ${itemName(r.pet.type)}, level ${r.pet.level}`;
+      return `${rarity(r.pet.minTier)} ${itemName(r.pet.type)}, ${atLeast(r.pet.level)}`;
     case "hotm": {
       const perk = perkById.get(r.perk);
-      return `${perk?.name ?? titleCase(r.perk)} ${r.level === "max" ? "maxed" : `level ${r.level}`}`;
+      return `${perk?.name ?? titleCase(r.perk)} ${r.level === "max" ? "maxed" : atLeast(r.level)}`;
     }
     case "hotf": {
       const perk = hotfPerkById.get(r.perk);
-      return `${perk?.name ?? titleCase(r.perk)} ${r.level === "max" ? "maxed" : `level ${r.level}`}`;
+      return `${perk?.name ?? titleCase(r.perk)} ${r.level === "max" ? "maxed" : atLeast(r.level)}`;
     }
     case "powder":
       return `${r.amount.toLocaleString("en-US")} ${titleCase(r.powder)} Powder`;
