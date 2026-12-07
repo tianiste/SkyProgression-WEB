@@ -12,7 +12,7 @@ hotm: 7
 tokens: 17
 powder: { mithril: 8600000, gemstone: 16200000 }
 ability: maniac_miner
-note: "Great Explorer is unlocked but turned off. The HOTM tree guide's maximum (16.2m Gemstone) leaves out Keep It Cool; with it maxed as drawn the tree costs 19.4m."
+note: Great Explorer is turned off.
 perks:
   mining_speed: max
   mining_fortune: max

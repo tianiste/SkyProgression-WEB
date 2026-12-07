@@ -87,7 +87,7 @@ export default function MethodsPage() {
         </section>
 
         <section class="panel span-2" aria-labelledby="chart-title">
-          <Head id="chart-title" info={<>{mode?.label} price ({mode?.meaning}), before Bazaar tax. Best owned gear and tool in the usual zone at default efficiency. Unpriced sorts last. Not counted: Hard Stone, the grotto's other gems, mineshaft loot, enchanted crafting. ≥ means some stat sources are unknown.</>}>Coins/h by method</Head>
+          <Head id="chart-title" info={<>{mode?.label} price ({mode?.meaning}), before tax. Best owned gear, usual zone. Not counted: Hard Stone, the grotto's other gems, mineshaft loot, crafting. ≥: some sources unknown.</>}>Coins/h by method</Head>
           <MethodChart rows={d.comparison.rows} selected={d.method} onPick={(method) => update({ method })} />
         </section>
       </div>

@@ -12,7 +12,7 @@ hotm: 10
 tokens: 25
 powder: { mithril: 3900000, gemstone: 13000000, glacite: 22200000 }
 ability: pickobulus
-note: "Posted as \"madobrick's BP7 Picko\". A spawning tree: loot corpses with it. Crystalline and Vanguard Seeker can be turned off if you do not forge flip or sell the Vanguard Mineshafts."
+note: "Posted as \"madobrick's BP7 Picko\". Loot corpses with it. Turn off Crystalline and Vanguard Seeker if you don't forge flip or sell Vanguard Mineshafts."
 perks:
   mining_speed: max
   mining_fortune: max

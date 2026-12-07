@@ -425,7 +425,7 @@ function Hero({
           </div>
           <div class="bh-fact">
             <b class="bh-mf">+{(h.to - h.cur) * BESTIARY_MF_PER_TIER}</b>
-            <span title="Bestiary Magic Find per tier has not been checked since the 0.27.3 Magic Find rework">Magic Find on {name} (+3/tier, unverified)</span>
+            <span title="Not checked since the 0.27.3 Magic Find rework">Magic Find on {name} (+3/tier, unverified)</span>
           </div>
         </div>
         <div class="bh-acts">

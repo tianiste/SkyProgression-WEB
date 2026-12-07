@@ -179,7 +179,7 @@ export function ProfilePanel({ s, update }: { s: State; update: Update }) {
         </label>
       )}
       <p class="mf-note" aria-live="polite">
-        {answer ? `${answer.player}, ${age(answer.fetchedAt)}. ${message}` : "Optional. Fills in your stats and owned gear. Gear needs SkyBlock API Inventory on."}
+        {answer ? `${answer.player}, ${age(answer.fetchedAt)}. ${message}` : "Optional. Fills in your stats and gear (needs Inventory API on)."}
       </p>
       {gear?.inventoryApi && (
         <div class="mf-gear">

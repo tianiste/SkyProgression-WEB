@@ -53,7 +53,7 @@ export default function StartPage() {
         </section>
 
         <section class="panel" aria-labelledby="swaps-title">
-          <Head id="swaps-title" info="Each swap is rated alone on what you wear now; together they give the total above, which can differ from the sum.">Swaps</Head>
+          <Head id="swaps-title" info="Each swap is rated alone. The total above can differ from the sum.">Swaps</Head>
           {d.swaps.length === 0 && <p class="muted">Nothing to swap.</p>}
           {d.swaps.map((s, i) => (
             <details class="upgrade" key={i}>

@@ -35,7 +35,7 @@ function value(section: string, v: string): string {
   <ReferenceNav />
   <h1>Mining stat sources</h1>
   <div class="seam" aria-hidden="true"></div>
-  <p class="muted small">"With Blue Cheese": Blue Cheese Goblin Omelette on the drill, +1 level to every HOTM perk.</p>
+  <p class="muted small">"With Blue Cheese": Blue Cheese Goblin Omelette on the drill (+1 level to every HOTM perk).</p>
   <nav aria-label="Stats on this page">
     <ul class="jump">
       {stats.map((s) => <li><Icon icon={{ kind: "glyph", glyph: (STAT_GLYPHS[s.id] ?? ["fortune"])[0]! }} size={16} /><a href={`#${s.id}`}>{s.data.name}</a></li>)}
@@ -80,7 +80,7 @@ function value(section: string, v: string): string {
       </section>
     ))
   }
-  <Notice status="outdated" date={new Date("2026-10-12")} text="The General Mining Stats Guide is no longer updated. Mining Fiesta and Weather rows updated from the wiki and patch notes, 1 Nov 2026." />
+  <Notice status="outdated" date={new Date("2026-10-12")} text="The General Mining Stats Guide is no longer updated. Mining Fiesta and Weather rows: wiki and patch notes, 1 Nov 2026." />
   <p class="muted small">Source: General Mining Stats Guide, <Credit id="mining-cult" />.</p>
 </Base>
 

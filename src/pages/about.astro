@@ -23,7 +23,7 @@ for (const g of guides) {
 }
 for (const t of trees) if (t.data.author) add(t.data.author.id, `HOTM tree: ${t.data.title}`);
 for (const t of hotfTrees) add(t.data.author.id, `HotF tree: ${t.data.title}`);
-for (const t of trees) if (t.data.collector) add(t.data.collector.id, "Heart of the Mountain tree guide (the HOTM tree numbers)");
+for (const t of trees) if (t.data.collector) add(t.data.collector.id, "HOTM tree guide");
 const people = [...credits.entries()]
   .filter(([id]) => !COMMUNITIES.has(id))
   .sort(([a], [b]) => PEOPLE[a].name.localeCompare(PEOPLE[b].name));
@@ -31,14 +31,14 @@ const people = [...credits.entries()]
 
 <Base title="About" description="Who wrote the guides, where the data comes from, the license and privacy.">
   <h1>About</h1>
-  <p class="lead">Community guides and the SkyProgression mod's numbers, for any player.</p>
+  <p class="lead">Community guides and the mod's numbers, for any player.</p>
   <div class="seam" aria-hidden="true"></div>
 
   <h2>Authors</h2>
   <p>
     Mining guides: <Credit id="mining-cult" />. Foraging: <Credit id="foraging-community" />. Fishing: <Credit id="casters" />. Bestiary: <Credit id="brayan" />.
     Published with the authors' permission; the content is theirs.
-    {SITE.miningCultInvite && <> <a href={SITE.miningCultInvite}>Join the Mining Cult Discord</a> to ask the authors questions.</>}
+    {SITE.miningCultInvite && <> Questions: the <a href={SITE.miningCultInvite}>Mining Cult Discord</a>.</>}
   </p>
   <ul class="people">
     {
@@ -51,50 +51,47 @@ const people = [...credits.entries()]
     }
   </ul>
   <p>
-    <a href="/reference/attributes/">Attributes</a> and <a href="/reference/stats/">stat sources</a>: unsigned Mining Cult
-    guides; foraging and fishing attributes: Hypixel SkyBlock Wiki.
+    <a href="/reference/attributes/">Attributes</a> and <a href="/reference/stats/">stat sources</a>: Mining Cult guides
+    and the Hypixel SkyBlock Wiki.
   </p>
 
   <h2>Data</h2>
   <p>
-    Guide numbers are the authors' measurements, dated on each guide; check the date before spending coins. Each guide is
-    also JSON (<a href="/schema/guide.json">schema</a>).
+    Guide numbers are the authors', dated on each guide. Each guide is also JSON (<a href="/schema/guide.json">schema</a>).
   </p>
 
   <h2 id="credits">Credits and licenses</h2>
   <p>
-    Code: MIT, on <a href={SITE.webGithub}>GitHub</a>. Guide text: its authors. Logo, stat symbols and fallback icons: our
-    own. The textures below are not MIT.
+    Code: MIT, on <a href={SITE.webGithub}>GitHub</a>. Guide text: its authors. Logo and icons: ours. The textures below
+    are not MIT.
   </p>
   <dl class="sources">
     <div>
       <dt><span class="slot"><Icon icon={itemIcon("DIVAN_DRILL")} size={32} /></span>Item and armor textures</dt>
       <dd>
-        <a href={SITE.furfsky}>FurfSky Reborn team</a>, with permission
-        (<a href={SITE.furfskyModrinth}>pack</a> 1.9.2), including the 3D model's armor.
+        <a href={SITE.furfsky}>FurfSky Reborn team</a>, with permission (<a href={SITE.furfskyModrinth}>pack</a> 1.9.2).
       </dd>
     </div>
     <div>
       <dt><span class="slot"><Icon icon={itemIcon("BAL")} size={32} /></span>Hypixel's own art</dt>
       <dd>
-        The official
+        The
         <a href="https://hypixel.net/threads/hypixel-skyblock-0-26-skyblock-resource-pack-loadouts-security-quest-and-more.6117801/">Hypixel SkyBlock Resource Pack</a>
-        and heads from Hypixel's API, © Hypixel Inc., under the pack's license. Heads drawn as in
-        <a href="https://github.com/SkyCryptWebsite/SkyCrypt">SkyCrypt</a>, pet skins via its MIT pet table.
+        and API heads, © Hypixel Inc., under the pack's license. Pet skins via
+        <a href="https://github.com/SkyCryptWebsite/SkyCrypt">SkyCrypt</a>'s MIT pet table.
       </dd>
     </div>
     <div>
       <dt><MobIcon id="dynamic/Zombie" size={32} />Bestiary mob heads</dt>
       <dd>
-        The heads of Hypixel's in-game Bestiary menu, © Hypixel Inc., as listed in
-        <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO">NotEnoughUpdates-REPO</a> (MIT); skins from
-        Minecraft's texture server.
+        From Hypixel's Bestiary menu, © Hypixel Inc., listed in
+        <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO">NotEnoughUpdates-REPO</a> (MIT).
       </dd>
     </div>
     <div>
       <dt><span class="slot"><Icon icon={guideIcon("cobblestone")} size={32} /></span>Block textures</dt>
       <dd>
-        Minecraft's own, © Mojang Studios, per Minecraft's usage guidelines.
+        © Mojang Studios, per Minecraft's usage guidelines.
       </dd>
     </div>
     <div>
@@ -106,8 +103,8 @@ const people = [...credits.entries()]
 
   <h2>Privacy</h2>
   <p>
-    No accounts, analytics or tracking cookies; the theme is saved in your browser. A lookup sends the name to the
-    SkyProgression API, which reads the public profile from Hypixel and caches it for a few minutes.
+    No accounts, analytics or tracking cookies. Lookups go through our API, which caches public Hypixel profiles for a
+    few minutes.
   </p>
 </Base>
 

@@ -12,7 +12,7 @@ hotm: 10
 tokens: 21
 powder: { mithril: 3900000, gemstone: 14400000, glacite: 4700000 }
 ability: mining_speed_boost
-note: "Posted as \"MF gems\". Also the Fairy Grotto tree. Drawn with 23 tokens; the HOTM tree guide's maximum lists 21 and says to add Front Loaded if you have the tokens."
+note: "Posted as \"MF gems\". Also the Fairy Grotto tree. Add Front Loaded if you have the tokens."
 perks:
   mining_speed: max
   precision_mining: 1
