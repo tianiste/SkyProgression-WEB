@@ -1,75 +1,80 @@
 ---
 title: Worm Fishing
 category: fishing-methods
-summary: Flaming Worms in the Precursor Remnants, for money in a party or Fishing XP alone, from Fishing 19.
+summary: Flaming Worms in the Precursor Remnants of the Crystal Hollows. Spawn data, drops, Fishing XP and how parties share them, from the wiki.
 authors:
-  - { id: casters, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: xwafless, role: Earlier Worm Fishing guide }
-  - { id: jessbre, role: Earlier Worm Fishing guide }
-source: { name: Casters Fishing Community }
-updated: 2026-11-01
-where: Any lava pool in the Precursor Remnants of the Crystal Hollows, above Y 64.
+  - { id: hypixel-wiki, role: Sea creature and item data }
+source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
+updated: 2026-12-07
+where: Any lava source in the Precursor Remnants of the Crystal Hollows, above Y 64.
 blocks:
-  - "Fishing 19 for the Flaming Worm"
-  - "300 Fishing Speed and 100% Sea Creature Chance are the minimum"
-  - "1,150 Fishing XP each, with 100,000 health"
-  - "More Sea Creatures per hour means more profit and XP, so raise Double Hook Chance and cut your kill time"
-rates: []
-requirements:
-  - { id: topaz-rod, tier: budget, group: rod, kind: item, item: POLISHED_TOPAZ_ROD }
-  - { id: magma-rod, tier: budget, group: rod, kind: item, item: MAGMA_ROD }
-  - { id: inferno-rod, tier: budget, group: rod, kind: item, item: INFERNO_ROD, note: Makes the minimum stats easier with Thunder Armor. }
-  - { id: hellfire-speedy, tier: max, group: rod, kind: item, item: HELLFIRE_ROD, label: Hellfire Rod with Speedy Line }
-  - { id: hellfire-titan, tier: max, group: rod, kind: item, item: HELLFIRE_ROD, label: Hellfire Rod with Titan Line, note: The last rod step. }
-  - { id: shark-scale, tier: budget, group: armor, kind: item, item: SHARK_SCALE_CHESTPLATE, label: Mythic Shark Scale or Lava Sea Creature armor }
-  - { id: thunder, tier: budget, group: armor, kind: item, item: THUNDER_CHESTPLATE, label: Thunder Armor }
-  - { id: magma-lord, tier: max, group: armor, kind: item, item: MAGMA_LORD_CHESTPLATE, label: Magma Lord Armor }
-  - { id: bloodshot, group: equipment, kind: manual, label: Any belt with Bloodshot, note: The other equipment is your choice as long as you reach 100 Sea Creature Chance and 300 Fishing Speed. }
-  - { id: ammonite, group: pet, kind: pet, pet: { type: AMMONITE, minTier: LEGENDARY, level: 1 }, label: Legendary Ammonite, note: "The higher your HOTM and your Mining and Fishing levels, the better. With a Washed-up Souvenir (+5 Sea Creature Chance) or Edible Seaweed (+10 Fishing Speed)." }
-  - { id: drone, group: pet, kind: manual, label: Precursor Drone for manual swapping, note: With Burnt Texts. Its Treasure perk beats the extra Double Hook Chance on Ammonite. }
-  - { id: killer-budget, tier: budget, group: tools, kind: any_of, label: "A Looting IV, Scavenger V killing weapon", options: [{ id: hyperion-a, group: tools, kind: item, item: HYPERION }, { id: flay, group: tools, kind: item, item: FLAMING_FLAY }, { id: whip, group: tools, kind: item, item: SOUL_WHIP }, { id: sceptre, group: tools, kind: item, item: BAT_WAND }] }
-  - { id: killer-max, tier: max, group: tools, kind: item, item: HYPERION, label: "Hyperion with Looting V and Scavenger VI" }
-  - { id: dreadlord, group: tools, kind: item, item: CRYPT_DREADLORD_SWORD, note: For Loot Share in a party. }
-  - { id: totem, group: tools, kind: item, item: TOTEM_OF_CORRUPTION, note: For parties. }
-  - { id: trophy-sack, group: tools, kind: any_of, label: Trophy Fishing Sack, options: [{ id: bronze-sack, group: tools, kind: item, item: BRONZE_TROPHY_FISHING_SACK }, { id: silver-sack, group: tools, kind: item, item: SILVER_TROPHY_FISHING_SACK }], note: Keeps Obfuscated Trophy Fish out of your inventory. }
-  - { id: enchants, group: rod, kind: manual, label: "Quick Bite V, Flash V and Bobbin' Time III, IV or V on your rod" }
-  - { id: magma-attribute, group: attributes, kind: attribute, attribute: magmatic_ruler }
-  - { id: dye-attribute, group: attributes, kind: attribute, attribute: miracle_chance, priority: optional, note: Only if you are the killer going for the dye. }
+  - "Flaming Worm: Rare, Fishing 19, weight 180; the only sea creature in this lava, so every sea creature catch is one"
+  - "Level 92, 100,000 Health, 500 damage. Mob types: Magmatic, Arthropod"
+  - "Per catch: 1,150 Fishing XP, 115 coins (since 0.27.2)"
+  - "Sea Creature cap: 10 per player, 60 per server"
+requirements: []
 ---
 
-## Setup
+## Flaming Worm
 
-Find a lava pool in the Precursor Remnants above Y 64 and build a box around the lava. Pools are usually at least 4 blocks wide. The more lava, the better.
+| Stat | Value |
+| --- | --- |
+| Rarity | Rare |
+| Fishing level | 19 |
+| Weight | 180 |
+| Level | 92 |
+| Health | 100,000 |
+| Damage | 500 |
+| Fishing XP | 1,150 |
+| Coins | 115 |
+| Mob types | Magmatic, Arthropod |
 
-Bait doesn't matter here: use whatever maxes your stats. Double Hook Chance is the extra stat to chase, with Marina's Double Trouble perk, Burnt Texts on your pet and Titan Line.
-
-The guide's FAQ explains manual pet swapping for Precursor Drone.
-
-## Solo
-
-This is the best way to get XP from worms. Fish until you hit the cap, equip your Squid pet and kill everything.
-
-## Party
-
-For coins you want a full party of six. Once you hit the cap:
-
-1. Everyone except the killer uses the Dreadlord Sword's ability on the worms once.
-2. The killer waits 3 to 4 seconds so everyone can hit them, then kills them all.
-
-The killer should have the highest Looting, ideally Looting V. Looting V is only 3.75% more profit than Looting IV.
-
-Place a Totem of Corruption for extra coins and XP from Obfuscated Trophy Fish, which you can filet with Odger on the Crimson Isle. See [Fishing Parties](/guides/fishing-parties/) for how Loot Share works.
+- It needs a lava rod and lava above Y 64 in the Precursor Remnants.
+- Bait that changes weight (Whale, Light, Dark) does nothing here, since it's alone in the pool.
+- 0.27.2 (Oct 6, 2026) raised it from level 50 to 92, and its Fishing XP from 240 to 1,150.
 
 ## Drops
 
-A worm drops 20 to 30 Rough Sapphire Gemstones, a Worm Membrane at 25% and an Eternal Flame Ring at 0.5%. Loot Share gives 4 to 6 Rough Sapphire, Worm Membrane at 5% and an Eternal Flame Ring at 0.1%. You can turn Worm Membrane into Gemstone Chambers with 100 Membrane and 1 Gemstone Mixture.
+| Drop | Amount | Chance |
+| --- | --- | --- |
+| Rough Sapphire Gemstone | 8 | 100% |
+| Worm Membrane | 1 | 25% |
+| Eternal Flame Ring | 1 | 1% |
+| Carmine Dye | 1 | 0.00004% (1 in 2,500,000) |
 
-Magic Find only helps with the Carmine Dye, at 1 in 2.5 million, and only the killer can roll it. Unless you are the killer going for it, ignore Magic Find. The Rainbug Shard helps the dye chance.
+- 0.27.3 (Nov 17, 2026) changed Rough Sapphire to 8 and raised the Eternal Flame Ring from 0.5% to 1%.
+- Loot Share drops are usually 1/5 of these chances. See [Fishing Parties](/guides/fishing-parties/).
+- Worm Membrane sells to NPCs for 15,000 coins and can't go on the Auction House.
 
-## Updates since the guide
+## Gemstone Chamber
 
-Checked against the [Hypixel SkyBlock Wiki](https://hypixelskyblock.minecraft.wiki/w/Flaming_Worm).
+Forged at The Forge (Heart of the Mountain 5, 4 hours):
 
-- **Cap:** you can have 10 Sea Creatures out at once. In a full party of six that makes the server cap of 60, so the party method still works. Solo, your cap is 10.
-- **Minister Update (Oct 2026):** Flaming Worms went from 240 to 1,150 Fishing XP, which is why this now works for XP as well as coins.
+- 100 Worm Membrane
+- 1 Gemstone Mixture (4 Fine Jade, Amber, Amethyst and Sapphire, plus 320 Sludge Juice)
+- 25,000 coins
+
+Gemstone Chambers unlock slots on Armor of Divan and the Pendant of Divan. 20 fill every slot on the armor.
+
+## Party and solo
+
+| | Solo | Party of six |
+| --- | --- | --- |
+| Worms out at once | 10 | 60 (server cap) |
+| Who gets drops | You | Killer plus the top 5 damagers |
+
+- In a party, everyone deals at least 1% to every worm before the killer kills them all. With 100,000 Health, that is 1,000 damage each.
+- A Totem of Corruption makes catches nearby Corrupted, which can drop Obfuscated Trophy Fish. A Trophy Fishing Sack stores them.
+
+## Stats that apply
+
+- Lava rods: Topaz Rod (Fishing 19), Magma Rod (27), Inferno Rod (30), Hellfire Rod (35).
+- Double Hook Chance means more worms per cast.
+- Magmatic Ruler (Stridersurfer Shard) adds 30% damage against Magmatic mobs.
+
+## Sources
+
+- [Flaming Worm](https://hypixelskyblock.minecraft.wiki/w/Flaming_Worm), [Worm Membrane](https://hypixelskyblock.minecraft.wiki/w/Worm_Membrane) and [Gemstone Chamber](https://hypixelskyblock.minecraft.wiki/w/Gemstone_Chamber) on the official wiki.
+- Lava rods and attributes: [Stridersurfer Fishing](/guides/stridersurfer-fishing/) and the [attribute list](/reference/attributes/) on this site.
