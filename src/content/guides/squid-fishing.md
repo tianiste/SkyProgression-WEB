@@ -1,68 +1,111 @@
 ---
 title: Squid Fishing
 category: fishing-methods
-summary: A water money method at The Park, with Magma Lord armor, a Giant Fishing Rod or Rod of the Sea, and a party.
+summary: Water fishing at The Park. Inklings from Fishing Hotspots, Vanessa's rain, Squids, and the flat-chance catches that can replace them, from the wiki.
 authors:
-  - { id: casters, role: Guide }
-source: { name: Casters Fishing Community }
-updated: 2026-11-01
-notices:
-  - status: stale
-    date: 2026-05-26
-    text: "Night Squid was removed in May 2026; its replacement, the Inkling, comes from Fishing Hotspots, now also at The Park. The setup still applies; rates may differ. More changes at the bottom."
-    source: { label: Changelog, url: "https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/May_26" }
-where: The Park, at the pond to your right. Vanessa starts the rain.
+  - { id: skyprogression, role: Data page }
+contributors:
+  - { id: hypixel-wiki, role: Sea creature and item data }
+source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
+updated: 2026-12-07
+where: The Park. Vanessa, who sells rain, is in Birch Park (around -304, 76, -79). Fishing Hotspots appear on the island once you have spoken to Hattie in the Backwater Bayou.
 blocks:
-  - "100% Sea Creature Chance and 300 Fishing Speed"
-  - "Rates scale with Double Hook Chance: rates × (1 + DHC / 100)"
-  - "Four players with Empty Chumcap Buckets add 16 Fishing Speed and more money from Agarimoo"
-rates: []
-requirements:
-  - { id: giant-rod, tier: max, group: rod, kind: item, item: GIANT_FISHING_ROD, label: Pitchin' Giant Fishing Rod }
-  - { id: sea-rod, tier: budget, group: rod, kind: item, item: ROD_OF_THE_SEA, label: Lucky Rod of the Sea }
-  - { id: rod-enchants, group: rod, kind: manual, label: Rod enchants, note: "Angler VI, Blessing VI, Expertise X, Frail VI, Looting IV to V, Lure VI, Piscary VII, Quick Bite I to V, Flash I to V and Luck of the Sea VI." }
-  - { id: rod-parts, group: rod, kind: manual, label: "Common Hook, Titan Line and Stingy Sinker", note: Speedy Line instead of Titan Line on a budget. }
-  - { id: submerged-hat, tier: budget, group: armor, kind: item, item: SQUID_HAT, label: Submerged Squid Hat }
-  - { id: festive-hat, tier: max, group: armor, kind: item, item: SQUID_HAT, label: Festive Squid Hat }
-  - { id: magma-budget, tier: budget, group: armor, kind: item, item: MAGMA_LORD_CHESTPLATE, label: Submerged Magma Lord Armor (3 of 4) }
-  - { id: magma-max, tier: max, group: armor, kind: item, item: MAGMA_LORD_CHESTPLATE, label: Festive Magma Lord Armor (3 of 4) }
-  - { id: aquamarine, group: armor, kind: manual, label: Flawless or Perfect Aquamarine gems }
-  - { id: bobbin, group: armor, kind: manual, label: "Bobbin' Time", note: "III for 4 players with Burnt Texts and Titan Line. V for 6 players, with a Giant Fishing Rod too." }
-  - { id: necklace, group: equipment, kind: item, item: THUNDERBOLT_NECKLACE, label: Snowy Thunderbolt Necklace, note: Swap to a Rift Necklace with 3 of 8 Time Charms or more for Magic Find. }
-  - { id: gillsplash, group: equipment, kind: item, item: GILLSPLASH_BELT, label: "Snowy Gillsplash Gloves, Belt and Cloak", note: Four stars and Quantum V. }
-  - { id: flying-fish, group: pet, kind: pet, pet: { type: FLYING_FISH, minTier: LEGENDARY, level: 1 }, label: Legendary Flying Fish, note: With Edible Seaweed. }
-  - { id: ammonite, tier: max, group: pet, kind: pet, pet: { type: AMMONITE, minTier: LEGENDARY, level: 1 }, label: Legendary Ammonite, note: "With Burnt Texts. Only once you have HOTM 10, Fishing 41+ and Mining 60." }
-  - { id: dolphin, tier: budget, group: pet, kind: pet, pet: { type: DOLPHIN, minTier: EPIC, level: 1 }, label: Epic Dolphin, note: With Burnt Texts. A Washed-up Souvenir also works when Burnt Texts are over budget. }
-  - { id: squid-pet, group: pet, kind: pet, pet: { type: SQUID, minTier: LEGENDARY, level: 1 }, label: Legendary Squid, note: With a Fishing Exp Boost. }
-  - { id: fish-affinity, group: accessories, kind: accessory, item: FISH_AFFINITY_TALISMAN }
-  - { id: odger, group: accessories, kind: any_of, label: "Odger's Silver, Gold or Diamond Tooth", options: [{ id: odger-silver, group: accessories, kind: accessory, item: ODGERS_SILVER_TOOTH }, { id: odger-gold, group: accessories, kind: accessory, item: ODGERS_GOLD_TOOTH }, { id: odger-diamond, group: accessories, kind: accessory, item: ODGERS_DIAMOND_TOOTH }] }
-  - { id: agarimoo, group: accessories, kind: accessory, item: AGARIMOO_ARTIFACT }
-  - { id: chumming, group: accessories, kind: accessory, item: CHUMMING_TALISMAN }
-  - { id: seal, group: accessories, kind: accessory, item: SEAL_RING }
-  - { id: enrichments, tier: max, group: accessories, kind: manual, label: 12 Sea Creature Chance Enrichments, note: Only with a Giant Fishing Rod. Add 5 more for a Rift Necklace. }
-  - { id: beacon, group: consumables, kind: manual, label: Beacon V with a Scorched Power Crystal }
-  - { id: cake, group: consumables, kind: manual, label: Sea Emperor Century Cake (dark blue) }
-  - { id: carrot-bait, group: consumables, kind: manual, label: Carrot Bait }
-  - { id: mush-mixin, group: consumables, kind: manual, label: Glowing Mush Mixin }
-  - { id: chumcap, group: consumables, kind: manual, label: Empty Chumcap Buckets, note: Four people should place them. }
+  - "Night Squid was turned into the Inkling in 0.25 (May 26, 2026)"
+  - "Inkling: Uncommon, Fishing 7, Hotspot only, weight 2,875 (28.75% of the water hotspot pool)"
+  - "Hotspot sea creatures replace a normal catch at a 15% base chance, up to 90% with every bonus"
+  - "Squid Hat doubles the weight of Squid and Inkling"
+  - "Vanessa's rain: 5,000 coins a minute, +25 Fishing Speed"
+requirements: []
 ---
 
-## How to fish
+## Inkling
 
-Go to The Park and take the pond to your right. If the rain isn't on, start it through Vanessa.
+| Stat | Value |
+| --- | --- |
+| Rarity | Uncommon |
+| Fishing level | 7 |
+| Where | Any water Fishing Hotspot |
+| Weight | 2,875 (×2 with a Squid Hat) |
+| Level | 38 |
+| Health | 6,500 |
+| Damage | 175 |
+| Fishing XP | 380 |
+| Coins | 38 |
 
-Cast your rod, use `/pets` to swap to Ammonite, then reel in. Throw the rod back to the water to kill what you catch. For a Carrot King, Water Hydra or Sea Emperor, swap to your [Magic Find setup](/guides/fishing-magic-find/) first. A Skytils key-bind makes pet swapping easier.
+It throws Glow Ink Sacs every second, and a hit blinds you for 2 seconds.
 
-Set these Auto-Pet Rules:
+| Drop | Amount | Chance |
+| --- | --- | --- |
+| Ink Sac | 2 | 100% |
+| Clay Ball | 2 | 100% |
+| Raw Cod | 2 | 100% |
+| Ink Splat | 1 | 5% |
+| Enchanted Ink Sac, Enchanted Clay, Enchanted Raw Cod | 1 | 1% each |
+| Squid Boots | 1 | 0.5% |
+| Fishing Exp Boost (Uncommon) | 1 | 0.1% |
+| Aquamarine Dye | 1 | 0.00002% |
 
-- On rod cast: Flying Fish
-- On combat entry: Squid, unless your Magic Find pet is active
+The Inkling Shard isn't a drop. It comes from Charming or a Black Hole, and gives the Fisherman attribute (a chance not to use up bait).
 
-## Updates since the guide
+## Water hotspot pool
 
-Checked against the [Hypixel SkyBlock Wiki](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/May_26).
+| Sea creature | Rarity | Fishing level | Weight | Chance |
+| --- | --- | --- | --- | --- |
+| Frog Man | Common | 5 | 5,000 | 50% |
+| Inkling | Uncommon | 7 | 2,875 | 28.75% |
+| Snapping Turtle | Rare | 10 | 1,500 | 15% |
+| Manta Ray | Epic | 19 | 500 | 5% |
+| Blue Ringed Octopus | Legendary | 35 | 100 | 1% |
+| Wiki Tiki | Mythic | 40 | 25 | 0.25% |
 
-- **Inklings (May 2026):** fish from a Fishing Hotspot to catch them. A Squid Hat doubles their weight, and they drop the Inkling Shard for Fisherman.
-- **Agarimoo and Carrot King (May 2026):** these are now a flat 15% and 5% chance to replace a catch when their conditions are met.
-- **Luck of the Sea VI (May 2026):** no longer drops from Water Hydra. Junker Joel sells it for 16 Rusty Coins.
-- **Magic Find (Oct 2026):** being tested on the Alpha Network, Hypixel says Magma Lord won't stay best for water fishing.
+Chance to replace a normal catch with one from this pool:
+
+| Source | Bonus |
+| --- | --- |
+| Base | 15% |
+| Hotspot Tonic Mixin | +10% |
+| Hotspot Hook | +20% |
+| Hotspot Bait | +20% |
+| Mythic Hermit Crab pet | +20% |
+| Carnival Shop perk | +5% |
+
+A hotspot lasts about 4 minutes and gives +15 Fishing Speed, +5 Sea Creature Chance, +2 Double Hook Chance, +5 Trophy Chance and +1 Treasure Chance while you fish in it (doubled with a Hotspot Sinker).
+
+## Squid and rain
+
+| Stat | Squid |
+| --- | --- |
+| Rarity | Common |
+| Fishing level | 1 |
+| Weight | 1,200 (×2 with a Squid Hat) |
+| Health | 50 |
+| Fishing XP | 25 |
+| Drops | Ink Sac, Raw Cod |
+
+Vanessa's rain:
+
+- 5,000 coins for each minute, up to 30 minutes (300,000 coins an hour).
+- +25 Fishing Speed while it rains.
+- Every 11 seconds, a 66.6% chance to spawn 1 to 2 Squids in the water, while fewer than 5 are alive.
+- Since May 2026, rain no longer raises Squid weight.
+
+## Catches that replace others
+
+These skip the weight table and replace a catch at a fixed chance:
+
+| Sea creature | Condition | Chance | Fishing level | Fishing XP |
+| --- | --- | --- | --- | --- |
+| Agarimoo | Near your own Empty Chumcap Bucket | 15% | 15 | 1,012 |
+| Carrot King | Carrot Bait | 5% | 14 | 787 |
+
+- Agarimoo drops 32 Red Mushrooms and 2 Agarimoo Tongues. Only the player who placed the bucket can catch it.
+- Carrot King drops five enchanted items, a Rabbit Hat (5%), Caster VI (2%) and a Lucky Clover Core (1%).
+
+## Related changes
+
+- **0.25 (May 26, 2026):** Night Squid became the Inkling. Fishing Hotspots came to The Park. Luck of the Sea VI left the Water Hydra drops and is now sold by Junker Joel for 16 Rusty Coins.
+- **0.27.3 (Nov 17, 2026):** Squid lost its Squid Boots and Enchanted Ink Sac drops. The Inkling gained Squid Boots, Raw Cod, Enchanted Clay and Enchanted Raw Cod, and Ink Splat went from 4% to 5%.
+
+## Sources
+
+- [Inkling](https://hypixelskyblock.minecraft.wiki/w/Inkling), [Night Squid](https://hypixelskyblock.minecraft.wiki/w/Night_Squid), [Squid](https://hypixelskyblock.minecraft.wiki/w/Squid), [Fishing Hotspots](https://hypixelskyblock.minecraft.wiki/w/Fishing_Hotspots), [Vanessa](https://hypixelskyblock.minecraft.wiki/w/Vanessa), [Agarimoo](https://hypixelskyblock.minecraft.wiki/w/Agarimoo), [Carrot King](https://hypixelskyblock.minecraft.wiki/w/Carrot_King), [Squid Hat](https://hypixelskyblock.minecraft.wiki/w/Squid_Hat) and the [May 26, 2026 changelog](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/May_26) on the official wiki.
