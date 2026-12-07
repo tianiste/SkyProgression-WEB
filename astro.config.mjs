@@ -20,5 +20,7 @@ export default defineConfig({
   // Keep source whitespace: compression drops the space between text and a following link on a new line.
   compressHTML: false,
   // The 3D player model is imported on demand; prebundle it so the dev server serves it on the first request.
-  vite: { plugins: [tailwindcss()], optimizeDeps: { include: ["skinview3d"] } },
+  // react-dom/client is CommonJS: without prebundling, the Gear island fails to hydrate in dev ("no export createRoot").
+  // The React renderer asks for it, but this list replaces the renderer's, so it is named here too.
+  vite: { plugins: [tailwindcss()], optimizeDeps: { include: ["skinview3d", "react-dom/client"] } },
 });
