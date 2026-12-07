@@ -1,68 +1,30 @@
 ---
 import { MobIcon } from "../components/MobIcon";
-import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import Credit from "../components/Credit.astro";
 import Icon from "../components/Icon.astro";
 import { guideIcon, itemIcon } from "../lib/icons";
-import { PEOPLE, type PersonId } from "../data/people";
 import { SITE } from "../config";
-
-const guides = (await getCollection("guides")).sort((a, b) => a.data.title.localeCompare(b.data.title));
-const trees = (await getCollection("trees")).filter((t) => t.data.status === "published");
-const hotfTrees = await getCollection("hotf");
-
-const COMMUNITIES = new Set<PersonId>(["mining-cult", "foraging-community", "casters", "bestiary-community", "skyprogression", "hypixel-wiki"]);
-
-/** What each person made, collected from the guide and tree data. */
-const credits = new Map<PersonId, string[]>();
-const add = (id: PersonId, what: string) => credits.set(id, [...(credits.get(id) ?? []), what]);
-for (const g of guides) {
-  for (const a of g.data.authors) add(a.id, `${a.role ?? "Guide"}: ${g.data.title}`);
-  for (const c of g.data.contributors) if (!COMMUNITIES.has(c.id)) add(c.id, `${c.role ?? "Contributor"}: ${g.data.title}`);
-}
-for (const t of trees) if (t.data.author) add(t.data.author.id, `HOTM tree: ${t.data.title}`);
-for (const t of hotfTrees) add(t.data.author.id, `HotF tree: ${t.data.title}`);
-for (const t of trees) if (t.data.collector) add(t.data.collector.id, "HOTM tree guide");
-const people = [...credits.entries()]
-  .filter(([id]) => !COMMUNITIES.has(id))
-  .sort(([a], [b]) => PEOPLE[a].name.localeCompare(PEOPLE[b].name));
 ---
 
-<Base title="About" description="Who wrote the guides, where the data comes from, the license and privacy.">
+<Base title="About" description="Where the guide data comes from, the license and privacy.">
   <h1>About</h1>
-  <p class="lead">Community guides and the mod's numbers, for any player.</p>
+  <p class="lead">Data pages and the mod's numbers, for any player.</p>
 
-  <h2>Authors</h2>
+  <h2>Guides</h2>
   <p>
-    Mining guides: <Credit id="mining-cult" />. Foraging: <Credit id="foraging-community" />. Fishing: <Credit id="casters" />. Bestiary: <Credit id="brayan" />.
-    Published with the authors' permission; the content is theirs.
-    {SITE.miningCultInvite && <> Questions: the <a href={SITE.miningCultInvite}>Mining Cult Discord</a>.</>}
-  </p>
-  <ul class="people">
-    {
-      people.map(([id, what]) => (
-        <li>
-          <Credit id={id} all />
-          <span class="muted small">{[...new Set(what)].join("; ")}</span>
-        </li>
-      ))
-    }
-  </ul>
-  <p>
-    <a href="/reference/attributes/">Attributes</a> and <a href="/reference/stats/">stat sources</a>: Mining Cult guides
-    and the Hypixel SkyBlock Wiki.
+    Every guide is a data page we write ourselves from the official Hypixel SkyBlock Wiki, the SkyProgression engine and
+    what players have tested in game. The same goes for the <a href="/reference/attributes/">attributes</a>,
+    <a href="/reference/stats/">stat sources</a> and HOTM and HotF trees.
   </p>
 
   <h2>Data</h2>
   <p>
-    Guide numbers are the authors', dated on each guide. The Coal, Ores, Mithril, Flint and Netherrack pages and the fishing pages (except Fishing Parties, Squid and Worm Fishing) are data
-    lists we compiled from the SkyProgression engine and the official wiki; their rates are our model's estimates. Each guide is also JSON (<a href="/schema/guide.json">schema</a>).
+    Each guide shows the date it was last checked. Rates on the mining pages are our model's estimates. Each guide is also JSON (<a href="/schema/guide.json">schema</a>).
   </p>
 
   <h2 id="credits">Credits and licenses</h2>
   <p>
-    Code: MIT, on <a href={SITE.webGithub}>GitHub</a>. Guide text: its authors. Logo and icons: ours. The textures below
+    Code: MIT, on <a href={SITE.webGithub}>GitHub</a>. Guide text: ours. Logo and icons: ours. The textures below
     are not MIT.
   </p>
   <dl class="sources">
@@ -109,16 +71,6 @@ const people = [...credits.entries()]
 </Base>
 
 <style>
-  .people {
-    list-style: none;
-    padding: 0;
-    max-width: var(--measure);
-  }
-  .people li {
-    padding: 0.55rem 0;
-    border-top: 1px solid var(--line);
-    display: grid;
-  }
   .sources {
     max-width: var(--measure);
     margin: 0 0 1rem;
