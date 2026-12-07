@@ -1,14 +1,17 @@
 /** @jsxImportSource react */
 /**
  * The armor sets page: a grid to pick up to four sets, a comparison dialog, and the cited upgrade order per use. Built from
- * shadcn/ui components (React source, run on Preact through preact/compat; see docs/DESIGN.md).
+ * shadcn/ui components (React source, run on Preact through preact/compat; see docs/DESIGN.md). The props carry only the
+ * set index; stats and set bonuses come from /gear/sets.json once a set is picked (src/gear/split.ts).
  */
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowLeftRightIcon, PlusIcon, XIcon } from "lucide-react";
-import type { ArmorSet, GearData, Stats, Step, UseCase } from "@/gear/model";
+import { Toggle as TogglePrimitive } from "radix-ui";
+import type { Stats, Step, UseCase } from "@/gear/model";
 import { SLOTS, USES, titleCase } from "@/gear/model";
-import type { IconTable } from "@/gear/load";
+import type { ComparedSet, IconTable, SetDetail, SetSummary } from "@/gear/split";
+import { matchesQuery, readDetails, unpackIndex } from "@/gear/split";
 import { STAT_ICON, STAT_LABEL, WIKI_ICON } from "@/gear/stats";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/gear-ui/ui/badge";
@@ -56,9 +59,9 @@ function Item({ id, icons, size = 32 }: { id?: string; icons: IconTable; size?: 
 
 /** Numbered tiers of one set (Perfect 1 to 13) share a tile: "Perfect" and a tier picker. Three or more make a family. */
 const TIER = /^(.+?) (\d+)$/;
-type Tile = { kind: "set"; set: ArmorSet } | { kind: "tiers"; name: string; tiers: ArmorSet[] };
-function tilesOf(sets: ArmorSet[]): Tile[] {
-  const families = new Map<string, ArmorSet[]>();
+type Tile = { kind: "set"; set: SetSummary } | { kind: "tiers"; name: string; tiers: SetSummary[] };
+function tilesOf(sets: SetSummary[]): Tile[] {
+  const families = new Map<string, SetSummary[]>();
   for (const s of sets) {
     const m = TIER.exec(s.name);
     if (m && !s.single) families.set(m[1]!, [...(families.get(m[1]!) ?? []), s]);
@@ -76,7 +79,7 @@ function tilesOf(sets: ArmorSet[]): Tile[] {
   }
   return tiles;
 }
-const tierOf = (s: ArmorSet) => TIER.exec(s.name)?.[2] ?? s.name;
+const tierOf = (s: SetSummary) => TIER.exec(s.name)?.[2] ?? s.name;
 
 /** One choice out of a few (filter, stats view, focused set): a single-select toggle group that wraps on phones. */
 function Choice({ label, value, options, onPick, className = "flex-wrap" }: { label: string; value: string; options: [string, string][]; onPick: (v: string) => void; className?: string }) {
@@ -91,7 +94,11 @@ function Choice({ label, value, options, onPick, className = "flex-wrap" }: { la
   );
 }
 
-export default function ArmorSets({ data, icons }: { data: GearData; icons: IconTable }) {
+/** Stats and set bonuses for every set, fetched once; null until then. */
+type Details = Record<string, SetDetail> | "loading" | "error" | null;
+
+export default function ArmorSets(props: { index: string }) {
+  const { index: data, icons } = useMemo(() => unpackIndex(props.index), [props.index]);
   const byId = useMemo(() => new Map(data.sets.map((s) => [s.id, s])), [data]);
   const [picked, setPicked] = useState<string[]>([]);
   const [use, setUse] = useState("");
@@ -99,6 +106,17 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
   const [query, setQuery] = useState("");
 
   const [open, setOpen] = useState(false);
+  const [details, setDetails] = useState<Details>(null);
+  // Fetched once the first set is picked (or a shared link names some); retry puts it back to null.
+  const want = picked.length > 0;
+  useEffect(() => {
+    if (!want || details !== null) return;
+    setDetails("loading");
+    fetch("/gear/sets.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((x) => setDetails(readDetails(x)))
+      .catch(() => setDetails("error"));
+  }, [want, details]);
 
   useEffect(() => {
     const u = readUrl(new Set(byId.keys()));
@@ -122,9 +140,7 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
   const useName = (id: string) => data.uses.find((u) => u.id === id)?.name ?? titleCase(id);
   const q = query.trim().toLowerCase();
   // Single pieces (Warden Helmet) show under their own filter, and in any search.
-  const matches = (s: ArmorSet) =>
-    (filter === "single" ? s.single : (filter === "all" || s.uses.includes(filter)) && (!s.single || !!q)) &&
-    (!q || s.name.toLowerCase().includes(q) || s.full.toLowerCase().includes(q) || s.pieces.some((p) => p.name.toLowerCase().includes(q)));
+  const matches = (s: SetSummary) => (filter === "single" ? s.single : (filter === "all" || s.uses.includes(filter)) && (!s.single || !!q)) && matchesQuery(s, q);
   const tiles = useMemo(() => tilesOf(data.sets), [data]);
   // A tier family shows when any of its tiers matches ("perfect 12" finds tier 12); its picker lists only those tiers.
   const shown = tiles
@@ -135,7 +151,8 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
     })
     .filter((t): t is Tile => !!t);
   const hasSingles = data.sets.some((s) => s.single);
-  const sets = picked.map((id) => byId.get(id)).filter((s): s is ArmorSet => !!s);
+  const sets = picked.map((id) => byId.get(id)).filter((s): s is SetSummary => !!s);
+  const compared = sets.map((s): ComparedSet => (typeof details === "object" && details ? { ...s, detail: details[s.id] } : s));
 
   if (data.sets.length === 0) return <p>No armor data yet.</p>;
 
@@ -165,19 +182,19 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
               const on = picked.includes(s.id);
               return (
                 <li key={s.id} className="flex">
-                  <Toggle
-                    variant="outline"
+                  {/* The outline Toggle's look as one class (.gr-tile in gear-ui.css), to keep the grid's HTML small. */}
+                  <TogglePrimitive.Root
                     pressed={on}
                     disabled={!on && picked.length >= MAX}
                     onPressedChange={() => toggle(s.id)}
                     aria-label={s.full === s.name || s.full === `${s.name} Armor` ? undefined : `${s.name} (${s.full})`}
-                    className="h-auto w-full justify-start gap-2 p-1.5 text-left whitespace-normal data-[state=on]:border-primary"
+                    className="gr-tile w-full"
                   >
                     <Item id={s.icon} icons={icons} />
                     <span className="min-w-0 font-semibold [overflow-wrap:anywhere]" style={{ color: rarityColor(s.rarity) }}>
                       {s.name}
                     </span>
-                  </Toggle>
+                  </TogglePrimitive.Root>
                 </li>
               );
             })}
@@ -196,7 +213,9 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
         {sets.length >= 2 && <CompareBar count={sets.length} onOpen={() => show(true)} onClear={() => update([])} />}
         {sets.length > 0 && (
           <Compare
-            sets={sets}
+            sets={compared}
+            status={typeof details === "string" ? details : details ? "ready" : "loading"}
+            retry={() => setDetails(null)}
             icons={icons}
             open={open}
             onOpenChange={show}
@@ -221,7 +240,7 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
  * One tile for a numbered family (Perfect 1 to 13): the toggle picks the tier shown in the picker beside it, so several
  * tiers can still be compared. The picker opens on the highest picked tier, else the top one.
  */
-function TierTile({ name, tiers, picked, full, toggle, icons }: { name: string; tiers: ArmorSet[]; picked: string[]; full: boolean; toggle: (id: string) => void; icons: IconTable }) {
+function TierTile({ name, tiers, picked, full, toggle, icons }: { name: string; tiers: SetSummary[]; picked: string[]; full: boolean; toggle: (id: string) => void; icons: IconTable }) {
   const pickedHere = tiers.filter((s) => picked.includes(s.id));
   const [focus, setFocus] = useState<string>("");
   const current = tiers.find((s) => s.id === focus) ?? pickedHere.at(-1) ?? tiers.at(-1)!;
@@ -229,13 +248,12 @@ function TierTile({ name, tiers, picked, full, toggle, icons }: { name: string; 
   const others = pickedHere.filter((s) => s.id !== current.id);
   return (
     <li className="flex gap-1">
-      <Toggle
-        variant="outline"
+      <TogglePrimitive.Root
         pressed={on}
         disabled={!on && full}
         onPressedChange={() => toggle(current.id)}
         aria-label={`${current.name} (${current.full})`}
-        className="h-auto min-w-0 flex-1 justify-start gap-2 p-1.5 text-left whitespace-normal data-[state=on]:border-primary"
+        className="gr-tile min-w-0 flex-1"
       >
         <Item id={current.icon} icons={icons} />
         <span className="flex flex-col">
@@ -244,7 +262,7 @@ function TierTile({ name, tiers, picked, full, toggle, icons }: { name: string; 
           </span>
           {others.length > 0 && <span className="text-xs text-muted-foreground">also {others.map(tierOf).join(", ")}</span>}
         </span>
-      </Toggle>
+      </TogglePrimitive.Root>
       {tiers.length > 1 ? (
         <select
           aria-label={`${name} tier`}
@@ -331,8 +349,15 @@ function Short({ children, long, lines = "line-clamp-2" }: { children: ReactNode
  * (Hypixel's symbol and colour, the highest marked, deltas against a chosen baseline), then the set bonus as small
  * cards and the set's other facts. The part tabs switch the rows to that piece's own stats.
  */
+/** A set with no entry in /gear/sets.json: every fact unknown. */
+const NO_DETAIL: SetDetail = { stats: null, pieces: [], bonus: [], gemSlots: [], obtain: [], sources: [] };
+const detailOf = (s: ComparedSet) => s.detail ?? NO_DETAIL;
+
 function Compare(props: {
-  sets: ArmorSet[];
+  sets: ComparedSet[];
+  /** Whether /gear/sets.json has arrived; until it has, the table shows the picked sets' names only. */
+  status: "loading" | "error" | "ready";
+  retry: () => void;
   icons: IconTable;
   open: boolean;
   onOpenChange: (o: boolean) => void;
@@ -344,7 +369,7 @@ function Compare(props: {
   const { sets, icons, remove, useName } = props;
   const [tab, setTab] = useState<Tab>("set");
   // A single piece is compared on its own slot's tab: a helmet against a set's helmet, not its full-set total.
-  const singleSlots = [...new Set(sets.filter((s) => s.single).map((s) => s.pieces[0]?.slot))];
+  const singleSlots = [...new Set(sets.filter((s) => s.single).map((s) => s.detail?.pieces[0]?.slot))];
   const slotKey = singleSlots.join();
   useEffect(() => {
     if (singleSlots.length === 1 && SLOTS.includes(singleSlots[0] as never)) setTab(singleSlots[0] as Tab);
@@ -353,9 +378,9 @@ function Compare(props: {
   const [baseId, setBaseId] = useState("");
   const base = sets.find((s) => s.id === baseId) ?? sets[0];
   // undefined: the set has no such piece; null: the piece's stats are unknown.
-  const statsOf = (s: ArmorSet): Stats | null | undefined => {
-    if (tab === "set") return s.stats;
-    const p = s.pieces.find((x) => x.slot === tab);
+  const statsOf = (s: ComparedSet): Stats | null | undefined => {
+    if (tab === "set") return detailOf(s).stats;
+    const p = detailOf(s).pieces.find((x) => x.slot === tab);
     return p ? p.stats : undefined;
   };
   const all = sets.map(statsOf);
@@ -378,12 +403,13 @@ function Compare(props: {
     </th>
   );
 
-  const facts: { key: string; label: string; cell: (s: ArmorSet) => ReactNode }[] = [
+  const facts: { key: string; label: string; cell: (s: SetDetail) => ReactNode }[] = [
     { key: "gems", label: "Gem slots", cell: (s) => (s.gemSlots.length ? s.gemSlots.map((g) => <p key={g}>{g}</p>) : muted("None")) },
     { key: "stars", label: "Stars", cell: (s) => s.stars ?? muted("None") },
     { key: "get", label: "How to get", cell: (s) => (s.obtain.length ? <Short long={s.obtain.join(" ").length > 60}>{s.obtain.join("; ")}</Short> : muted("?")) },
     { key: "src", label: "Sources", cell: (s) => <Sources list={s.sources} /> },
   ];
+  const ready = props.status === "ready";
 
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
@@ -462,7 +488,23 @@ function Compare(props: {
               </tr>
             </thead>
             <tbody>
-              {keys.map((k) => {
+              {!ready && (
+                <tr>
+                  <td colSpan={sets.length + 1 + (add ? 1 : 0)} className={cn(pad, "pl-4 text-muted-foreground")} aria-live="polite">
+                    {props.status === "error" ? (
+                      <span className="flex items-center gap-2">
+                        Couldn't load the stats.
+                        <Button variant="outline" size="sm" onClick={props.retry}>
+                          Try again
+                        </Button>
+                      </span>
+                    ) : (
+                      "Loading stats…"
+                    )}
+                  </td>
+                </tr>
+              )}
+              {ready && keys.map((k) => {
                 const vals = sets.map((_, i) => value(i, k));
                 const known = vals.filter((v): v is number => v !== null);
                 const top = known.length > 1 && known.some((v) => v !== Math.max(...known)) ? Math.max(...known) : null;
@@ -511,46 +553,48 @@ function Compare(props: {
                   </tr>
                 );
               })}
-              {keys.length === 0 && (
+              {ready && keys.length === 0 && (
                 <tr>
                   <td colSpan={sets.length + 1 + (add ? 1 : 0)} className={cn(pad, "pl-4 text-muted-foreground")}>
                     {all.every((st) => st === undefined) ? "No set has this piece." : "No stats known."}
                   </td>
                 </tr>
               )}
-              <tr>
-                {rowHead("Set bonus", sets.some((s) => s.bonus.some((b) => /tier/i.test(b.kind ?? ""))) ? "Tiered abilities" : undefined)}
-                {sets.map((s) => (
-                  <td key={s.id} className={cn("align-top", pad)}>
-                    {s.bonus.length ? (
-                      <ul className="flex flex-col gap-1.5">
-                        {s.bonus.map((b, n) => (
-                          <li key={n} className="rounded-md border bg-secondary/40 px-2.5 py-2 text-[0.8125rem] leading-snug">
-                            <p className="font-semibold text-primary">
-                              {b.name ?? "Bonus"}
-                              {b.kind && b.kind !== "Full Set Bonus" && <span className="font-normal text-muted-foreground"> · {b.kind.toLowerCase()}</span>}
-                            </p>
-                            <p>
-                              <Short long={b.text.length > 110} lines="line-clamp-3">
-                                <GameText text={b.text} />
-                              </Short>
-                            </p>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      muted("None")
-                    )}
-                  </td>
-                ))}
-                {addCell}
-              </tr>
-              {facts.map((r) => (
+              {ready && (
+                <tr>
+                  {rowHead("Set bonus", sets.some((s) => detailOf(s).bonus.some((b) => /tier/i.test(b.kind ?? ""))) ? "Tiered abilities" : undefined)}
+                  {sets.map((s) => (
+                    <td key={s.id} className={cn("align-top", pad)}>
+                      {detailOf(s).bonus.length ? (
+                        <ul className="flex flex-col gap-1.5">
+                          {detailOf(s).bonus.map((b, n) => (
+                            <li key={n} className="rounded-md border bg-secondary/40 px-2.5 py-2 text-[0.8125rem] leading-snug">
+                              <p className="font-semibold text-primary">
+                                {b.name ?? "Bonus"}
+                                {b.kind && b.kind !== "Full Set Bonus" && <span className="font-normal text-muted-foreground"> · {b.kind.toLowerCase()}</span>}
+                              </p>
+                              <p>
+                                <Short long={b.text.length > 110} lines="line-clamp-3">
+                                  <GameText text={b.text} />
+                                </Short>
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        muted("None")
+                      )}
+                    </td>
+                  ))}
+                  {addCell}
+                </tr>
+              )}
+              {ready && facts.map((r) => (
                 <tr key={r.key}>
                   {rowHead(r.label)}
                   {sets.map((s) => (
                     <td key={s.id} className={cn("align-top text-[0.8125rem] leading-snug [&_p+p]:mt-1", pad)}>
-                      {r.cell(s)}
+                      {r.cell(detailOf(s))}
                     </td>
                   ))}
                   {addCell}
@@ -630,7 +674,7 @@ function Sources({ list }: { list: { label: string; url?: string }[] }) {
 }
 
 function Progression(props: {
-  sets: ArmorSet[];
+  sets: SetSummary[];
   uses: UseCase[];
   setNotes: Record<string, Step[]>;
   useIds: string[];
