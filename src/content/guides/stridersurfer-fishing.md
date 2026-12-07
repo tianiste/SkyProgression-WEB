@@ -1,62 +1,72 @@
 ---
 title: Stridersurfer Fishing
 category: fishing-methods
-summary: One-hit Stridersurfers with an axe in Galatea, one of the best sources of Fishing XP after Fishing 19.
+summary: Lava fishing for Stridersurfers at the Stride-Ember Fissure in Galatea. Spawn data, drops and the stats that apply, from the wiki.
 authors:
-  - { id: the-ultimate-non, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: minerle, role: Calculations }
-  - { id: lemoneater, role: Calculations }
-source: { name: "Casters Fishing Community, last edited November 2025" }
-updated: 2026-11-01
-where: "Galatea at X: -695, Y: 121, Z: 83, in the lava beside the NPC at the Stride-Ember Fissure."
+  - { id: hypixel-wiki, role: Sea creature and item data }
+source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
+updated: 2026-12-07
+where: Stride-Ember Fissure, a lava pool in Moonglade Marsh, Galatea (around -673, 78, -54). Reached through Side-Ember Way from the North Wetlands or Dive-Ember Pass from the Murkwater Depths.
 blocks:
-  - "Fishing 17 to catch them, HotF 5 recommended"
-  - "775 Fishing XP each"
-  - "30,000 damage to kill in one hit, which is what makes this viable"
-  - "For progression: 1,208 Gill Membrane, 160 Sturdy Bone and 48 Stridersurfer Shards, before Shard Fusion"
-rates: []
-requirements:
-  - { id: figstone, group: axe, kind: item, item: FIGSTONE_AXE, label: Rugged Figstone Splitter, note: "Woodsplitter V to VI, Hot Potato Books, a Fighting Booster and stars. Fuming Potato Books and a Recombobulator are optional." }
-  - { id: dolphin, tier: budget, group: pet, kind: pet, pet: { type: DOLPHIN, minTier: EPIC, level: 1 }, label: Epic Dolphin, note: With a Washed-up Souvenir. }
-  - { id: ammonite, tier: max, group: pet, kind: pet, pet: { type: AMMONITE, minTier: LEGENDARY, level: 1 }, label: Legendary Ammonite, note: With a Washed-up or Hephaestus Souvenir. }
-  - { id: flying-fish, group: pet, kind: pet, pet: { type: FLYING_FISH, minTier: LEGENDARY, level: 1 }, label: Legendary Flying Fish, note: With Edible Seaweed and an Auto-Pet Rule on rod cast. }
-  - { id: line, group: rod, kind: manual, label: Speedy Line, note: Leave the hook empty. }
-  - { id: sinker, group: rod, kind: manual, label: Stingy Sinker }
-  - { id: bait-low, group: consumables, kind: manual, label: "Fish Bait at 0 to 260 Fishing Speed" }
-  - { id: bait-mid, group: consumables, kind: manual, label: "Glowy Chum Bait at 275+ Fishing Speed" }
-  - { id: bait-high, group: consumables, kind: manual, label: "Spiked Bait at 300+ Fishing Speed" }
-  - { id: fisherman, group: attributes, kind: attribute, attribute: fisherman }
-  - { id: forest-fishing, group: attributes, kind: attribute, attribute: forest_fishing }
-  - { id: creature-fisher, group: attributes, kind: attribute, attribute: hunter }
-  - { id: woodland-ruler, group: attributes, kind: attribute, attribute: spirit_axe }
-  - { id: magmatic-ruler, group: attributes, kind: attribute, attribute: magmatic_ruler }
-  - { id: fishing-speed, group: attributes, kind: attribute, attribute: fishing_speed }
-  - { id: sea-wisdom, group: attributes, kind: attribute, attribute: fishing_experience }
-  - { id: warrior, group: attributes, kind: attribute, attribute: warrior }
-  - { id: dominance, group: attributes, kind: attribute, attribute: dominance }
+  - "Stridersurfer: Rare, Fishing 17, weight 200; the only sea creature in this pool, so every sea creature catch is one"
+  - "Fished: level 62, 20,000 Health, 400 damage. A level 58 version also spawns on its own"
+  - "Mob types: Magmatic, Undead, Woodland"
+  - "Lava pool, so it needs a lava rod"
+  - "The wiki lists Galatea as a Foraging location. Forest Fishing and Loch Hook work on Foraging Islands; the wiki doesn't confirm Galatea counts"
+requirements: []
 ---
 
-## How to fish
+## Stridersurfer
 
-Go to the coordinates and fish in the lava beside the NPC. Fish up your cap of Stridersurfers, then kill them with your axe.
+| | Fished | Natural spawn |
+| --- | --- | --- |
+| Level | 62 | 58 |
+| Health | 20,000 | 20,000 |
+| Damage | 400 | 300 |
 
-For this to be worth it for Fishing XP, each one has to die in a single hit.
+- Drops when fished: Gill Membrane (100%), Sturdy Bone (40%), Carmine Dye (0.00004%).
+- Per catch: 775 Fishing XP, 77 coins.
+- Its shard isn't a drop. Stridersurfer Shards come from Hunting (or Charming, or a Black Hole) and give the Magmatic Ruler attribute.
+- The wiki's Fishing and Sea Creatures tables list it at Fishing 21; the Stridersurfer and Stride-Ember Fissure pages say 17.
+- Bait that changes weight (Whale, Light, Dark) does nothing here, since it's alone in the pool.
 
-Armor, rod and equipment come from [Fishing Progression](/guides/fishing-progression/). Only the pet, bait, rod parts, weapon and attributes change here, and the Pets section there explains the Dolphin, Ammonite and Flying Fish swap.
+## Lava rods
 
-There is no need for bait above 300 Fishing Speed and 100% Sea Creature Chance, unless it is for Double Hook Chance with Marina.
+| Rod | Fishing level | Fishing Speed | Sea Creature Chance |
+| --- | --- | --- | --- |
+| Starter Lava Rod | 10 | 10 | none |
+| Topaz Rod | 19 | 40 | 10 |
+| Magma Rod | 27 | 40 | 10 |
+| Inferno Rod | 30 | 50 | 15 |
+| Hellfire Rod | 35 | 60 | 20 |
 
-## One-hit damage
+## Damage against it
 
-You need 30,000 damage. That takes 350+ Magical Power, Combat 20+ and the Figstone Splitter. Switching armor for more damage makes it easier. Stridersurfers are Woodland mobs, so Woodsplitter counts.
+Its three mob types each have a damage attribute:
 
-The guide mentions a bug that lets you kill Woodland mobs with a ranged weapon such as the Soul Whip by using it and swapping to your axe.
+- Magmatic Ruler (Stridersurfer Shard): +30% damage against Magmatic mobs.
+- Woodland Ruler (Ent Shard): +30% damage against Woodland mobs.
+- Dominance (Thorn Shard): +15% damage at full health. Warrior (Barbarian Duke X Shard): +25% melee damage.
+- Fishing rods deal double damage to sea creatures.
 
-## Updates since the guide
+## Attributes (level 10)
 
-Checked against the [Hypixel SkyBlock Wiki](https://hypixelskyblock.minecraft.wiki/w/Stridersurfer). Corrected in the text above.
+| Attribute | Shard | Effect |
+| --- | --- | --- |
+| Forest Fishing | Verdant | +30 Fishing Speed on Foraging Islands |
+| Loch Hook | Nessie | +5 Double Hook Chance on Foraging Islands |
+| Fishing Speed | Water Hydra | +30 Fishing Speed |
+| Creature Fisher | Bogged | +5 Sea Creature Chance |
+| Sea Wisdom | Loch Emperor | +5 Fishing Wisdom |
+| Fisherman | Inkling | +10% chance not to consume bait |
+| Magmatic Ruler | Stridersurfer | +30% damage against Magmatic mobs |
+| Woodland Ruler | Ent | +30% damage against Woodland mobs |
+| Dominance | Thorn | +15% damage at full health |
+| Warrior | Barbarian Duke X | +25% melee damage |
 
-- **Cap (May 2026):** you can have 10 Sea Creatures out at once on every island, down from the guide's 30 Stridersurfers. Others fishing with you each have their own 10. The wiki marks Galatea's server cap as 30, unconfirmed.
-- **Level and XP (Oct 2026):** level 62, 20,000 health and 775 Fishing XP, down from 800. Flaming Worms now give more XP each, see [Worm Fishing](/guides/worm-fishing/).
-- **Requirement:** the wiki lists Fishing 17. The guide's Fishing 19 is when it recommends starting.
+## Sources
+
+- [Stridersurfer](https://hypixelskyblock.minecraft.wiki/w/Stridersurfer), [Stride-Ember Fissure](https://hypixelskyblock.minecraft.wiki/w/Stride-Ember_Fissure), [Galatea](https://hypixelskyblock.minecraft.wiki/w/Galatea), [Sea Creatures](https://hypixelskyblock.minecraft.wiki/w/Sea_Creatures) and [Fishing Rods](https://hypixelskyblock.minecraft.wiki/w/Fishing_Rods) on the official wiki.
+- Attributes: the [attribute list](/reference/attributes/#fam-fishing) on this site.

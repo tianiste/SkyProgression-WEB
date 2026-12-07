@@ -53,7 +53,7 @@ export const SKILLS: Skill[] = [
     page: "fishing",
     path: {
       guide: "fishing-progression",
-      note: "Community upgrade path. No rates yet.",
+      note: "Gear by Fishing level, from the wiki. No rates yet.",
       links: [{ href: "/reference/attributes/#fam-fishing", label: "Fishing attributes" }],
     },
   },
