@@ -174,7 +174,7 @@ export default function ArmorSets({ data, icons }: { data: GearData; icons: Icon
                     className="h-auto w-full justify-start gap-2 p-1.5 text-left whitespace-normal data-[state=on]:border-primary"
                   >
                     <Item id={s.icon} icons={icons} />
-                    <span className="font-semibold" style={{ color: rarityColor(s.rarity) }}>
+                    <span className="min-w-0 font-semibold [overflow-wrap:anywhere]" style={{ color: rarityColor(s.rarity) }}>
                       {s.name}
                     </span>
                   </Toggle>
@@ -389,6 +389,11 @@ function Compare(props: {
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent
         aria-describedby={undefined}
+        // There is no Radix trigger, so return focus to the Compare button ourselves (or to search once it is gone).
+        onCloseAutoFocus={(e) => {
+          e.preventDefault();
+          (document.getElementById("gr-compare") ?? document.getElementById("gr-search"))?.focus();
+        }}
         className="inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:max-h-[calc(100dvh-4rem)] sm:w-[min(64rem,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border"
       >
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b py-3 pr-14 pl-4">
@@ -403,7 +408,7 @@ function Compare(props: {
             Deltas
           </Toggle>
         </div>
-        <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
+        <div className="min-h-0 flex-1 overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--text)]" tabIndex={0} role="region" aria-label="Comparison table">
           <table className="w-full border-separate border-spacing-0 text-sm [&_td]:border-b [&_th]:border-b">
             <thead>
               <tr>
@@ -597,6 +602,7 @@ function CompareBar({ count, onOpen, onClear }: { count: number; onOpen: () => v
             "h-11 gap-2 px-4 text-base font-bold text-[var(--accent-ink)] shadow-[0_4px_0_var(--accent-deep)] hover:bg-[var(--accent-hover)] active:shadow-[0_2px_0_var(--accent-deep)]",
             press,
           )}
+          id="gr-compare"
           onClick={onOpen}
         >
           Compare

@@ -148,7 +148,7 @@ export function BuyList({ s, live, plan, value, update }: { s: State; live: Live
       </div>
       <ol class="mf-rows">
         {lastInBudget === -1 && plan.rows.length > 0 && (
-          <li class="mf-cut" role="presentation">
+          <li class="mf-cut">
             {budgetText}
           </li>
         )}
@@ -203,7 +203,7 @@ export function BuyList({ s, live, plan, value, update }: { s: State; live: Live
               </span>
             </li>,
             i === lastInBudget ? (
-              <li key={`${r.source.id}-cut`} class="mf-cut" role="presentation">
+              <li key={`${r.source.id}-cut`} class="mf-cut">
                 {budgetText}
               </li>
             ) : null,
