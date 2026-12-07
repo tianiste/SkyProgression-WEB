@@ -145,7 +145,7 @@ function Summary({ progress }: { progress: FamilyProgress[] }) {
 
 // Least health first: kills alone put one-kill bosses (Dragon, Ashfang) on top, and a kill is not the effort.
 const ORDERS: { id: Order; label: string; note: string }[] = [
-  { id: "health", label: "Least health", note: "Kills to the next tier × the mob's health (wiki): the damage the tier takes. Not time: no source has spawn or kill rates." },
+  { id: "health", label: "Least health", note: "Kills to the next tier × the mob's health: damage, not time." },
   { id: "kills", label: "Fewest kills", note: "Kills to the next tier." },
 ];
 

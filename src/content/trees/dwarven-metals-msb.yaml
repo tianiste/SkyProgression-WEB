@@ -12,7 +12,7 @@ hotm: 10
 tokens: 25
 powder: { mithril: 8600000, gemstone: 8300000, glacite: 14900000 }
 ability: mining_speed_boost
-note: "Posted as \"Metal MSB\". Used for Umber and Tungsten, and as Shafting tree 5 (Dwarven Metals spawning). Core of the Mountain is levelled to 10 for the tokens."
+note: "Posted as \"Metal MSB\". For Umber and Tungsten, and Shafting tree 5. Core of the Mountain 10 for the tokens."
 perks:
   mining_speed: max
   precision_mining: max

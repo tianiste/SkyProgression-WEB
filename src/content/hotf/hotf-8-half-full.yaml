@@ -8,7 +8,7 @@ tokens: 17
 center: 5
 whispers: { forest: 4900000, desert: 36700000 }
 blocked: [half_empty]
-note: Tiers 1 to 3 are below the guide's picture. They are worked out from the 17 tokens and the connected path.
+note: Tiers 1 to 3 are not in the guide's picture; we worked them out from the 17 tokens.
 perks:
   sweep: max
   foraging_fortune: max

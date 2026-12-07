@@ -12,7 +12,7 @@ hotm: 10
 tokens: 25
 powder: { mithril: 8600000, gemstone: 18800000, glacite: 17400000 }
 ability: mining_speed_boost
-note: "Posted as \"monkstaa's Shaft\". Swap to it only to mine out a Gemstone Mineshaft or kill a Littlefoot. Front Loaded is unlocked but turned off; Miner's Blessing can be swapped for Quick Forge."
+note: "Posted as \"monkstaa's Shaft\". Only for mining out a Gemstone Mineshaft or killing a Littlefoot. Front Loaded is turned off; Miner's Blessing can be swapped for Quick Forge."
 perks:
   mining_speed: max
   precision_mining: max

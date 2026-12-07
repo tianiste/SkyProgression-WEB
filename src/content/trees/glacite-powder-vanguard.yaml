@@ -13,7 +13,7 @@ hotm: 10
 tokens: 21
 powder: { mithril: 6500000, gemstone: 7400000, glacite: 8500000 }
 ability: pickobulus
-note: "Mithril spawning for Vanguard corpses. Minimum HOTM 7, 15 tokens; skips Strong Arm, Surveyor, Dead Man's Chest and Vanguard Seeker. Maxed as drawn it costs about 9m Mithril and 14m Gemstone; the HOTM tree guide lists 6.5m and 7.4m."
+note: "Mithril spawning for Vanguard corpses. Minimum HOTM 7, 15 tokens; skips Strong Arm, Surveyor, Dead Man's Chest and Vanguard Seeker."
 perks:
   mining_speed: max
   precision_mining: max
