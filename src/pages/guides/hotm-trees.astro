@@ -1,6 +1,6 @@
 ---
 /**
- * HOTM trees from the Heart of the Mountain tree guide whose method has no guide on this site yet (powder mining,
+ * HOTM trees (perk data) whose method has no guide on this site yet (powder mining,
  * commissions, Scatha), grouped by the tree's group. Trees with a guide are shown on that guide's page.
  */
 import { getCollection } from "astro:content";
@@ -18,12 +18,10 @@ const groups = [...new Set(trees.map((t) => t.data.group!))];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 ---
 
-<Base title="More HOTM trees" description="Heart of the Mountain trees for powder mining, commissions and Scatha from the Mining Cult HOTM tree guide.">
+<Base title="More HOTM trees" description="Heart of the Mountain trees for powder mining, commissions and Scatha: perk levels, tokens and powder.">
   <h1>More HOTM trees</h1>
-  <p class="lead credit-line">
-    From the HOTM tree guide by <Credit id="koenigboohoo" />, <Credit id="mining-cult" /> · updated 22 October 2026
-  </p>
-  <p class="muted small">Pictures show maxed or unlocked, not levels. Powder: guide maximum, without Core.</p>
+  <p class="lead">Perk data for methods without their own page on this site.</p>
+  <p class="muted small">Pictures show maxed or unlocked, not levels. Powder: the most the perks take, without Core.</p>
   <nav aria-label="Groups" class="jump">
     {groups.map((g) => <a href={`#${slug(g)}`}>{g}</a>)}
   </nav>
@@ -55,7 +53,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
                   </ul>
                 )}
                 <p class="muted small">
-                  <span class="credit-line">Picture by {t.data.author && <Credit id={t.data.author.id} />}.</span> {t.data.note}
+                  {t.data.author && <span class="credit-line">Picture by <Credit id={t.data.author.id} />.</span>} {t.data.note}
                 </p>
                 <HotmTree id={t.id} label={`${t.data.title} HOTM tree`} perks={t.data.perks} ability={t.data.ability} disabled={t.data.disabled} unlocked={t.data.unlocked} />
               </article>

@@ -2,18 +2,12 @@ title: Scatha
 method: Scatha
 status: published
 order: 32
-author:
-  id: notwil
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 group: Commissions and Scatha
 hotm: 8
 tokens: 13
 powder: { mithril: 4700000, gemstone: 9300000 }
 ability: anomalous_desire
-note: "Mole and Efficient Miner are levelled but turned off; the Scatha guide explains why."
+note: "Mole and Efficient Miner are levelled but turned off."
 perks:
   mining_speed: 1
   mining_fortune: 1

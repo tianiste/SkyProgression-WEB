@@ -2,43 +2,39 @@
 title: Dwarven Metals
 method: [UMBER, TUNGSTEN]
 category: dwarven-metals
-summary: Umber and Tungsten on routes in the Glacite Tunnels, mining Umber and Tungsten Mineshafts when they spawn, and forging the metals for profit.
+summary: Umber and Tungsten on Glacite Tunnels routes and in Umber and Tungsten Mineshafts, with forging for profit. Block data from the wiki, setup and HOTM data from SkyProgression.
 authors:
-  - { id: flora, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: notwil, role: HOTM tree picture }
-source: { name: Mining Cult Discord, posted: 2026-08-16 }
-updated: 2026-10-27
-where: Glacite Tunnels routes (Umber, Tungsten or a hybrid), plus Umber and Tungsten Mineshafts.
+  - { id: hypixel-wiki, role: Block data }
+source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
+updated: 2026-12-07
+where: Glacite Tunnels routes (Umber, Tungsten or both), plus Umber and Tungsten Mineshafts when they spawn.
 blocks:
-  - "Red sandstone and clay: 3 Umber or Tungsten"
+  - "Umber and Tungsten blocks: Breaking Power 9, strength 5,600"
+  - "Red sandstone and clay: 3 Umber or Tungsten per block"
   - "Brown terracotta: 2 Umber"
-  - "Terracotta and cobblestone (with slabs and stairs): 1 Umber or Tungsten"
+  - "Terracotta, and cobblestone with its slabs and stairs: 1 Umber or Tungsten"
 rates:
   - label: Refined metal
-    value: price of Refined Umber or Tungsten ÷ 160 × enchanted metal per hour
+    value: Refined Umber or Tungsten price ÷ 160 × enchanted metal per hour
   - label: Keys
     value: (key price − Bejeweled Handle price) ÷ 192 × enchanted metal per hour
   - label: Plates
     value: (plate price − Glacite Amalgamation price) ÷ 640 × enchanted metal per hour
-    note: The original post writes "key" here; the plate price is most likely meant.
-ratesMeasured: Formulas, not measured rates. Mithril is left out because it is rarely profitable.
+ratesMeasured: Coins-per-hour formulas, not measured rates. Mithril is left out because forging it rarely pays.
 hotm:
   - label: Minimum
     hotm: 10
     cotm: 10
     powder: { mithril: 8750000, gemstone: 8800000, glacite: 13200000 }
-    note: 8.6m Mithril, 7.4m Gemstone and 10.2m Glacite for the perks, plus 150k, 1.4m and 3m for Core of the Mountain 10. Skips Blockhead, No Stone Unturned, Gifts from the Departed and Warm Heart.
+    note: About 8.6M Mithril, 7.4M Gemstone and 10.2M Glacite for the perks, plus 150k, 1.4M and 3M for Core of the Mountain 10. Without Blockhead, No Stone Unturned, Gifts from the Departed and Warm Heart.
   - label: Maximum
     hotm: 10
     cotm: 10
     tree: dwarven-metals-msb
     powder: { mithril: 8750000, gemstone: 9700000, glacite: 17900000 }
-    note: 8.6m, 8.3m and 14.9m for the perks, plus Core of the Mountain 10.
-videos:
-  - { title: Umber route, url: "https://youtu.be/ESBUIDVMZ0k", by: flora }
-  - { title: Hybrid route, url: "https://youtu.be/oy2ykwkKoVM", by: flora }
-  - { title: Umber Mineshaft, url: "https://youtu.be/Q893nBOAu14", by: flora }
+    note: About 8.6M, 8.3M and 14.9M for the perks, plus Core of the Mountain 10.
 requirements:
   - id: drill-max
     tier: max
@@ -67,7 +63,7 @@ requirements:
     kind: item
     item: DIVAN_DRILL
     label: Second Divan's Drill for Tungsten Mineshafts
-    note: Same upgrades, but Glacial instead of Lustrous. Worth it when you are above 25 Cold in Tungsten Mineshafts.
+    note: Same upgrades, Glacial instead of Lustrous. Pays off above 25 Cold in Tungsten Mineshafts.
     modifiers:
       - { kind: recomb }
       - { kind: reforge, id: glacial }
@@ -128,7 +124,7 @@ requirements:
     group: pet
     kind: pet
     pet: { type: SCATHA, minTier: RARE, level: 100, item: HEPHAESTUS_RELIC }
-    note: Main pet, a lot of Mining Fortune.
+    note: Main pet; 125 base Mining Fortune.
   - id: pet-budget
     tier: budget
     group: pet
@@ -136,7 +132,7 @@ requirements:
     pet: { type: BAL, minTier: LEGENDARY, level: 100, item: BEJEWELED_COLLAR }
     note: 100 base Mining Fortune.
   - { id: wisp, group: tools, kind: item, item: WILL_O_WISP }
-  - { id: abiphone, group: tools, kind: manual, label: Any Abiphone, note: Refuel your drill with Jotraeline Greatforge. }
+  - { id: abiphone, group: tools, kind: manual, label: Any Abiphone, note: Call Jotraeline Greatforge to refuel the drill. }
   - id: relic
     group: accessories
     kind: accessory
@@ -165,29 +161,39 @@ requirements:
   - { id: cotm, group: hotm, kind: hotm, perk: core_of_the_mountain, level: 10 }
 ---
 
-## How to mine
+## Mining Speed
 
-Load a route and mine. When Mining Speed Boost is ready, swap to the drill with the Blue Cheese omelette (and your
-ability loadout, if you use one), use the ability and keep mining.
+| Block | Strength | 4 ticks above |
+| --- | --- | --- |
+| Umber and Tungsten blocks | 5,600 | 37,333 |
+| Glacite | 6,000 | 40,000 |
 
-When a Mineshaft spawns, go in, loot the Lapis corpses and hunt Littlefoots. Mine the shaft if it is an Umber or Tungsten
-one; otherwise `/warp camp` and go back to the route. Tungsten and hybrid routes never run out; on Umber, change lobby
-once Mining Speed Boost is ready again.
+- Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum.
+- The wiki notes the Glacite Tunnels do not follow vanilla-like block hardness for every block.
 
-### Umber
+## Which blocks
 
-Focus red sandstone, then brown terracotta. Outside Mining Speed Boost, leave light terracotta alone. During the
-ability, still aim for red sandstone and brown terracotta; plain terracotta is fine but not worth chasing.
+| Metal | Between abilities | During Mining Speed Boost |
+| --- | --- | --- |
+| Umber | Red sandstone, then brown terracotta; light terracotta skipped | Red sandstone and brown terracotta first; plain terracotta when nearby |
+| Tungsten | Clay only | Clay; cobblestone too inside Tungsten Mineshafts |
 
-### Tungsten
+## Route loop
 
-Outside Mineshafts, mine only clay. Inside Tungsten Mineshafts, cobblestone is fine during Mining Speed Boost. Finish
-shafts quickly.
+- Mining Speed Boost from the Blue Cheese drill (and ability loadout, if any).
+- Mineshaft spawns: enter, loot Lapis corpses, hunt Littlefoots. Umber and Tungsten shafts are mined; other types are left with `/warp camp`.
+- Tungsten and hybrid routes do not run out. Umber routes do: change lobby when Mining Speed Boost is ready again.
 
-### Forging
+## Forging
 
-Keep a second HOTM preset with Quick Forge. Switch to it when refined metal has 18 minutes left, or plates have 54
-minutes left. Changing lobby skips the 10-minute preset cooldown; then switch back to the metals tree.
+| Product | Metal input | Switch to Quick Forge with |
+| --- | --- | --- |
+| Refined Umber / Tungsten | 160 enchanted metal | 18 min left |
+| Key | 192 enchanted metal + Bejeweled Handle | – |
+| Plate | 640 enchanted metal + Glacite Amalgamation | 54 min left |
 
-The method rewards skill and good use of the Forge. Route waypoints for Skyblocker and SkyHanni are shared in the
-Mining Cult Discord.
+- A second HOTM preset with Quick Forge handles the last minutes of a forge. A lobby change skips the 10-minute preset cooldown.
+
+## Sources
+
+- [Block Strength](https://hypixelskyblock.minecraft.wiki/w/Block_Strength), [Umber](https://hypixelskyblock.minecraft.wiki/w/Umber) and [Tungsten](https://hypixelskyblock.minecraft.wiki/w/Tungsten) on the official wiki.

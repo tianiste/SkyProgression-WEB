@@ -2,26 +2,26 @@
 title: Obsidian
 method: [OBSIDIAN]
 category: blocks
-summary: A skill-based block method. Follow floor and wall waypoints with a Snail, and swap to Scatha and a Blue Cheese drill for Mining Speed Boost.
+summary: Obsidian on the floor and walls of a waypoint route, with a Snail pet between abilities and Scatha during Mining Speed Boost. Block data from the wiki, setup and HOTM data from SkyProgression.
 authors:
-  - { id: mining-cult, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: the-ultimate-non, role: HOTM tree picture }
-  - { id: koenigboohoo, role: HOTM tree guide }
-source: { name: Mining Cult Discord }
-updated: 2026-10-27
-where: Obsidian waypoints shared in the Mining Cult post, imported into SkyHanni.
+  - { id: hypixel-wiki, role: Block data }
+source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
+updated: 2026-12-07
+where: An Obsidian waypoint route (SkyHanni waypoints), mined floor then wall, clockwise.
 blocks:
-  - "Obsidian floor and walls, alternating floor then wall, clockwise"
+  - "Obsidian: Breaking Power 4, strength 500"
+  - "4 ticks above 3,333 Mining Speed; instamine above 30,000 (60 × strength)"
 rates:
-  - { label: Obsidian collection, value: about 3.5M per hour, note: "About 21,875 Enchanted Obsidian." }
-ratesMeasured: With max Magical Power and decent skill. Crafting Obsidian into Null Ovoids can add profit.
+  - { label: Obsidian, value: about 3.5M per hour, note: "About 21,875 Enchanted Obsidian." }
+ratesMeasured: Player-reported figure with high Magical Power, not measured by SkyProgression. Crafting Null Ovoids from the Obsidian can add profit.
 hotm:
-  - label: Recommended
+  - label: HOTM tree
     hotm: 10
     tree: obsidian
     powder: { mithril: 8517747, gemstone: 9550915 }
-    note: 8,283,870 Gemstone if you are not levelling a pet. Max the perks that give Mining Speed and Block Fortune; Seasoned Mineman only if a pet is on EXP share.
+    note: 8,283,870 Gemstone without Seasoned Mineman. The tree maxes the Mining Speed and Block Fortune perks; Seasoned Mineman matters only with a pet on EXP share.
 requirements:
   - id: armor
     group: armor
@@ -38,7 +38,7 @@ requirements:
     group: drill
     kind: item
     item: DIVAN_DRILL
-    note: If you cannot afford a second drill, put the Blue Cheese omelette on this one.
+    note: Without a second drill, the Blue Cheese omelette goes on this one.
     modifiers:
       - { kind: recomb }
       - { kind: reforge, id: fleet }
@@ -53,10 +53,10 @@ requirements:
       - { kind: enchant, id: efficiency, level: 10 }
       - { kind: enchant, id: compact, level: 10 }
       - { kind: enchant, id: fortune, level: 4 }
-  - { id: drill-ability, group: drill, kind: item, item: DIVAN_DRILL, label: Second Divan's Drill with Blue Cheese, note: Same as the main drill with a Blue Cheese omelette. Hold it for the ability., modifiers: [{ kind: drill_part, slot: module, item: GOBLIN_OMELETTE_BLUE_CHEESE }] }
-  - { id: wisp, group: tools, kind: item, item: WILL_O_WISP, note: With 10 Mana Disintegrators. Replace it whenever it runs out. }
-  - { id: rogue-sword, group: tools, kind: item, item: ROGUE_SWORD, modifiers: [{ kind: reforge, id: heroic }, { kind: enchant, id: ultimate_wise, level: 5 }], note: Use it every 30 seconds. }
-  - { id: tuba, group: tools, kind: item, item: WEIRDER_TUBA, note: Use it every 30 seconds. }
+  - { id: drill-ability, group: drill, kind: item, item: DIVAN_DRILL, label: Second Divan's Drill with Blue Cheese, note: Same as the main drill with a Blue Cheese omelette. Held only to cast the ability., modifiers: [{ kind: drill_part, slot: module, item: GOBLIN_OMELETTE_BLUE_CHEESE }] }
+  - { id: wisp, group: tools, kind: item, item: WILL_O_WISP, note: With 10 Mana Disintegrators. }
+  - { id: rogue-sword, group: tools, kind: item, item: ROGUE_SWORD, modifiers: [{ kind: reforge, id: heroic }, { kind: enchant, id: ultimate_wise, level: 5 }], note: Every 30 s. }
+  - { id: tuba, group: tools, kind: item, item: WEIRDER_TUBA, note: Every 30 s. }
   - { id: rod, group: tools, kind: manual, label: Any fishing rod, note: "Autopet: rod throw to Scatha unless equipped, rod throw to Snail unless equipped." }
   - { id: scatha, group: pet, kind: pet, pet: { type: SCATHA, minTier: RARE, level: 100, item: UNALLOYED_SPEED } }
   - { id: snail, group: pet, kind: pet, pet: { type: SNAIL, minTier: LEGENDARY, level: 100, item: PET_ITEM_QUICK_CLAW } }
@@ -66,7 +66,7 @@ requirements:
   - { id: speed-relic, group: accessories, kind: accessory, item: SPEED_RELIC }
   - { id: relic, group: accessories, kind: accessory, item: POWER_RELIC, label: Mythic Relic of Power }
   - { id: eight-ball, group: accessories, kind: accessory, item: MAGIC_8_BALL, priority: optional }
-  - { id: speed-power, group: accessories, kind: manual, label: Speed from Magical Power, note: "Sunflower Butter reforge stone, as much Magical Power as you can, all tuning points and enrichments on Speed." }
+  - { id: speed-power, group: accessories, kind: manual, label: Speed from Magical Power, note: "Sunflower Butter reforge stone, high Magical Power, all tuning points and enrichments on Speed." }
   - { id: beacon, group: other, kind: manual, label: Tier 5 Beacon, note: "Scorched Power Crystal, Speed effect and Speed profile stat." }
   - { id: forbidden-speed, group: progress, kind: essence, essence: WITHER, perk: forbidden_speed, level: 2 }
   - { id: eager-miner, group: progress, kind: essence, essence: GOLD, perk: eager_miner, level: 10 }
@@ -90,13 +90,28 @@ requirements:
   - { id: tuning-box, group: attributes, kind: manual, label: Tuning Box X (+10 tuning points) }
 ---
 
-## How to mine
+## Mining Speed
 
-Import the Obsidian waypoints into SkyHanni.
+| Ticks | Mining Speed above |
+| --- | --- |
+| 4 | 3,333 |
+| 1 (instamine) | 30,000 |
 
-When Mining Speed Boost is ready, rod-swap to Scatha, switch to the drill with the Blue Cheese omelette, use the
-ability and run around mining both the floor and the walls.
+- Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum unless instamined.
+- Obsidian uses the 60 × strength instamine rule, like ores and gemstones (wiki Block Strength).
+- Instamining needs Mining Speed Boost plus the speed sources in the setup list (Haste, Speed relics, Will-o'-wisp).
 
-While the ability is on cooldown, rod-swap back to the Snail and follow the waypoints in order: floor, wall, floor,
-wall, until the ability is ready again. Go clockwise. Replace your Will-o'-wisp whenever it runs out, and use the Rogue
-Sword and Weirder Tuba every 30 seconds.
+## Cycle
+
+| Phase | Pet | Drill | Blocks |
+| --- | --- | --- | --- |
+| Mining Speed Boost active | Scatha | Second drill with Blue Cheese | Floor and walls, anything in reach |
+| Ability on cooldown | Snail | Main drill with Sunny Side | Waypoints in order: floor, wall, floor, wall, clockwise |
+
+- Pets switch by rod throw (Autopet rules in the setup list).
+- Rogue Sword and Weirder Tuba every 30 s for Speed.
+- Replace the Will-o'-wisp each time it expires.
+
+## Sources
+
+- [Block Strength](https://hypixelskyblock.minecraft.wiki/w/Block_Strength) and [Breaking Power](https://hypixelskyblock.minecraft.wiki/w/Breaking_Power) on the official wiki.

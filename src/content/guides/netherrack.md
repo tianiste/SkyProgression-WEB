@@ -6,8 +6,6 @@ authors:
   - { id: skyprogression, role: Data page }
 contributors:
   - { id: hypixel-wiki, role: Block data }
-  - { id: the-ultimate-non, role: HOTM tree picture }
-  - { id: koenigboohoo, role: HOTM tree guide }
 source: { name: SkyProgression engine and the official Hypixel SkyBlock Wiki }
 updated: 2026-12-07
 where: Crimson Isle (wiki).
@@ -17,7 +15,7 @@ blocks:
   - "0.5 Mining XP per block"
 ratesMeasured: No rate model for Netherrack in the SkyProgression engine, so no rate here.
 hotm:
-  - label: HOTM tree guide
+  - label: HOTM tree
     hotm: 7
     tokens: 14
     tree: blocks

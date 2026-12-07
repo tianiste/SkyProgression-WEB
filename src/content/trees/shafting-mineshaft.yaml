@@ -2,17 +2,11 @@ title: Shafting 1, Gemstone Mineshaft
 method: Gemstone Shafting
 status: published
 order: 12
-author:
-  id: notwil
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 hotm: 10
 tokens: 25
 powder: { mithril: 8600000, gemstone: 18800000, glacite: 17400000 }
 ability: mining_speed_boost
-note: "Posted as \"monkstaa's Shaft\". Only for mining out a Gemstone Mineshaft or killing a Littlefoot. Front Loaded is turned off; Miner's Blessing can be swapped for Quick Forge."
+note: "For mining out a Gemstone Mineshaft or killing a Littlefoot. Front Loaded is turned off; Miner's Blessing can be swapped for Quick Forge."
 perks:
   mining_speed: max
   precision_mining: max

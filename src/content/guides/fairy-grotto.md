@@ -2,34 +2,31 @@
 title: Fairy Grotto
 method: [GROTTO]
 category: gemstones
-summary: Jasper, the most valuable gemstone, mined in Fairy Grottos in the Crystal Hollows, with the surrounding gemstone veins added to the route.
+summary: Jasper in Fairy Grottos of the Crystal Hollows, with nearby gemstone veins added to the route. Block data from the wiki, setup and HOTM data from SkyProgression.
 authors:
-  - { id: mining-cult, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: mycelium-larper, role: Rate calculations }
-  - { id: parker, role: Grotto routes }
-  - { id: notwil, role: HOTM tree picture }
-  - { id: koenigboohoo, role: HOTM tree guide }
-source: { name: Mining Cult Discord }
-updated: 2026-10-27
-where: A Fairy Grotto in the Jungle of the Crystal Hollows, found yourself or bought in the Mining Cult trading channels. Mansion and Palace grottos are the best; grottos in the Magma Fields earn more.
+  - { id: hypixel-wiki, role: Block data }
+source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
+updated: 2026-12-07
+where: A Fairy Grotto in the Jungle of the Crystal Hollows, found or bought. Mansion and Palace layouts have the most Jasper; grottos inside the Magma Fields yield more.
 blocks:
-  - "Jasper veins inside the grotto"
-  - "Breaking Power 7 gemstones (such as Jade and Amber) around it, since no grotto lasts forever"
-  - "32,000 Mining Speed mines Jasper in 4 ticks with a level 2 Mining Speed Boost"
+  - "Jasper: Breaking Power 9, strength 4,000 (wiki)"
+  - "Breaking Power 7 gemstones (Amber, Jade, Sapphire, Amethyst): strength 3,000, mined around the grotto as filler"
+  - "Jasper 4 ticks: above 26,667 Mining Speed (wiki strength)"
 rates:
-  - { label: Mansion, value: up to 12 Flawless Jasper and 3.1 Flawless gemstones per hour }
-  - { label: Palace, value: up to 11 Flawless Jasper and 4.6 Flawless gemstones per hour }
-  - { label: Fully in the Magma Fields, value: about 1.15 times better }
-ratesMeasured: About 65% efficiency, little lag, grotto outside the Magma Fields. Ping (up to about 220 ms), TPS, griefed veins, the grotto type and prices all change your rates.
+  - { label: Mansion, value: up to 12 Flawless Jasper and 3.1 other Flawless per hour }
+  - { label: Palace, value: up to 11 Flawless Jasper and 4.6 other Flawless per hour }
+  - { label: Fully in the Magma Fields, value: about ×1.15 }
+ratesMeasured: Player-calculated figures at about 65% efficiency, low lag and a grotto outside the Magma Fields; not measured by SkyProgression. Ping up to about 220 ms, TPS, griefed veins, layout and prices all move the rate.
 hotm:
-  - label: Minimum and maximum
+  - label: HOTM tree (shared with Magma Fields Gemstones)
     hotm: 10
     tokens: 23
     cotm: 7
     tree: mf-gems-msb
     powder: { mithril: 4050000, gemstone: 15800000, glacite: 4700000 }
-    note: 3.9m, 14.4m and 4.7m for the perks plus 150k and 1.4m for Core of the Mountain 7. Levelling Mole and Efficient Miner makes routes easier.
+    note: About 3.9M, 14.4M and 4.7M for the perks, plus 150k and 1.4M for Core of the Mountain 7. Mole and Efficient Miner make routes easier.
 requirements:
   - id: armor-max
     tier: max
@@ -62,14 +59,14 @@ requirements:
   - { id: gloves, group: equipment, kind: item, item: DWARVEN_HANDWARMERS, modifiers: [{ kind: reforge, id: blazing }], note: Recombobulated on the max tier. }
   - { id: titanium-equipment, tier: budget, group: equipment, kind: manual, label: "Titanium Necklace, Cloak and Belt", note: Blazing reforge. }
   - { id: scatha-max, tier: max, group: pet, kind: pet, pet: { type: SCATHA, minTier: LEGENDARY, level: 100, item: HEPHAESTUS_RELIC } }
-  - { id: bal-max, tier: max, group: pet, kind: pet, pet: { type: BAL, minTier: LEGENDARY, level: 100, item: PET_ITEM_QUICK_CLAW }, note: Only if you mine inside the Magma Fields. }
-  - { id: scatha-budget, tier: budget, group: pet, kind: pet, pet: { type: SCATHA, minTier: EPIC, level: 100, item: PET_ITEM_QUICK_CLAW }, note: Cheapest is the same pet with a Bejeweled Collar. }
+  - { id: bal-max, tier: max, group: pet, kind: pet, pet: { type: BAL, minTier: LEGENDARY, level: 100, item: PET_ITEM_QUICK_CLAW }, note: For grottos inside the Magma Fields. }
+  - { id: scatha-budget, tier: budget, group: pet, kind: pet, pet: { type: SCATHA, minTier: EPIC, level: 100, item: PET_ITEM_QUICK_CLAW }, note: Lower-cost alternative is a Bejeweled Collar. }
   - id: drill-max
     tier: max
     group: drill
     kind: item
     item: DIVAN_DRILL
-    note: Lustrous for grottos outside the Magma Fields. A Heated copy lets you switch between grottos inside and outside the Magma Fields without reforging. Use Blue Cheese instead of Sunny Side if you do not drill swap.
+    note: Lustrous for grottos outside the Magma Fields; a Heated copy covers grottos inside them without reforging. Blue Cheese instead of Sunny Side without a second drill.
     modifiers:
       - { kind: recomb }
       - { kind: reforge, id: lustrous }
@@ -93,7 +90,7 @@ requirements:
     group: drill
     kind: item
     item: TITANIUM_DRILL_4
-    note: Use Heated instead of Lustrous in a grotto fully inside the Magma Fields.
+    note: Heated instead of Lustrous for a grotto fully inside the Magma Fields.
     modifiers:
       - { kind: recomb }
       - { kind: reforge, id: lustrous }
@@ -116,10 +113,10 @@ requirements:
   - { id: glossy-talisman, group: accessories, kind: accessory, item: GLOSSY_MINERAL_TALISMAN }
   - { id: titanium-relic, group: accessories, kind: accessory, item: TITANIUM_RELIC }
   - { id: haste-artifact, group: accessories, kind: accessory, item: HASTE_ARTIFACT }
-  - { id: eight-ball, group: accessories, kind: accessory, item: MAGIC_8_BALL, priority: optional, note: Random and not needed. }
-  - { id: wisp, tier: max, group: tools, kind: item, item: WILL_O_WISP, note: "With 10 Mana Disintegrators. Grottos are small, so one deployable covers a lot of mining." }
+  - { id: eight-ball, group: accessories, kind: accessory, item: MAGIC_8_BALL, priority: optional, note: Random bonus; optional. }
+  - { id: wisp, tier: max, group: tools, kind: item, item: WILL_O_WISP, note: "With 10 Mana Disintegrators. One covers most of a small grotto." }
   - { id: lantern, tier: budget, group: tools, kind: item, item: GLACITE_LANTERN, note: With 10 Mana Disintegrators. }
-  - { id: abiphone, group: tools, kind: manual, label: Any Abiphone, note: Jotraeline Greatforge refuels your drill; the Alchemist sells Water Bottles to lower Heat. }
+  - { id: abiphone, group: tools, kind: manual, label: Any Abiphone, note: Jotraeline Greatforge refuels the drill; the Alchemist sells Water Bottles for Heat. }
   - { id: filet, group: consumables, kind: consumable, item: FILET_O_FORTUNE }
   - { id: century-cake, group: consumables, kind: manual, label: Century Cake of Hype }
   - { id: grahams, group: consumables, kind: consumable, item: DWARVEN_OS_GEMSTONE_GRAHAMS, count: 5 }
@@ -141,47 +138,59 @@ requirements:
   - { id: fiesta-fortune, group: attributes, kind: attribute, attribute: fiesta_fortune, priority: optional }
 ---
 
-## How to mine
+## Mining Speed
 
-Prepare the grotto first: place Cobblestone next to the Jasper veins so you can reach every block. No grotto lasts
-forever, so add nearby gemstone veins to your route. Plan the route so you use your ability on Jasper only; that
-gives the biggest boost.
+| Gemstone | Strength | 4 ticks above | Base needed with Mining Speed Boost II (+250%) |
+| --- | --- | --- | --- |
+| Jasper | 4,000 | 26,667 | 7,619 |
+| Amber, Jade, Sapphire, Amethyst | 3,000 | 20,000 | 5,714 |
 
-If the grotto is in the Magma Fields, turn off all Heat Resistance sources, stand in lava until about 95 Heat, then
-turn them back on. Stay near 95 Heat. If it gets too high, drink a Water Bottle, kill a Yog or jump a few times. Heat
-Resistance comes from Keep It Cool, Blazing equipment, Armor of Divan, the Bal pet, the Yog Membrane attribute and
-mining deployables.
+- Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum.
+- The SkyProgression engine currently uses 4,800 for Jasper (4 ticks above 32,000); the wiki lists 4,000. Not yet reconciled.
 
-Mine each vein fully, then Etherwarp to the next. Ping gliding matters: move to the next block before the last one
-breaks, to make up for your ping. The ping-offset-miner mod shows when to do it.
+## Grotto prep
 
-### Drill swapping
+- Cobblestone placed next to Jasper veins so every block is reachable.
+- Nearby gemstone veins added to the route, since every grotto eventually gets found and griefed.
+- Ability timed for Jasper only.
 
-Since update 0.27.2, Mining Speed Boost updates your stats while it runs, so drill swapping only works with two Divan's
-Drills. Put the Sunny Side omelette on the main drill. The ability also ends early if you swap to an item without a
-Blue Cheese omelette in its last 5 seconds.
+## Heat (grottos in the Magma Fields)
 
-### Pet rules
+- Target about 95 Heat: Heat Resistance sources off, stand in lava up to 95, sources back on.
+- Lower Heat: Water Bottle, Yog kill, a few jumps.
+- Heat Resistance sources: Keep It Cool, Blazing equipment, Armor of Divan, Bal, the Yog Membrane attribute, mining deployables.
+
+## Mining
+
+- Each vein mined fully, then Etherwarp to the next.
+- Ping gliding: move to the next block before the current one breaks, to offset ping.
+
+## Drill swapping
+
+- Since update 0.27.2 Mining Speed Boost recalculates stats while it runs, so swapping works only between two Divan's Drills (main drill with Sunny Side).
+- Swapping in the last 5 s of the ability to an item without Blue Cheese ends it early.
+
+## Pet rules
 
 | Grotto | Autopet rule |
 | --- | --- |
-| Outside the Magma Fields | On Mining XP gain, equip Scatha (optional) |
-| Fully in the Magma Fields | On Mining XP gain, equip Bal (optional) |
-| Partly in the Magma Fields | On rod throw, equip Scatha unless it is equipped; on rod throw, equip Bal unless it is equipped. Throw your rod when you cross the border. |
+| Outside the Magma Fields | Mining XP gain → Scatha (optional) |
+| Fully in the Magma Fields | Mining XP gain → Bal (optional) |
+| Partly in the Magma Fields | Rod throw → Scatha unless equipped; rod throw → Bal unless equipped. Throw at the border. |
 
-## Buying a grotto
+## Checking a grotto before buying
 
-Most players buy a grotto instead of searching. A bad grotto ruins your rates, so check:
+| Check | Good sign |
+| --- | --- |
+| Lobby TPS | Steady 19–20, no spikes |
+| Location | Hidden; not near the Crystal Nucleus or in the open |
+| Veins | All Jasper veins present and undamaged |
+| Route | A planned route for the layout (Mansion, Palace, Overgrown) |
 
-- **Lobby TPS.** Good lobbies hold 19 to 20 TPS with no lag spikes.
-- **How hidden it is.** Grottos near the Crystal Nucleus or out in the open get griefed.
-- **Missing or damaged veins.** Fewer Jasper veins means more filler gemstones and a higher chance of exposing the grotto.
-- **The route.** A bad route costs a lot. If you are new to routing, use parker's routes for Mansion, Palace and Overgrown grottos.
+## Mods often used
 
-## Useful mods
+- SkyHanni, Waypointer (routes), SkyblockCollectionTracker (rates, ability timer, stats), ping-offset-miner (ping gliding, efficiency), NoFrills (drill fuel fix).
 
-- SkyHanni for quality of life.
-- Waypointer for routes.
-- SkyblockCollectionTracker for rates, the ability timer and a stat overlay.
-- ping-offset-miner for ping gliding and an efficiency display.
-- NoFrills for quality of life and a drill fuel fix.
+## Sources
+
+- [Block Strength](https://hypixelskyblock.minecraft.wiki/w/Block_Strength), [Fairy Grotto](https://hypixelskyblock.minecraft.wiki/w/Fairy_Grotto) and [Heat](https://hypixelskyblock.minecraft.wiki/w/Heat) on the official wiki.
