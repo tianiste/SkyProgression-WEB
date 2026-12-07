@@ -272,7 +272,7 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
           <ol class="bh-queue">
             {then.map((h, i) => (
               <li key={h.family.id}>
-                <button type="button" class="bh-q" onClick={() => pick(h.family.id)} aria-label={`${nameOf(h)}, tier ${h.cur} to ${h.to}, ${minutesText(h.minutes)}. Hunt it next`}>
+                <button type="button" class="bh-q" onClick={() => pick(h.family.id)}>
                   <Icon id={h.family.id} size={32} />
                   <span>
                     <b>{nameOf(h)}</b>
@@ -284,6 +284,7 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
                     <span class="bh-n">#{i + 2}</span>
                     <span class="bh-m">{minutesText(h.minutes)}</span>
                   </span>
+                  <span class="visually-hidden">. Hunt it next</span>
                 </button>
               </li>
             ))}
@@ -321,7 +322,6 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
                   class={`bh-tile${isNext ? " next" : ""}${h.maxed ? " max" : ""}`}
                   disabled={h.maxed}
                   onClick={() => pick(h.family.id)}
-                  aria-label={`${nameOf(h)}, ${tagOf(h)}, tier ${h.cur} of ${h.cap}, ${status}`}
                 >
                   <Icon id={h.family.id} size={32} />
                   <b>{nameOf(h)}</b>
@@ -331,6 +331,7 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
                   </span>
                   <span class="bh-t">
                     {h.cur} / {h.cap}
+                    <span class="visually-hidden"> tiers</span>
                   </span>
                   <span class={`bh-st ${h.maxed ? "max" : place >= 0 && place < 5 ? "go" : "later"}`}>{status}</span>
                 </button>

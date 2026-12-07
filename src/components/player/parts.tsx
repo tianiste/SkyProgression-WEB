@@ -1,5 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { ItemIcon } from "./ItemIcon";
+import { rateText } from "../../lib/rate";
 import { age, amount, coins, num, signed, type LedgerHead, type MethodRow, type Source, type Upgrade } from "../../lib/player";
 
 /** A panel heading with an optional "i" that opens a short explanation on tap. */
@@ -35,7 +36,7 @@ export const OPEN_END = 0.88;
 
 /** A rate per hour: whole numbers from 100 up, one decimal below. The same number reads the same on every card. */
 export function perHour(n: number | null | undefined): string {
-  return num(n, n !== null && n !== undefined && Math.abs(n) >= 100 ? 0 : 1);
+  return rateText(n);
 }
 
 /**
