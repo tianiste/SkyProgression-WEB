@@ -12,7 +12,7 @@ const guides = (await getCollection("guides")).sort((a, b) => a.data.title.local
 const trees = (await getCollection("trees")).filter((t) => t.data.status === "published");
 const hotfTrees = await getCollection("hotf");
 
-const COMMUNITIES = new Set<PersonId>(["mining-cult", "foraging-community", "casters", "bestiary-community"]);
+const COMMUNITIES = new Set<PersonId>(["mining-cult", "foraging-community", "casters", "bestiary-community", "skyprogression", "hypixel-wiki"]);
 
 /** What each person made, collected from the guide and tree data. */
 const credits = new Map<PersonId, string[]>();
@@ -57,7 +57,8 @@ const people = [...credits.entries()]
 
   <h2>Data</h2>
   <p>
-    Guide numbers are the authors', dated on each guide. Each guide is also JSON (<a href="/schema/guide.json">schema</a>).
+    Guide numbers are the authors', dated on each guide. The Coal, Ores, Mithril, Flint and Netherrack pages are data
+    lists we compiled from the SkyProgression engine and the official wiki; their rates are our model's estimates. Each guide is also JSON (<a href="/schema/guide.json">schema</a>).
   </p>
 
   <h2 id="credits">Credits and licenses</h2>

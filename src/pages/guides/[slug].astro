@@ -92,7 +92,9 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
         </div>
         <p class="byline credit-line">
           {
-            g.authors.some((a) => a.id !== community) ? (
+            g.authors.every((a) => a.id === "skyprogression") ? (
+              <>Data page by <Credit id="skyprogression" /></>
+            ) : g.authors.some((a) => a.id !== community) ? (
               <>By {g.authors.map((a, i) => <>{i > 0 && " and "}<Credit id={a.id} /></>)}, <Credit id={community} /></>
             ) : (
               <><Credit id={community} /></>
