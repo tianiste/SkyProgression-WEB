@@ -9,6 +9,8 @@ export interface Person {
 
 export const PEOPLE = {
   "the-ultimate-non": { name: "TheUltimateNon", links: [] },
+  skyprogression: { name: "SkyProgression", links: [] },
+  "hypixel-wiki": { name: "Official Hypixel SkyBlock Wiki", links: [{ label: "wiki", url: "https://hypixelskyblock.minecraft.wiki/" }] },
   flora: {
     name: "flora (miningfemcel)",
     links: [
