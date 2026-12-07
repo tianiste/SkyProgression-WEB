@@ -294,7 +294,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
                   <p class="muted small">
                     {[`HotF ${t.data.hotf}`, `${t.data.tokens} ${t.data.tokens === 1 ? "token" : "tokens"}`, t.data.center && `Center ${t.data.center}`].filter(Boolean).join(", ")}{t.data.whispers && <>. To max: {formatPowder(t.data.whispers.forest)} Forest and {formatPowder(t.data.whispers.desert)} Desert Whispers</>}.
                   </p>
-                  <p class="muted small"><span class="credit-line">Picture by <Credit id={t.data.author.id} />.</span> {t.data.note}</p>
+                  {t.data.note && <p class="muted small">{t.data.note}</p>}
                   <HotfTree id={t.id} label={`${t.data.title} tree`} perks={t.data.perks} blocked={t.data.blocked} />
                 </article>
               ))}
@@ -330,7 +330,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
             Data: <a href={`/guides/${guide.id}.json`}>{guide.id}.json</a>
           </li>
         </ul>
-        <p class="muted small">Mistake? <Credit id={community} /> or <a href="https://github.com/tianiste/SkyProgression-WEB/issues">GitHub issue</a>.</p>
+        <p class="muted small">Mistake? Open a <a href="https://github.com/tianiste/SkyProgression-WEB/issues">GitHub issue</a>.</p>
       </section>
 
       {mining && <section class="get-mod" aria-labelledby="get-mod-title">

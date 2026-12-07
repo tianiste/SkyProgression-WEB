@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import ReferenceNav from "../../components/ReferenceNav.astro";
-import Credit from "../../components/Credit.astro";
 import Icon from "../../components/Icon.astro";
 import { shardIcon } from "../../lib/icons";
 
@@ -67,7 +66,7 @@ const usedBy = (id: string) => guides.filter((g) => g.data.requirements.some((r)
       );
     })
   }
-  <p class="muted small">Mining: Mining Attribute Guide, <Credit id="mining-cult" />. Foraging, fishing: Hypixel SkyBlock Wiki.</p>
+  <p class="muted small">Source: Hypixel SkyBlock Wiki and in-game testing.</p>
 </Base>
 
 <style>

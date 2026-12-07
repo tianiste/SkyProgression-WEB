@@ -42,7 +42,7 @@ const hotf = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
-    author: person,
+    author: person.optional(),
     hotf: z.number().int().min(1).max(8),
     tokens: z.number().int().min(1),
     /** Center of the Forest level the tree assumes. */

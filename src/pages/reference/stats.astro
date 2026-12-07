@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import ReferenceNav from "../../components/ReferenceNav.astro";
-import Credit from "../../components/Credit.astro";
 import Notice from "../../components/Notice.astro";
 import Icon from "../../components/Icon.astro";
 import { STAT_GLYPHS, groupIcon, type Icon as IconT } from "../../lib/icons";
@@ -79,8 +78,8 @@ function value(section: string, v: string): string {
       </section>
     ))
   }
-  <Notice status="outdated" date={new Date("2026-10-12")} text="The General Mining Stats Guide is no longer updated. Mining Fiesta and Weather rows: wiki and patch notes, 1 Nov 2026." />
-  <p class="muted small">Source: General Mining Stats Guide, <Credit id="mining-cult" />.</p>
+  <Notice status="outdated" date={new Date("2026-10-12")} text="Last checked 12 Oct 2026. Mining Fiesta and Weather rows: wiki and patch notes, 1 Nov 2026." />
+  <p class="muted small">Source: Hypixel SkyBlock Wiki and in-game testing.</p>
 </Base>
 
 <style>
