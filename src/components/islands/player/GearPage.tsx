@@ -52,7 +52,7 @@ export default function GearPage() {
           </ul>
         </section>
         <section class="panel" aria-labelledby="how-title">
-          <Head id="how-title" info="Max = this gear, tool, pet and HOTM tree fully upgraded, plus missing attributes, perks, collections and consumables. Sources that don't count now are listed but left out. ≥: some values unknown.">Sources</Head>
+          <Head id="how-title" estimate="stats" info="Max = this gear, tool, pet and HOTM tree fully upgraded, plus missing attributes, perks, collections and consumables. Sources that don't count now are listed but left out. ≥: some values unknown.">Sources</Head>
           <ul class="legend small">
             {BUCKETS.map((b) => <li key={b}><span class={`swatch b-${b.toLowerCase()}`} aria-hidden="true" />{b}</li>)}
           </ul>

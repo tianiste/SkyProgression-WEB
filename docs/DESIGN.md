@@ -19,7 +19,8 @@ Dark is the default. Light follows the system setting, and the header button ove
 ## Type
 
 - System UI font for all reading text; numbers use tabular figures.
-- Pixelify Sans (self-hosted, one weight) only for page and section headings, echoing the logo's pixel lettering.
+- Pixelify Sans (self-hosted, one weight) only for page titles (`h1`), echoing the logo's pixel lettering. Section and
+  panel headings, tabs and big numbers use the system font: pixel lettering on every block read as templated.
 - Scale: major third from 17 px (14, 17, 21, 26, 33, 40). Page and section headings step down one size on phones.
 - The footer is four short lines: guide credit, texture credit, non-affiliation and links. Full credits are on
   /about#credits.
@@ -50,15 +51,15 @@ Menu button (a `<details>`, no script) with the download button reduced to its a
 
 ## Skill tabs
 
-The top level of the guide list and the player pages: one tab per skill, an item icon in a slot and the name in the pixel
-font, at least 48 px tall and sharing the row equally on a phone. The current tab sits on a surface with an XP-green
+The top level of the guide list and the player pages: one tab per skill, an item icon in a slot and the name in bold,
+at least 48 px tall and sharing the row equally on a phone. The current tab sits on a surface with an XP-green
 underline, and also has `aria-current`. They are larger than the text tabs for the pages inside a skill, so the two levels
 read as parent and child. Each is a real link, so a skill can be shared and works without a script.
 
 ## Principles
 
-- **The to-do list is the point.** Every requirement starts with an empty square and each guide opens with an empty XP
-  bar. Player lookup fills them in; nothing else on the page competes with that.
+- **The to-do list is the point.** Every requirement starts with an empty square. Player lookup fills them in and
+  shows the guide's XP bar (hidden until then); nothing else on the page competes with that.
 - **Lookup states differ by shape, not only colour.** Done: XP-green square with a tick. Partly done: square half
   filled with gold, and the item's missing upgrade chips get a dashed gold outline. Missing: empty square with a strong
   border. Unknown (API data absent): dashed square with a question mark, never counted as missing. Check yourself:
@@ -68,10 +69,17 @@ read as parent and child. Each is a real link, so a skill can be shared and work
 - **The HOTM tree is the one bold element.** Perks are pixel tiles; state is shown by colour and shape (diamond for
   maxed, small square for bridging, ring for abilities, dashed outline for not taken), with a text list as well.
   Tapping a perk opens a popover; no script is needed.
-- **Quiet everywhere else.** Sentence case, hairline rules inside panels, and only two decorations: icons sit in
-  sunken inventory slots (`.slot`), and an ore seam (`.seam`, a CSS-only strip of stone with a diamond and a gold
-  pixel) runs under each page header. Panels group what belongs together: glance facts, guide categories, the phone
-  contents menu.
+- **Quiet everywhere else.** Sentence case, hairline rules, and one decoration: item icons sit in sunken inventory
+  slots (`.slot`). No divider under page headers, no glyph beside every heading or contents link. Panels only where
+  they group something you act on (the player lookup, the phone contents menu, player-page cards); the guide index and a
+  guide's at-a-glance facts are plain headed lists split by rules. Guide categories flow in CSS columns so short ones
+  stack under long ones instead of leaving gaps.
+- **Use the width.** The home intro sits beside the lookup box; player-page columns are balanced (stats and the
+  method chart on the left, model, rate, next upgrade and gear on the right). Empty progress bars stay hidden until a
+  check fills them.
+- **Say what is estimated.** Rates, coins/h and stat totals carry a small dashed "estimate" label linking to the mod
+  repository's docs/LIMITATIONS.md (`ESTIMATE` in `src/config.ts`): no rate model has been checked against a measured
+  mining session, and stat totals were checked against one profile. Guide rates say "guide's figure".
 - **Fast and accessible.** Static HTML, one font file, JavaScript only for the theme button, the skill tabs, the guide filter and the
   player lookup island (loaded when the browser is idle; it fetches the guide's requirements only on lookup).
   Visible focus, AA contrast in both themes, no information only on hover.

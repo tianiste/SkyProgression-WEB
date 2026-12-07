@@ -252,6 +252,7 @@ export function FarmingPanel({ s, update, value }: { s: State; update: Update; v
           {value && value.perPointPerHour > 0 ? (
             <p class="mf-value">
               1 MF ≈ <strong class="mf-coin">{coins(value.perPointPerKill)}</strong>/kill, <strong class="mf-coin">{coins(value.perPointPerHour)}</strong>/h
+              {s.kph[mob.id] === undefined && <span class="estimate" title="Uses a guessed kills per hour for this mob. Set your own above.">estimate: guessed kills/h</span>}
             </p>
           ) : (
             value && mob.drops.length > 0 && <p class="mf-note">No drop prices yet.</p>

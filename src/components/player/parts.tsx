@@ -1,13 +1,23 @@
 import type { ComponentChildren } from "preact";
 import { ItemIcon } from "./ItemIcon";
 import { rateText } from "../../lib/rate";
+import { ESTIMATE } from "../../config";
 import { age, amount, coins, num, signed, type LedgerHead, type MethodRow, type Source, type Upgrade } from "../../lib/player";
 
-/** A panel heading with an optional "i" that opens a short explanation on tap. */
-export function Head({ id, info, children }: { id: string; info?: ComponentChildren; children: ComponentChildren }) {
+/**
+ * "estimate" beside a number the site has not measured, linking to the known limitations: rates and coins/h (no rate
+ * model checked against a measured session yet) or stat totals (checked against one profile).
+ */
+export function Estimate({ of }: { of: "rates" | "stats" }) {
+  const e = ESTIMATE[of];
+  return <a class="estimate" href={e.href} title={e.title}>estimate</a>;
+}
+
+/** A panel heading with an optional "i" that opens a short explanation on tap, and an optional "estimate" label. */
+export function Head({ id, info, estimate, children }: { id: string; info?: ComponentChildren; estimate?: "rates" | "stats"; children: ComponentChildren }) {
   return (
     <div class="panel-head">
-      <h2 id={id}>{children}</h2>
+      <h2 id={id}>{children}{estimate && <Estimate of={estimate} />}</h2>
       {info && (
         <details class="info">
           <summary aria-label="About this">i</summary>

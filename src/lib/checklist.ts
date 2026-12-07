@@ -112,7 +112,10 @@ export function apply(a: Answer) {
     }
   }
   const bar = document.querySelector<HTMLElement>(".progress .xp span");
-  if (bar) bar.style.width = `${progressPercent(count(a.results), a.results.length)}%`;
+  if (bar) {
+    bar.style.width = `${progressPercent(count(a.results), a.results.length)}%`;
+    bar.parentElement!.hidden = false;
+  }
   for (const scope of document.querySelectorAll<HTMLElement>("[data-progress-scope]")) {
     const out = scope.querySelector<HTMLElement>("[data-progress]");
     const rows = [...scope.querySelectorAll<HTMLElement>("[data-requirement][data-state]")];
@@ -136,7 +139,10 @@ export function reset() {
   document.querySelectorAll("[data-chosen]").forEach((el) => el.removeAttribute("data-chosen"));
   document.querySelectorAll<HTMLElement>("[data-status], [data-progress]").forEach((el) => { el.hidden = true; el.replaceChildren(); });
   const bar = document.querySelector<HTMLElement>(".progress .xp span");
-  if (bar) bar.style.width = "0";
+  if (bar) {
+    bar.style.width = "0";
+    bar.parentElement!.hidden = true;
+  }
 }
 
 /** The status line after the state word: what is still needed, and where the counted copy is. */

@@ -322,6 +322,20 @@ tab ranking every family the player has not maxed.
   profile route does not give Garden levels and slayer tiers need their own rules.
 - **Permission:** get Brayan's permission and the guide Discord's real name ("Bestiary guide Discord" is a placeholder).
 
+## Less template, honest estimates (2026-12-07)
+
+A player reviewing the site said it "looks completely AI made" (dead space, the same icon + card + pixel heading on every
+block) and that some numbers read as more certain than they are.
+
+- **Layout:** the home intro sits beside the lookup box; guide categories flow in CSS columns as plain headed lists; guide
+  at-a-glance facts are one ruled block, not three cards; the contents list has no icons; the player Overview balances
+  its two columns. The `.seam` divider is gone. Pixel font for `h1` only (see DESIGN.md).
+- **Guide XP bar** is hidden until a check fills it.
+- **Estimate labels:** `ESTIMATE` in `src/config.ts`, shown by `Estimate`/`Head estimate=` in `src/components/player/parts.tsx`
+  on rates, coins/h and stat totals, linking to the mod's LIMITATIONS.md. Guide rates say "guide's figure"; Magic Find's
+  value per MF point says "estimate: guessed kills/h" until the player sets their own.
+- **Open:** LIMITATIONS.md has no Magic Find or Bestiary section, so those labels do not link anywhere yet.
+
 ## To do
 
 - **Redeploy the relay** with the mod's `7842b64` (foraging attribute rarities) and the fishing attribute rarities, so maxed attributes stop showing

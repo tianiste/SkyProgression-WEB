@@ -180,6 +180,15 @@
   display: grid;
   gap: 1.25rem;
 }
+/* Overview on one column: stats, model, rate and next upgrade first; the method chart and gear list after them. */
+@media (max-width: 899px) {
+  .overview > .stack {
+    display: contents;
+  }
+  .overview .later {
+    order: 1;
+  }
+}
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -258,7 +267,7 @@
   font-size: var(--step-0);
 }
 .big-number strong {
-  font-family: var(--font-pixel);
+  font-family: var(--font-text);
   font-size: var(--step-3);
   font-weight: 600;
   color: var(--accent);

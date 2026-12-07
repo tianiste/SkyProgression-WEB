@@ -27,7 +27,6 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   <nav aria-label="Groups" class="jump">
     {groups.map((g) => <a href={`#${slug(g)}`}>{g}</a>)}
   </nav>
-  <div class="seam" aria-hidden="true"></div>
 
   {
     groups.map((group) => (

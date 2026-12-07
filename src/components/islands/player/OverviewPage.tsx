@@ -19,12 +19,20 @@ export default function OverviewPage() {
   return (
     <Shell view="overview" state={state} prices cost god>
       {d && q && (
-        <div class="grid-2">
+        <div class="grid-2 overview">
+          {/* Stats and the method chart on the left, the model, rate and next upgrade on the right: no empty column. */}
+          <div class="stack">
           <section class="panel" aria-labelledby="stats-title">
-            <Head id="stats-title" info="Now vs. the most this gear, tool, pet and HOTM tree can reach.">{d.methodLabel} stats</Head>
+            <Head id="stats-title" estimate="stats" info="Now vs. the most this gear, tool, pet and HOTM tree can reach.">{d.methodLabel} stats</Head>
             <p class="muted small">{d.tool ?? "No mining tool"}</p>
             {d.stats.map((s) => <Meter key={s.stat} ledger={s} sources={s.top} more={pageUrl({ ...q, view: "gear" })} />)}
           </section>
+
+          <section class="panel later" aria-labelledby="methods-title">
+            <Head id="methods-title" estimate="rates" info={<>Best owned gear in each method's usual zone{d.comparison.godPotion ? ", with a God Potion" : ""}. Pick a row to switch. ≥: some sources unknown.</>}>Coins/h by method</Head>
+            <MethodChart rows={d.comparison.rows} selected={d.method} onPick={(method) => update({ method })} />
+          </section>
+          </div>
 
           <div class="stack">
             <section class="panel" aria-labelledby="model-title">
@@ -51,7 +59,7 @@ export default function OverviewPage() {
               } />
             </section>
             <section class="panel" aria-labelledby="rate-title">
-              <Head id="rate-title" info={<>{num(d.efficiency)}% efficiency, {d.rate.model}. {d.rate.window[0]?.toUpperCase()}{d.rate.window.slice(1)}.</>}>Rate</Head>
+              <Head id="rate-title" estimate="rates" info={<>{num(d.efficiency)}% efficiency, {d.rate.model}. {d.rate.window[0]?.toUpperCase()}{d.rate.window.slice(1)}.</>}>Rate</Head>
               {d.rate.perHour === null ? (
                 <p class="muted">{d.rate.error ?? (d.rate.supported ? "Can't compute from these stats." : "No rate model yet.")}</p>
               ) : (
@@ -78,23 +86,19 @@ export default function OverviewPage() {
                 </>
               )}
             </section>
+
+            {d.loadout.length > 0 && (
+              <section class="panel later" aria-labelledby="loadout-title">
+                <h2 id="loadout-title">Gear used</h2>
+                <ul class="loadout">
+                  {d.loadout.map((p) => (
+                    <li key={p.key}><ItemIcon id={p.id} /><span>{p.name}<span class="muted small"> {p.location}</span></span></li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
-          <section class="panel span-2" aria-labelledby="methods-title">
-            <Head id="methods-title" info={<>Best owned gear in each method's usual zone{d.comparison.godPotion ? ", with a God Potion" : ""}. Pick a row to switch. ≥: some sources unknown.</>}>Coins/h by method</Head>
-            <MethodChart rows={d.comparison.rows} selected={d.method} onPick={(method) => update({ method })} />
-          </section>
-
-          {d.loadout.length > 0 && (
-            <section class="panel span-2" aria-labelledby="loadout-title">
-              <h2 id="loadout-title">Gear used</h2>
-              <ul class="loadout">
-                {d.loadout.map((p) => (
-                  <li key={p.key}><ItemIcon id={p.id} /><span>{p.name}<span class="muted small"> {p.location}</span></span></li>
-                ))}
-              </ul>
-            </section>
-          )}
         </div>
       )}
     </Shell>

@@ -423,7 +423,7 @@ function Compare(props: {
         className="inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:max-h-[calc(100dvh-4rem)] sm:w-[min(64rem,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border"
       >
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b py-3 pr-14 pl-4">
-          <DialogTitle className="font-[family-name:var(--font-pixel)] text-base tracking-wide uppercase">Compare</DialogTitle>
+          <DialogTitle className="text-base tracking-wide uppercase">Compare</DialogTitle>
           <Badge variant="secondary" className="tabular-nums">
             {sets.length}/{MAX} sets
           </Badge>
