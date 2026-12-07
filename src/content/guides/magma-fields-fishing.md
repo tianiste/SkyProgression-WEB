@@ -1,60 +1,72 @@
 ---
 title: Magma Fields Fishing
 category: fishing-methods
-summary: Lava Blazes and Lava Pigmen in the Crystal Hollows, a strong XP stop from Fishing 20 that also drops progression materials.
+summary: Lava fishing in the Crystal Hollows Magma Fields. Sea creatures, lava rods and the stats that apply there, from the wiki.
 authors:
-  - { id: the-ultimate-non, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: minerle, role: Calculations }
-  - { id: lemoneater, role: Calculations }
-source: { name: "Casters Fishing Community, last edited November 2025" }
-updated: 2026-11-01
-where: "Crystal Hollows at X: 765, Y: 65, Z: 785, in the Magma Fields."
+  - { id: hypixel-wiki, role: Sea creature and item data }
+source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
+updated: 2026-12-07
+where: Magma Fields, the part of the Crystal Hollows at or below Y 64. Any lava there, with a lava rod (wiki Magma Fields, Lava Blaze).
 blocks:
-  - "Fishing 20 and HOTM 6 for the Subterranean Fisher perk"
-  - "Lava Blaze (Fishing 20) and Lava Pigman (Fishing 22), 500 Fishing XP each"
-  - "Subterranean Fisher: +25 Fishing Speed and +5 Sea Creature Chance in the Crystal Hollows, 945,621 Gemstone Powder to max"
-  - "For progression: 4 Blazen Spheres and 24 Magma Cores"
-rates: []
-requirements:
-  - { id: dolphin, tier: budget, group: pet, kind: pet, pet: { type: DOLPHIN, minTier: EPIC, level: 1 }, label: Epic Dolphin, note: With a Washed-up Souvenir. }
-  - { id: ammonite, tier: max, group: pet, kind: pet, pet: { type: AMMONITE, minTier: LEGENDARY, level: 1 }, label: Legendary Ammonite, note: "With a Washed-up or Hephaestus Souvenir. Adds Double Hook Chance in the Crystal Hollows." }
-  - { id: flying-fish, group: pet, kind: pet, pet: { type: FLYING_FISH, minTier: LEGENDARY, level: 1 }, label: Legendary Flying Fish, note: With Edible Seaweed and an Auto-Pet Rule on rod cast. }
-  - { id: subterranean, group: progress, kind: manual, label: Subterranean Fisher perk maxed }
-  - { id: line, group: rod, kind: manual, label: Speedy Line, note: Leave the hook empty. }
-  - { id: sinker, group: rod, kind: manual, label: Stingy Sinker }
-  - { id: bait-low, group: consumables, kind: manual, label: "Fish Bait at 0 to 260 Fishing Speed" }
-  - { id: bait-mid, group: consumables, kind: manual, label: "Glowy Chum Bait at 275+ Fishing Speed" }
-  - { id: bait-high, group: consumables, kind: manual, label: "Spiked Bait at 300+ Fishing Speed" }
-  - { id: fisherman, group: attributes, kind: attribute, attribute: fisherman }
-  - { id: creature-fisher, group: attributes, kind: attribute, attribute: hunter }
-  - { id: cave-fishing, group: attributes, kind: attribute, attribute: cave_fishing, note: New since the guide. }
-  - { id: magmatic-ruler, group: attributes, kind: attribute, attribute: magmatic_ruler }
-  - { id: fishing-speed, group: attributes, kind: attribute, attribute: fishing_speed }
-  - { id: sea-wisdom, group: attributes, kind: attribute, attribute: fishing_experience }
-  - { id: infernal-ruler, group: attributes, kind: attribute, attribute: blazing }
-  - { id: blazing-fortune, group: attributes, kind: attribute, attribute: blazing_fortune }
-  - { id: dominance, group: attributes, kind: attribute, attribute: dominance }
-  - { id: magic-find, group: attributes, kind: attribute, attribute: magic_find }
+  - "Sea creatures: Lava Blaze (Fishing 20) and Lava Pigman (Fishing 22), both Epic, weight 36 each, so 50% / 50%"
+  - "Both drop 8 Rough Topaz, plus Eternal Flame Ring 1% and Magma Core 0.5%; the Blaze also drops Blaze Rods and Blazen Sphere 1%"
+  - "The Crystal Hollows is a Mining Island: Cave Fishing (+30 Fishing Speed) and Worm Bait (+60 Fishing Speed) apply"
+  - "Fishing Speed cap here: 300 (the default)"
+  - "Magma Fields raise Heat; Lava and Fire Talismans don't work there, Campfire Badges do"
+requirements: []
 ---
 
-## How to fish
+## Sea creatures
 
-Go to the coordinates and build the platform from the guide's example video. Fish until you reach your Sea Creature cap, or until 5 minutes are up, and kill them all with your weapon of choice. A mage weapon with good area damage, such as Fire Veil, Fire Fury or a Hyperion, kills them fastest.
+| | Lava Blaze | Lava Pigman |
+| --- | --- | --- |
+| Fishing level | 20 | 22 |
+| Rarity | Epic | Epic |
+| Weight | 36 (50%) | 36 (50%) |
+| Mob level | 123 | 129 |
+| Mob types | Magmatic, Infernal | Magmatic, Undead |
+| Health / damage | 400,000 / 600 | 450,000 / 700 |
+| Fishing XP | 500 | 500 |
 
-Armor, rod and equipment come from [Fishing Progression](/guides/fishing-progression/). Only the pet, bait, rod parts, weapon and attributes change here.
+- Whale, Light and Dark Bait raise weight ×1.25, which changes nothing here since both share the pool.
+- Lava Blaze drops: 8 Rough Topaz, 8 Blaze Rod, Blazen Sphere 1%, Eternal Flame Ring 1%, Magma Core 0.5%, Carmine Dye 0.0002%.
+- Lava Pigman drops: 8 Rough Topaz, Eternal Flame Ring 1%, Magma Core 0.5%, Carmine Dye 0.0002%.
 
-There is no need for bait above 300 Fishing Speed and 100% Sea Creature Chance, unless it is for Double Hook Chance with Marina.
+## Lava rods
 
-## Drops
+| Rod | Rarity | Fishing level | Fishing Speed | Sea Creature Chance | Trophy Chance |
+| --- | --- | --- | --- | --- | --- |
+| Starter Lava Rod | Uncommon | 10 | 10 | none | 5 |
+| Topaz Rod | Rare | 19 | 40 (Fishing Speed page: 50) | 10 | none |
+| Magma Rod | Rare | 27 | 40 | 10 | 15 |
+| Inferno Rod | Epic | 30 | 50 | 15 | 20 |
+| Hellfire Rod | Legendary | 35 | 60 | 20 | 25 |
 
-On death a Lava Blaze has a 1% chance to drop a Blazen Sphere, and both Sea Creatures have a 0.5% chance to drop a Magma Core.
+## Stats that only count here
 
-You need a good [Magic Find setup](/guides/fishing-magic-find/) to profit from this. Blazing Fortune works here too, as both are Magmatic.
+- Cave Fishing attribute: +30 Fishing Speed on Mining Islands.
+- Worm Bait: +60 Fishing Speed in the Crystal Hollows.
+- Ammonite pet (Legendary, level 100): +1 Sea Creature Chance per HOTM level, +0.5 Double Hook Chance per HOTM level in the Crystal Hollows, +0.5 Fishing Speed per Mining and Fishing level, +5 Sea Creature Chance base.
+- Magmatic mob type: Magmatic Ruler (+30% damage) and Blazing Fortune (+Magic Find) apply to both creatures. Infernal Ruler applies to the Lava Blaze only.
 
-## Updates since the guide
+## Attributes (level 10)
 
-Checked against the [Hypixel SkyBlock Wiki](https://hypixelskyblock.minecraft.wiki/w/Sea_Creatures). Corrected in the text above.
+| Attribute | Shard | Effect |
+| --- | --- | --- |
+| Cave Fishing | Cavernfish | +30 Fishing Speed on Mining Islands |
+| Fishing Speed | Water Hydra | +30 Fishing Speed |
+| Creature Fisher | Bogged | +5 Sea Creature Chance |
+| Sea Wisdom | Loch Emperor | +5 Fishing Wisdom |
+| Fisherman | Inkling | +10% chance not to consume bait |
+| Magmatic Ruler | Stridersurfer | +30% damage against Magmatic mobs |
+| Infernal Ruler | Flare | +30% damage against Infernal mobs |
+| Dominance | Thorn | +15% damage at full health |
+| Blazing Fortune | Lava Flame | Magic Find on Magmatic mobs (+5 in our Magic Find data; the attribute list says +10) |
+| Magic Find | Cinderbat | +5 Magic Find |
 
-- **Cap (May 2026):** you can have 10 Sea Creatures out at once, on every island. The guide's cap here was 20. The server cap of 60 stays.
-- **XP (Oct 2026):** Lava Blaze and Lava Pigman give a fixed 500 Fishing XP. Flaming Worms in the same area give more, see [Worm Fishing](/guides/worm-fishing/).
+## Sources
+
+- [Magma Fields](https://hypixelskyblock.minecraft.wiki/w/Magma_Fields), [Lava Blaze](https://hypixelskyblock.minecraft.wiki/w/Lava_Blaze), [Lava Pigman](https://hypixelskyblock.minecraft.wiki/w/Lava_Pigman), [Sea Creatures](https://hypixelskyblock.minecraft.wiki/w/Sea_Creatures), [Fishing Rods](https://hypixelskyblock.minecraft.wiki/w/Fishing_Rods), [Fishing Speed](https://hypixelskyblock.minecraft.wiki/w/Fishing_Speed) and [Ammonite Pet](https://hypixelskyblock.minecraft.wiki/w/Ammonite_Pet) on the official wiki.
+- Attributes: the [attribute list](/reference/attributes/#fam-fishing) on this site.

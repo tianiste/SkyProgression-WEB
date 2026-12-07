@@ -683,4 +683,10 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
   .prose :global(ul) {
     padding-left: 1.25rem;
   }
+  /* Wide data tables scroll on their own instead of widening the page on phones. */
+  .prose :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 </style>

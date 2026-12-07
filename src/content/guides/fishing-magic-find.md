@@ -1,76 +1,70 @@
 ---
 title: Fishing Magic Find
 category: fishing-basics
-summary: The Magic Find setup that makes Sea Creature fishing profitable, for a budget and the best you can buy.
+summary: Magic Find sources that count against sea creatures, with their values after the 0.27.3 rework. Lava sea creatures and sharks.
 authors:
-  - { id: xwafless, role: Magic Find Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: the-ultimate-non, role: Magic Find setup in the Full Fishing Guide }
-  - { id: jessbre, role: Revised notes }
-source: { name: Casters Fishing Community }
-updated: 2026-11-01
-notices:
-  - status: outdated
-    date: 2025-10-25
-    text: "Marked slightly outdated in the source thread."
-  - status: stale
-    date: 2026-10-27
-    text: "Alpha Network, not live: a Magic Find rework cuts the God Potion's Magic Find Potion, the Accessory Bag Revamp removes Magic Find Enrichments, and Magma Lord should stop being best for water fishing."
-    source: { label: Changelog, url: "https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/October_27/0" }
-where: Swap to this setup to kill rare Sea Creatures. Worm and Stridersurfer drops don't need it.
+  - { id: hypixel-wiki, role: Magic Find data }
+source: { name: SkyProgression Magic Find data and the official Hypixel SkyBlock Wiki }
+updated: 2026-12-07
+where: Magic Find raises drop chances when you kill a mob, sea creatures included. The wiki doesn't say it affects treasure or Trophy Fish.
 blocks:
-  - "Your own Magic Find applies to your drops, not the killer's"
-  - "Magic Find only affects Loot Share drops below 5%"
-  - "Black Cat is the best pet for the cost"
-rates: []
-requirements:
-  - { id: sorrow, tier: budget, group: armor, kind: item, item: SORROW_CHESTPLATE, label: Renowned Sorrow Armor, note: With Legion. +20 Magic Find. }
-  - { id: magma-lord, tier: max, group: armor, kind: item, item: MAGMA_LORD_CHESTPLATE, label: Renowned Magma Lord Armor, note: "With Bobbin' Time, for lava fishing. Fishing only, and only on Magmatic mobs." }
-  - { id: black-cat, tier: budget, group: pet, kind: pet, pet: { type: BLACK_CAT, minTier: LEGENDARY, level: 1 }, label: Black Cat, note: +15 Magic Find. With a Lucky Clover. }
-  - { id: golden-dragon, tier: max, group: pet, kind: pet, pet: { type: GOLDEN_DRAGON, minTier: LEGENDARY, level: 1 }, label: Golden Dragon, note: With a Hephaestus Relic. Very expensive. }
-  - { id: rift-necklace, group: equipment, kind: manual, label: Rift Necklace, note: Up to +7 Magic Find with all Time Charms. Best in slot with David's Cloak. }
-  - { id: davids-cloak, group: equipment, kind: item, item: DAVIDS_CLOAK }
-  - { id: magma-necklace, group: equipment, kind: item, item: MAGMA_LORD_GAUNTLET, priority: optional, note: Fishing 45. }
-  - { id: chimera, group: tools, kind: manual, label: Chimera on your weapon, note: Copies your pet's stats. }
-  - { id: daedalus, group: tools, kind: item, item: DAEDALUS_AXE, priority: optional, note: Copies your pet's stats. }
-  - { id: pulse-ring, group: accessories, kind: accessory, item: PULSE_RING, note: +0.25 to 1 Magic Find with charge. }
-  - { id: mf-enrichments, group: accessories, kind: manual, label: Magic Find Enrichments, note: +0.5 Magic Find each. }
-  - { id: hatcessory, group: accessories, kind: manual, label: Any Hatcessory }
-  - { id: cookie, group: consumables, kind: manual, label: Booster Cookie, note: +15 Magic Find. }
-  - { id: god-potion, group: consumables, kind: manual, label: God Potion, note: +88 Magic Find. A Wolf Fur Mixin adds +7. }
-  - { id: beacon, group: consumables, kind: manual, label: Beacon with a Scorched Power Crystal, note: +1 to 6 Magic Find. }
-  - { id: century-cake, group: consumables, kind: manual, label: Century Cake of the next Dungeon Floor, note: +1 Magic Find. }
+  - "Cap: 500 (900 before 17 Nov 2026). Past 100% a drop works like Fortune"
+  - "Only one helmet and one pet item count"
+  - "Mob-type shards give +5 against their own mob type"
+  - "The planner on the Magic Find page adds these up for a profile"
+requirements: []
 ---
 
-## Other Magic Find
+## Lava sea creatures
 
-- Lucky Clover on a pet: +7
-- Ender Dragon pet: +10% to all stats
-- Superior armor: +5% to all stats
-- Delirium Necklace: +1
-- Mayor Jerry: +10% to all stats
-- Mayor Aatrox: +20% Magic Find on Slayer bosses
+| Source | Magic Find | Note |
+| --- | --- | --- |
+| Magma Lord armor, 4 pieces + necklace | 7.5 | Chest, legs, boots and necklace |
+| Magma Lord Helmet | 2.5 | Takes the helmet slot |
+| Lava Flame Shard 10 (Blazing Fortune) | 5 | Magmatic mobs; 48 shards |
+| Odger's Diamond Tooth | 4 | Magmatic mobs; Bronze 1, Silver 2, Gold 3 |
+| Bobbin' Time V | 5 | +1 per bobber nearby, max 5 |
 
-Pet stats are for level 100, without a Lucky Clover.
+## Sharks (Fishing Festival)
 
-## Pet Score
+| Source | Magic Find | Note |
+| --- | --- | --- |
+| Shark Tooth Heirloom | 5 | Shark Tooth line, +1 to +5 |
+| Megalodon pet | up to 10 | Blood Scent; level × 0.1, active pet only |
+| Denture Collector | 3 | Carnival tickets |
+| Bobbin' Time V | 5 | +1 per bobber nearby, max 5 |
 
-Pet Score gives permanent Magic Find:
+## Other sea creatures
 
-- 10 Score: +1
-- 25 Score: +2
-- 50 Score: +3
-- 75 Score: +4
-- 100 Score: +5
-- 130 Score: +6
-- 175 Score: +7
-- 225 Score: +8
-- 275 Score: +9
-- 325 Score: +10
-- 375 Score: +11
-- 425 Score: +12
-- 500 Score: +13
+| Source | Magic Find | Note |
+| --- | --- | --- |
+| Baby Yeti pet (Legendary+) | up to 10 | Winter sea creatures |
+| Fisher's Fortune attribute | 5 | On Fishing Islands |
+| Giant Water Bug Shard 10 | 5 | Aquatic mobs; 48 shards |
+| Hideyho Shard 10 | 5 | Elusive mobs; 48 shards |
 
-## Account Upgrades
+## Everywhere
 
-Elizabeth at the Hub Town Hall sells five free account upgrades of +1 Magic Find each, up to +5.
+| Source | Magic Find | Note |
+| --- | --- | --- |
+| Looting V / VI / VII | 15 / +5 / +5 | On whatever gets the kill |
+| Cinderbat Shard 10 (Magic Find attribute) | 5 | 24 shards |
+| Clover Helmet | 5 | Helmet slot |
+| Divine Gift ×5 | 5 | |
+| Pulse Ring | 1 / 1.5 / 2 | Rare / Epic / Legendary |
+| Anguish Artifact | 1.5 | |
+| Island Beacon, max | 3 | |
+| Combat level | up to 20 | 20 at level 60 |
+| Pet Score | up to 13 | 13 at 500 |
+| Bestiary | +3 per tier | |
+| Booster Cookie / God Potion | 10 / 10 | |
+| Mayor Aatrox | 20 | |
+
+Values are from SkyProgression's Magic Find data (0.27.3 rework, Release Candidate 2), checked against the wiki's Magic Find page.
+
+## Sources
+
+- SkyProgression's [Magic Find planner](/magic-find/) data.
+- [Magic Find](https://hypixelskyblock.minecraft.wiki/w/Magic_Find), [Odger's Tooth](https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Tooth), [Megalodon Pet](https://hypixelskyblock.minecraft.wiki/w/Megalodon_Pet) and [Baby Yeti Pet](https://hypixelskyblock.minecraft.wiki/w/Baby_Yeti_Pet) on the official wiki.

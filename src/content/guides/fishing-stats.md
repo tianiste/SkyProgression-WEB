@@ -1,123 +1,123 @@
 ---
 title: Fishing Stats and Formulas
 category: fishing-basics
-summary: The seven fishing stats and their caps, where each one comes from, and how catch time and loot are worked out.
+summary: What each fishing stat does, the wiki's formulas and caps, and where the stat comes from.
 authors:
-  - { id: the-ultimate-non, role: Full Fishing Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: minerle, role: Calculations }
-  - { id: lemoneater, role: Calculations }
-source: { name: "Casters Fishing Community, last edited November 2025" }
-updated: 2026-11-01
-where: Everywhere you fish.
+  - { id: hypixel-wiki, role: Stat data }
+source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
+updated: 2026-12-07
+where: Applies everywhere you fish. Caps and island rules are listed per stat.
 blocks:
-  - "Fishing Speed: 300, or 350 on the Crimson Isle, 250 at Lotus Atoll and 200 in the Backwater Bayou"
-  - "Sea Creature Chance and Double Hook Chance: 100%"
-  - "Trophy Chance: 150%"
-  - "Treasure Chance: 100%"
-  - "Fishing Wisdom and Magic Find: no cap"
-rates: []
+  - "Sea Creature Chance: base 20, 100 means every catch is a sea creature; ÷4 on your Private Island and the Garden"
+  - "Fishing Speed cap: 300 by default, 200 in the Backwater Bayou, 250 in the Lotus Atoll, 350 on the Crimson Isle"
+  - "Double Hook Chance: base 0, max 100"
+  - "Trophy Chance: capped at 150 (×2.5 on each fish's base chance)"
+  - "Treasure Hook turns off Sea Creature Chance and Double Hook Chance without changing the numbers"
 requirements: []
 ---
 
-## The stats
+## Sea Creature Chance
 
-- **[Fishing Speed](https://wiki.hypixel.net/Fishing_Speed)** makes you catch faster, up to the cap for the island.
-- **[Sea Creature Chance](https://wiki.hypixel.net/Sea_Creature_Chance)** is the chance to fish up a Sea Creature. It stops mattering once you hit the Sea Creature cap.
-- **[Double Hook Chance](https://wiki.hypixel.net/Double_Hook_Chance)** is the chance to fish up two Sea Creatures in one catch. With Marina as mayor, you gain 1 for every 10 Sea Creature Chance.
-- **[Trophy Chance](https://wiki.hypixel.net/Trophy_Fish_Chance)** raises the chance of every Trophy Fish on the Crimson Isle. Eligible fish roll from lowest chance to highest.
-- **[Treasure Chance](https://wiki.hypixel.net/Treasure_Chance)** raises the chance of a Treasure. The Treasure rolls, then its type, then a Treasure Dye; if the dye fails, you get the Treasure.
-- **[Fishing Wisdom](https://wiki.hypixel.net/Fishing_Wisdom)** raises the Fishing XP you gain.
-- **[Magic Find](https://wiki.hypixel.net/Magic_Find)** raises rare drops from mobs with a base chance under 5%. See [Fishing Magic Find](/guides/fishing-magic-find/).
+Chance that a catch is a sea creature. Base 20; 100 or more is a sea creature every time.
 
-## Catch time
+| Source | Value |
+| --- | --- |
+| Rods | Rod of the Sea 15, Hellfire 20, Inferno 15, Rod of Legends 12, Magma / Topaz 10 |
+| Armor sets (4 pieces) | Magma Lord 18 (+0.5 set bonus), Thunder 16, Lava Sea Creature 12, Shark Scale 10, Abyssal / Diver's / Backwater / Sponge 8 |
+| Necklaces | Magma Lord 2.5, Thunderbolt 1.5, Delirium / Backwater / Frozen Amulet 1 |
+| Pets | Dolphin up to 15, Ammonite up to 15, Megalodon up to 10 (20 in the Fishing Festival), Penguin up to 10, Baby Yeti 5 |
+| Accessories | Odger's Diamond Tooth 2, Emperor's Artifact 1.5, Seal Ring 1, Sea Creature Artifact 0.3 |
+| Bait | Spiked 6, Frozen 8 / Ice 4 (Jerry's Workshop), Glowy Chum 2 |
+| Enchantments | Angler +1 per level (VI), Expertise +0.6 per level (X) |
+| Attribute | Creature Fisher 5 |
+| Pet items | Hephaestus Souvenir 10, Washed-up Souvenir 5 |
 
-```
-MaxValue = 400 - (200 * Lure%)
-# Lure VI is 30%, so 0.3 in the formula.
+## Fishing Speed
 
-BaseTicks = random number from 200 to MaxValue
+Shortens the wait before a bite. From the wiki (marked outdated there; the scaling changed in 0.27.2):
 
-FinalTicks = BaseTicks - ((FishingSpeed + BaitFishingSpeed) / FishingSpeedCap * BaseTicks)
-# FinalTicks is 1 if Flash procs.
+- Base ticks: random between 200 and 400 − 200 × Lure reduction.
+- Ticks = base − (Fishing Speed ÷ cap × base). At or above the cap, ticks = 0. Flash proc: 1 tick.
+- Seconds = ticks ÷ 20. The 1–4 s after the bite doesn't change with Fishing Speed.
 
-Seconds = FinalTicks / 20
-
-AverageCatchTime = Seconds + (2.5 - (2.5 * QuickBite%))
-# Quick Bite V is 25%, so 0.25 in the formula.
-```
-
-After a fish arrives it takes 1 to 4 seconds before you can reel in, 2.5 on average. Flash always gives you the lowest reel time. Fishing Speed does not change this wait, so at the cap Quick Bite and Flash are what still save time.
-
-Hypixel made Fishing Speed scaling "more linear" in August and October 2026. The wiki's current formula matches the one above, but it marks that section as needing an update.
-
-## Other formulas
-
-```
-TrophyChance = BaseChance * (1 + TrophyFishChance / 100)
-
-FishingXP = BaseFishingXP * (1 + FishingWisdom / 100)
-```
-
-Loot works differently above and below a 5% chance:
-
-```
-LootChance = BaseChance * (1 + Looting% + Luck%)
-# Looting V is 75%, so 0.75. Luck VII is 35%, so 0.35. Luck only counts on armor pieces.
-
-# Above 5%
-Loot = Amount * LootChance
-
-# Below 5%
-Loot = Amount * (LootChance * (1 + (MagicFind + PetLuck) / 100))
-# PetLuck only counts on pets.
-```
-
-The guide's [full formula sheet](https://pastebin.com/MV66J0Sk) has more on XP per catch, loot per catch, Sea Creature chance and profit. It predates the changes below.
-
-## Sea Creature XP
-
-Since the October 2026 Minister Update, a Sea Creature's Fishing XP, coins and experience follow its mob level, by rarity:
-
-- Common: level × 7.5 XP
-- Uncommon: level × 10 XP
-- Rare: level × 12.5 XP
-- Epic: level × 15 XP
-- Legendary: level × 20 XP
-- Mythic: level × 25 XP, at 1.5 times the mob level
-
-The minimum is 25 Fishing XP. A few are set by hand, such as Lava Blaze and Lava Pigman at 500.
-
-## Accessories
-
-- Fish Affinity Talisman: +10 Fishing Speed
-- Sea Creature Talisman to Artifact: +0.1 to 0.3 Sea Creature Chance
-- Chumming Talisman: +1 Fishing Speed, +1 Fishing Wisdom
-- Agarimoo Talisman to Artifact: +1 to 3 Fishing Speed, up to +1 Fishing Wisdom
-- Seal Talisman to Ring: +0.5 to 1 Sea Creature Chance, +0.1 to 0.2 Treasure Chance
-- Odger's Bronze to Diamond Tooth: +0.5 to 2 Sea Creature Chance. These can't be bought on the Auction House.
-- Emperor Talisman to Artifact: +0.5 to 1.5 Sea Creature Chance
-- Lighter Blue Abicase: +1.5 Fishing Wisdom
-- Magic 8 Ball (seasonal): up to +25 Fishing Speed and +1 Fishing Wisdom
-- Hotspot Talisman: +2.5 Fishing Speed in a Fishing Hotspot, more at higher tiers
-
-Sea Creature Enrichments add +0.3 Sea Creature Chance each. They only go on Legendary or Mythic accessories.
-
-## Other sources
-
-- God Potion: +20 Fishing Wisdom
-- Booster Cookie: +25 Fishing Wisdom
-- Sea Emperor Century Cake (dark blue): +1 Sea Creature Chance
-- Glowing Mush Mixin: +30 Fishing Speed
-- Beacon I to V with a Scorched Power Crystal: +1 to 6 Sea Creature Chance
-- Empty Chumcap Bucket: +4 Fishing Speed each
-- Moby Duck: Collector's Edition: +30 Fishing Wisdom for an hour, +1 on first use
+| Source | Value |
+| --- | --- |
+| Rods | Rod of the Sea 80, Rod of Legends 65, Hellfire 60, Inferno 50, Magma / Topaz 40 |
+| Pets | Flying Fish 80 (Legendary, Mythic), Baby Yeti 50, Spinosaurus 50, Megalodon 40, Hermit Crab 20 (+40 for 30 s after treasure), Dolphin +10 per player nearby (max 5) |
+| Bait | Worm 60 (Crystal Hollows), Fish 45, Whale 30, Minnow 25, Hot 15, Corrupted −50% |
+| Armor | Hunter sets up to +40 (stars), Froggles 1–4, Tiki Mask 10 (Hotspot), Salmon Mask 10 (in water) |
+| Accessories | Fish Affinity Talisman 10, Hotspot Artifact 10 (in a Hotspot), Agarimoo Artifact 3 |
+| Rod parts | Speedy Line 10, Hotspot Sinker 15 (in a Fishing Speed Hotspot) |
+| Enchantment | Piscary +1 per level (VII) |
+| Attributes | Fishing Speed 30, plus Lake / Forest / Cave Fishing 30 on their island type |
 
 ## Double Hook Chance
 
-- Marina's Double Trouble perk: +1 for every 10 Sea Creature Chance
-- Burnt Texts: +5, but -50 Fishing Speed
-- Titan Line: +2
-- The Hook attributes: +5 each, see [Fishing Attributes](/guides/fishing-attributes/)
-- Ammonite: +0.5 per HOTM level in the Crystal Hollows
-- Bobbin' Time III to V: some extra fishing stats and Double Hook Chance
+Chance to catch two sea creatures at once. Base 0, max 100.
+
+| Source | Value |
+| --- | --- |
+| Giant Fishing Rod | 10 |
+| Titan Line | 2 |
+| Bayou / Loch / Crimson Hook attributes | 5 each, on their island type |
+| Burnt Texts (pet item) | 5, but −50 Fishing Speed |
+| Tiki Mask, Hotspot Sinker | 2 each, in a Hotspot |
+| Ammonite pet | +0.5 per HOTM level in the Crystal Hollows |
+| Mayor Marina (Double Trouble) | +0.1 per Sea Creature Chance |
+
+## Treasure Chance
+
+Chance of treasure when the catch isn't a sea creature. Base 0; Fishing levels give +0.1 each (+5 at 50).
+
+| Source | Value |
+| --- | --- |
+| Luck of the Sea | +0.5 per level (VII: 3.5) |
+| Bait | Golden 4, Treasure 2 |
+| Junk Sinker | 10 in the Backwater Bayou (turns treasure into junk) |
+| Armor | Stereo Pants 1, Abyssal up to 2.5 / Diver's up to 1.5 underwater, Backwater 0.4 |
+| Attributes | Treasure Fisher 1, Bayou Treasure 1 (Backwater Bayou) |
+| Other | Frozen Amulet 0.5, Challenging Rod 0.5, Treacherous reforge 1, Seal pet up to 1 |
+
+## Trophy Chance
+
+Multiplies each Trophy Fish's base chance: base × (1 + Trophy Chance ÷ 100). Cap 150. It doesn't change tier odds. Full source list on the [Trophy Fishing](/guides/trophy-fishing/) page.
+
+## Fishing Wisdom
+
+Fishing XP × (1 + Fishing Wisdom ÷ 100). No cap given.
+
+| Source | Value |
+| --- | --- |
+| Mayor Marina (public islands) | 50 |
+| Squid pet (Legendary, level 100) | 30 |
+| Booster Cookie | 25 |
+| Expertise | +2 per level (X: 20) |
+| Fishing XP Boost potion | 5 / 10 / 20 |
+| Sea Wisdom attribute | 5 |
+
+## Fishing enchantments
+
+| Enchantment | Max | Effect |
+| --- | --- | --- |
+| Angler | VI | +1 Sea Creature Chance per level |
+| Expertise | X | +0.6 Sea Creature Chance and +2 Fishing Wisdom per level |
+| Piscary | VII | +1 Fishing Speed per level |
+| Luck of the Sea | VII | +0.5 Treasure Chance per level |
+| Blessing | VI | +2% chance per level for Great or Outstanding treasure |
+| Caster | VI | +5% chance per level not to use bait |
+| Charm | VI | +2% chance per level for a higher Trophy Fish tier |
+| Corruption | V | +1% chance per level of a Corrupted sea creature |
+| Frail | VII | Sea creatures spawn with 2.5% less health per level |
+| Lure | VI | 5% shorter maximum wait per level |
+| Spiked Hook | VII | +5% rod damage per level |
+| Flash (ultimate) | V | 1–5% chance to hook a fish instantly (+50% with a Mythic Flying Fish) |
+| Bobbin' Time (ultimate, armor) | V | Magic Find, Tracking and fishing stats per bobber nearby (reworked in 0.27.3; check the wiki for the new values) |
+
+Per-level effects for Blessing, Caster, Charm, Corruption, Frail, Lure and Spiked Hook come from the wiki's enchantment list and weren't checked against each enchantment's own page.
+
+## Sources
+
+- [Sea Creature Chance](https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Chance), [Fishing Speed](https://hypixelskyblock.minecraft.wiki/w/Fishing_Speed), [Double Hook Chance](https://hypixelskyblock.minecraft.wiki/w/Double_Hook_Chance), [Treasure Chance](https://hypixelskyblock.minecraft.wiki/w/Treasure_Chance), [Trophy Chance](https://hypixelskyblock.minecraft.wiki/w/Trophy_Chance), [Fishing Wisdom](https://hypixelskyblock.minecraft.wiki/w/Fishing_Wisdom), [Fishing Rods](https://hypixelskyblock.minecraft.wiki/w/Fishing_Rods), [Enchantments](https://hypixelskyblock.minecraft.wiki/w/Enchantments) and [Flash](https://hypixelskyblock.minecraft.wiki/w/Flash) on the official wiki.
+- Armor set values: SkyProgression's armor data (Hypixel item API).
