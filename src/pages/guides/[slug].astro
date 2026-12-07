@@ -184,7 +184,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
                 <div class="tree">
                   <h3>{t.data.title}</h3>
                   <p class="muted small">
-                    <span class="credit-line">Picture by {t.data.author && <Credit id={t.data.author.id} />}{t.data.collector && <>, from the Heart of the Mountain tree guide by <Credit id={t.data.collector.id} /></>}.</span> {t.data.note}
+                    <span class="credit-line">Picture: {t.data.author && <Credit id={t.data.author.id} />}{t.data.collector && <>, via the HOTM tree guide by <Credit id={t.data.collector.id} /></>}.</span> {t.data.note}
                   </p>
                   <HotmTree id={t.id} label={`${t.data.title} HOTM tree`} perks={t.data.perks} ability={t.data.ability} disabled={t.data.disabled} unlocked={t.data.unlocked} />
                 </div>

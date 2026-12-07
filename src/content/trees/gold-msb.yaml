@@ -12,7 +12,7 @@ hotm: 9
 tokens: 20
 powder: { mithril: 8600000, gemstone: 11000000, glacite: 1300000 }
 ability: mining_speed_boost
-note: "Posted as \"Non's Gold\". Front Loaded is shown as not taken. Drawn with 21 tokens and no tier 9 perk; the HOTM tree guide lists HOTM 9 and 20 tokens."
+note: "Posted as \"Non's Gold\". Front Loaded not taken."
 perks:
   mining_speed: max
   precision_mining: max

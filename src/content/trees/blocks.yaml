@@ -12,7 +12,7 @@ hotm: 7
 tokens: 14
 powder: { mithril: 5500000, gemstone: 4700000 }
 ability: maniac_miner
-note: "One tree for Glowstone, Netherrack, End Stone, Mycelium, Red Sand and Gravel. Drawn with 11 tokens; the HOTM tree guide lists 14 tokens and the Cobblestone tree's powder."
+note: "One tree for Glowstone, Netherrack, End Stone, Mycelium, Red Sand and Gravel."
 perks:
   mining_speed: 1
   mining_fortune: max

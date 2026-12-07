@@ -13,7 +13,7 @@ hotm: 10
 tokens: 24
 powder: { mithril: 8600000, gemstone: 18700000, glacite: 19600000 }
 ability: pickobulus
-note: "Posted as \"GT comm $\". Mining Speed Boost is drawn unlocked next to the selected Pickobulus, which makes 25 tokens; the HOTM tree guide lists 24. Minimum skips Mole."
+note: "Posted as \"GT comm $\". Minimum skips Mole."
 perks:
   mining_speed: max
   mining_speed_boost: 1

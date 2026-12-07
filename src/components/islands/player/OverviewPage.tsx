@@ -81,7 +81,7 @@ export default function OverviewPage() {
           </div>
 
           <section class="panel span-2" aria-labelledby="methods-title">
-            <Head id="methods-title" info={<>Each method with its best owned gear and tool in its usual zone{d.comparison.godPotion ? ", with a God Potion" : ""}. Pick a row to switch. ≥ means some stat sources are unknown.</>}>Coins/h by method</Head>
+            <Head id="methods-title" info={<>Best owned gear in each method's usual zone{d.comparison.godPotion ? ", with a God Potion" : ""}. Pick a row to switch. ≥: some sources unknown.</>}>Coins/h by method</Head>
             <MethodChart rows={d.comparison.rows} selected={d.method} onPick={(method) => update({ method })} />
           </section>
 

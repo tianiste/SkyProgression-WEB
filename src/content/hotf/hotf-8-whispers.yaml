@@ -8,7 +8,7 @@ tokens: 17
 center: 5
 whispers: { forest: 8500000, desert: 37800000 }
 blocked: [half_full]
-note: Tiers 1 to 3 are below the guide's picture. They are worked out from the 17 tokens, the connected path and the whisper total, so Hunters Luck's level is our reading.
+note: Tiers 1 to 3 are not in the guide's picture; we worked them out, so Hunters Luck's level is our reading.
 perks:
   sweep: max
   foraging_fortune: max

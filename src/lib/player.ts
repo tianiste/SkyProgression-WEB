@@ -324,7 +324,7 @@ export function lookupKind(status: number, code: string | undefined): LookupKind
 }
 
 /** Shown when the server can't be reached at all (no answer, or the browser blocked a failed one). */
-export const SERVER_DOWN = "Can't reach the profile server. Try again later, or run the mod's local companion with your own Hypixel key.";
+export const SERVER_DOWN = "Can't reach the profile server. Try again later, or use the mod's local companion.";
 
 const cache = new Map<string, Common>();
 
@@ -370,8 +370,8 @@ export function lookupMessage(status: number, code: string | undefined, error: s
     case "outage":
       // The hosted API runs on a Hypixel development key that lapses every few days until it is renewed by hand.
       return code === "bad_key"
-        ? "The server can't read Hypixel right now: its API key has lapsed and lookups fail until it is renewed. Try again later, or run the mod's local companion with your own key."
-        : "The profile server is down. Try again later, or run the mod's local companion with your own Hypixel key.";
+        ? "The server's Hypixel API key has lapsed. Try again later, or use the mod's local companion."
+        : "The profile server is down. Try again later, or use the mod's local companion.";
   }
 }
 

@@ -66,9 +66,9 @@ export async function apiHealth(): Promise<Health> {
 
 /** The notice's text for an outage, without the companion link. */
 export function healthMessage(code: string | undefined): string {
-  if (code === "bad_key") return "Player lookups are failing right now: the server's Hypixel API key has lapsed until it is renewed.";
-  if (code === "relay") return "Player lookups are failing right now: the profile server is down.";
-  return "Player lookups are failing right now: the SkyProgression API is not answering.";
+  if (code === "bad_key") return "The server's Hypixel API key has lapsed.";
+  if (code === "relay") return "The profile server is down.";
+  return "The SkyProgression API isn't answering.";
 }
 
 const DISMISSED = "sp-api-notice-dismissed";

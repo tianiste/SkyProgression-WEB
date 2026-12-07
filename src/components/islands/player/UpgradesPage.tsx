@@ -24,7 +24,7 @@ export default function UpgradesPage() {
   const unit = d.unit;
   const per = rateUnit(unit);
   const model = d.rated
-    ? `Gain = change in the ${d.methodLabel} rate (${unit}). Mining Speed counts only when it changes ticks per block; cooldown counts through uptime.`
+    ? `Gain = change in the ${d.methodLabel} rate (${unit}). Mining Speed counts only when it saves a tick per block.`
     : d.rateModel ? "Gain = drop multiplier (Fortune × Spread × Pristine); no rate from these stats." : `Gain = drop multiplier; no rate model for ${d.methodLabel} yet.`;
   const last = d.plan.at(-1);
   return (
@@ -39,7 +39,7 @@ export default function UpgradesPage() {
         ) : (
           <div class="grid-2">
             <section class="panel" aria-labelledby="plan-title">
-              <Head id="plan-title" info="Best value first, then recompute and repeat. Unpriced and blocked upgrades are skipped. Owned materials are used first; costs don't subtract selling what gets replaced.">Plan</Head>
+              <Head id="plan-title" info="Best value first, recomputed after each buy. Unpriced upgrades skipped. Owned materials used first; resale of replaced items not subtracted.">Plan</Head>
               {last ? (
                 <p>{d.plan.length} steps: <strong class="gain">+{num(last.totalGain)}%</strong> for <strong class="coins">{coins(last.totalCost)}</strong>{last.rate !== null && <> → {perHour(last.rate)} {per}</>}</p>
               ) : <p class="muted">No priced upgrade.</p>}
@@ -68,7 +68,7 @@ export default function UpgradesPage() {
               })}
             </section>
             <section class="panel" aria-labelledby="ranked-title">
-              <Head id="ranked-title" info={`${model} Each is compared with your current setup: alternatives, not a shopping list.`}>All upgrades <span class="count">{d.ranked.length}</span></Head>
+              <Head id="ranked-title" info={`${model} Each one against your setup now; alternatives, not a shopping list.`}>All upgrades <span class="count">{d.ranked.length}</span></Head>
               {d.ranked.length > 0 && <p class="muted small">{d.rankedGainBasis || "Each gain on its own, against your setup now. Best value per coin first."}</p>}
               {d.ranked.map((u, i) => <UpgradeLine key={i} u={u} rank={i + 1} unit={unit} />)}
               {d.ranked.length === 0 && <p class="muted">None found.</p>}
@@ -113,7 +113,7 @@ function Other({ d, model }: { d: Upgrades; model: string }) {
   return (
     <div class="grid-2">
       <section class="panel span-2" aria-labelledby="stage-title">
-        <Head id="stage-title" info="Placed on the community early/mid/end mining checklist by its stage headings only (HOTM tier, Divan armor, drill, Pendant). For orientation, not a fixed order.">Stage: {o.stage.name}</Head>
+        <Head id="stage-title" info="Your stage on the community mining checklist (HOTM tier, Divan armor, drill, Pendant). A rough guide, not a fixed order.">Stage: {o.stage.name}</Head>
         <p>From {o.stage.because.join(", ")}. {o.stage.next}</p>
         <details class="hidden-sources">
           <summary class="small">Checklist items ({o.stage.nextItems.length})</summary>
@@ -121,13 +121,13 @@ function Other({ d, model }: { d: Upgrades; model: string }) {
         </details>
       </section>
       <section class="panel" aria-labelledby="unchecked-title">
-        <Head id="unchecked-title" info={`Permanent bonuses the API never shows; skip what you have. Price: buy quote for the whole amount. ${o.rated ? "" : model}`}>Not in the API</Head>
+        <Head id="unchecked-title" info={`Permanent bonuses the API doesn't show; skip what you have. ${o.rated ? "" : model}`}>Not in the API</Head>
         {o.unchecked.length === 0 && <p class="muted">None for {d.methodLabel}.</p>}
         {o.hidden > 0 && <p class="muted small">+{o.hidden} not affecting {d.methodLabel}</p>}
         {o.unchecked.map((e) => <OtherLine key={e.id} e={e} right={e.cost === null ? "Price unknown" : `${coins(e.cost)} coins`} d={d} />)}
       </section>
       <section class="panel" aria-labelledby="grind-title">
-        <Head id="grind-title" info="HOTM perks, tokens and tiers, Mining skill, collections, pet levels, Compact and forge-only items, ranked by gain alone.">Grind</Head>
+        <Head id="grind-title" info="HOTM, skill, collections, pet levels, Compact and forge items, ranked by gain.">Grind</Head>
         {!d.api.inventory && <p class="warn small">Inventory API off: Compact and forge items skipped.</p>}
         {o.grinding.length === 0 && <p class="muted">Nothing for {d.methodLabel}.</p>}
         {o.grinding.map((e, i) => <OtherLine key={e.id} e={e} rank={i + 1} right={e.distance} d={d} />)}
