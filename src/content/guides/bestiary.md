@@ -1,233 +1,169 @@
 ---
 title: Bestiary
 category: bestiary
-summary: The best way to approach each Bestiary family, island by island, mostly for efficiency.
+summary: Where each Bestiary family spawns and the usual way to kill it in bulk, island by island.
 authors:
-  - { id: brayan, role: Writing }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: parrot, role: Editing }
-  - { id: cocoagirlm4, role: Editing }
-  - { id: sq, role: Editing }
-  - { id: strikaaaa, role: Editing }
-source: { name: Bestiary guide Discord }
-updated: 2026-12-06
+  - { id: hypixel-wiki, role: Milestone and spawn data }
+source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
+updated: 2026-12-07
 where: Every island with a Bestiary.
+blocks:
+  - "Each milestone: +1 Health; every 10th: +10 SkyBlock XP"
+  - "Combat XP every 5th milestone: 5,000 at V, 10,000 at X, 20,000 at XV, up to 1,000,000 at C"
+  - "AOE weapon means any area-damage weapon, for example a Hyperion"
 notices:
   - status: outdated
     date: 2025-08-29
-    text: "The authors note the guide predates the Foraging update. Moonglade Marsh, and everything added since (Torrhus Canyon, Lotus Atoll, the Critter Safari and the newer mobs elsewhere), has no tips here. The Bestiary tab on a player's page still lists those families from the game data."
+    text: "This page does not cover islands and mobs added from the Foraging update on: Moonglade Marsh, Torrhus Canyon, Lotus Atoll, the Critter Safari and newer mobs elsewhere. The Bestiary tab on a player's page still lists those families from the game data."
 requirements: []
 ---
 
-This guide will cover the best ways to approach each bestiary available. The main focus of this guide will be efficiency,
-but occasionally we will also refer to other important aspects, such as profiting and doing certain bestiaries for cheap.
-However, there will still be some bestiaries that prioritize only efficiency, so please keep this in mind.
-
-That said, we should also specify that focusing on bestiary is NOT recommended unless you are an extremely high-level
-player that wishes to max out their level. This can still be useful for newer players, as completing bestiary milestones
-can award 1 million combat xp after you reach milestone 100. This can be useful for leveling pets and even increasing
-your combat level.
-
-Bestiaries are split by where you find the mobs, so that is also how we will be splitting our guide.
+Format: **family** - where it spawns; weapon or bait. Entries under each island match the families in the game's Bestiary menu.
 
 ## Private Island
 
-Overall, some of the easiest bestiaries. Here is how we recommend doing them:
+Platform: a large unlit platform (dirt works) with no repelling candles nearby, so hostile mobs spawn on it.
 
-- **Bat** - Roofed Forest Island
-  - Make sure to create a box around the crystal to capture all bats that spawn
+- **Bat** - Roofed Forest island; enclose the crystal so spawned bats stay in reach
 - **Creeper** - Platform
 - **Enderman** - Platform
 - **Skeleton** - Platform
-- **Slime** - Platform
-  - Note that for slimes to spawn, your platform must be between Y-32 and Y-16
-    - Also note that if you ONLY want slimes to spawn, you should light up your platform, as slimes can spawn while other mobs cant
+- **Slime** - Platform below Y 30; lighting it stops other mobs but not slimes
 - **Spider** - Platform
 - **Witch** - Platform
 - **Zombie** - Platform
 
-All bestiaries that say "Platform", we mean that you should create a large platform on your island with no lighting so
-that mobs can spawn on it. Usually a large dirt platform will work fine. Also be sure to remove any repelling candles on
-your island, as mobs wont spawn otherwise.
-
 ## Hub
 
-- **Crypt Ghoul** - Doing Zombie slayer will max this bestiary
-- **Golden Ghoul** - Will be near max when finished with Rev 9, simply kill a few more at their designated spawn locations
-- **Graveyard Zombie** - Any AOE weapon will max this in under 1 hour
-- **Old Wolf** - Any AOE weapon, will take some time
-- **Wolf** - Any AOE weapon, will take some time
-  - Please note that for both Wolf and Old Wolf bestiaries, you could get them near max by doing Svens in the Castle, but we generally recommend the Howling Caves as it is faster there
-- **Zombie Villager** - Spawns in Graveyard at night, any AOE weapon
+- **Crypt Ghoul** - Hub crypts; Zombie Slayer progress usually maxes it
+- **Golden Ghoul** - Hub crypts; close to max after Zombie Slayer 9, finish at its spawns
+- **Graveyard Zombie** - Graveyard; AOE weapon, under an hour
+- **Old Wolf** - Ruins and Castle; AOE weapon. Wolf Slayer helps, Howling Caves are faster
+- **Wolf** - Ruins and Castle; AOE weapon. Wolf Slayer helps, Howling Caves are faster
+- **Zombie Villager** - Graveyard at night; AOE weapon
 
 ## Farming Islands
 
-- **Chicken** - Any AOE weapon
-- **Cow** - Any AOE weapon
-- **Mushroom Cow** - Any AOE weapon
-- **Pig** - Any AOE weapon
-- **Rabbit** - Any AOE weapon
-- **Sheep** - Any AOE weapon
+- **Chicken** - AOE weapon
+- **Cow** - AOE weapon
+- **Mushroom Cow** - AOE weapon
+- **Pig** - AOE weapon
+- **Rabbit** - AOE weapon
+- **Sheep** - AOE weapon
 
 ## Garden
 
-- **Beetle** - Garden 10 required, spray Dung (and use in traps), crop = Warts
-- **Cricket** - Garden 5 required, spray Honey Jar (and use in traps), crop = Carrot
-- **Earthworm** - Garden 6 required, spray Compost (and use in traps), crop = Melon
-- **Field Mouse** - Garden 5 requirement, place 3 Mouse Traps, Eman 9 perk affects spawn chance (abt 8.6%)
-- **Fly** - Garden 5 requirement, spray Dung (and use in traps), crop = Wheat
-- **Locust** - Garden 5 requirement, spray Plant Matter (and use in traps), crop = Potato
-- **Mite** - Garden 7 requirement, spray Tasty Cheese (and use in traps), crop = Cactus
-- **Mosquito** - Garden 5 requirement, spray Compost (and use in traps), crop = Sugar Cane
-- **Moth** - Garden 8 requirement, spray Honey Jar (and use in traps), crop = Cocoa Beans
-- **Rat** - Garden 5 requirement, spray Tasty Cheese (and use in traps), crop = Pumpkin
-- **Slug** - Garden 9 requirement, spray Plant Matter (and use in traps), crop = Mushroom
+Pests. Spray the plot with the listed material and set traps with it; more Bonus Pest Chance and a lower spawn cooldown speed all of them up.
 
-For all of these, it is recommended to have as much bonus pest chance as possible, as well as the minimum pest spawn
-cooldown. This information can be found in the Discord.
+- **Beetle** - Garden 10; Dung; Nether Wart
+- **Cricket** - Garden 5; Honey Jar; Carrot
+- **Earthworm** - Garden 6; Compost; Melon
+- **Field Mouse** - Spawns in Mouse Traps (three placed); Enderman Slayer 9 perk raises the chance
+- **Fly** - Garden 5; Dung; Wheat
+- **Locust** - Garden 5; Plant Matter; Potato
+- **Mite** - Garden 7; Tasty Cheese; Cactus
+- **Mosquito** - Garden 5; Compost; Sugar Cane
+- **Moth** - Garden 8; Honey Jar; Cocoa Beans
+- **Rat** - Garden 5; Tasty Cheese; Pumpkin
+- **Slug** - Garden 9; Plant Matter; Mushroom
 
 ## Spider's Den
 
-- **Arachne** - Makes ~10mil per hour, avoid placing, but if you must, place Arachne Crystal (still profit)
-- **Arachne's Brood** - Part of Arachne boss fight
-- **Arachne's Keeper** - Install mod to highlight them, go around den killing
-- **Brood Mother** - Spawns every 10 minutes at top of Spider Nest, recommend mod to keep track, can also lobby hop
-- **Dasher Spider** - Any AOE weapon
-- **Gravel Skeleton** - Any AOE weapon, avoid picking up the bones they drop (this makes them spawn faster)
-- **Rain Slime** - Get mod to warn when it's raining, any AOE weapon
-- **Silverfish** - Spider Jockeys shoot these out, have them shoot at you
-  - Splitter Spiders also split into 2 Silverfish on death
-- **Spider Jockey** - any AOE weapon
-- **Splitter Spider** - any AOE weapon
-- **Voracious Spider** - any AOE weapon, only spawns in den, not in the nest
-- **Weaver Spider** - any AOE weapon
-
-Same as with wolves, we don't recommend grinding Tarantula slayer in the Spider's Den, hence why it is not mentioned
-here.
+- **Arachne** - Arachne's Sanctuary; join others' summons, or use an Arachne Crystal if summoning yourself
+- **Arachne's Brood** - Spawns during the Arachne fight
+- **Arachne's Keeper** - Scattered around the Den; a highlight mod helps find them
+- **Brood Mother** - Top of the Spider Nest about every 10 minutes; track the timer or change lobbies
+- **Dasher Spider** - AOE weapon
+- **Gravel Skeleton** - AOE weapon; leaving their bone drops on the ground keeps spawns high
+- **Rain Slime** - Only while it rains; AOE weapon
+- **Silverfish** - From Spider Jockey shots and Splitter Spider deaths (2 each)
+- **Spider Jockey** - AOE weapon
+- **Splitter Spider** - AOE weapon
+- **Voracious Spider** - Den only, not the Nest; AOE weapon
+- **Weaver Spider** - AOE weapon
 
 ## The End
 
-- **Dragon** - Avoid placing eyes yourself (costs 8b otherwise), use Magic Find set your advantage (more info found in the Discord)
-- **Enderman** - Kill 9k endermen with any AOE weapon
-  - 9k endermen because they can drop Legendary Eman pet
-- **Endermite** - Mine endstone (mineral armor recommended) and use any AOE weapon
-- **Endstone Protector** - Lobby hop to find stage 3 or 4
-  - Try to kill 100 zealots to get full rewards, potential for Tier Boost Core
-- **Obsidian Defenders** - any AOE weapon
-- **Voidling Extremist** - Will likely be maxed with Eman 9
-- **Voidling Fanatic** - Will likely be maxed with Eman 9
-  - If neither of these are max from Eman 9, use Hype to kill fast
-- **Watcher** - any AOE weapon
-  - They also shoot out endermites, but not the fastest method to grind that bestiary
-- **Zealot** - Bruisers count too, any AOE weapon (can also melee, but lots of competition)
-  - For most money, use Legendary Eman pet + Zealuck perk
+- **Dragon** - Dragon's Nest; join fights rather than placing eyes; Magic Find raises drop value
+- **Enderman** - AOE weapon; about 9,000 kills also gives chances at the Legendary Enderman pet
+- **Endermite** - From mining End Stone (Mineral armor) and from Seers; AOE weapon
+- **Endstone Protector** - Change lobbies to find the golem at stage 3 or 4; 100 Zealot kills during it for full loot
+- **Obsidian Defenders** - AOE weapon
+- **Voidling Extremist** - Usually maxed by Enderman Slayer 9; otherwise a Hyperion
+- **Voidling Fanatic** - Usually maxed by Enderman Slayer 9; otherwise a Hyperion
+- **Watcher** - AOE weapon
+- **Zealot** - Zealot Bruisers also count; AOE weapon. Legendary Enderman pet adds Special Zealot chance
 
 ## Crimson Isle
 
-- **Ashfang** - RCM with Hyperion
-- **Barbarian Duke X** - RCM with Hyperion
-- **Bladesoul** - RCM with Hyperion
-- **Mage Outlaw** - RCM with Hyperion
-- **Magma Boss** - Terror armor + Duplex Terminator
-  - Each one of these minibosses has their own unique way of being done, we suggest looking up a guide on youtube if you're unsure about any specific one
-    - We also recommend doing them back-to-back due to each having a spawn cooldown, so by the time you finish killing the rest, the first one has respawned already.
-- **Flaming Spider** - Hyperion
-- **Magma Cube Rider** - Hyperion
-  - These will get done from Spider 9 (magma cube riders because of the AOE on Hype)
-- **Smoldering Blaze** - Blaze Slayer Gear (or Hyperion)
-- **Millenia-Aged Blaze** - Blaze Slayer Gear
-  - These will both get done from reaching Blaze 9
-- **Flare** - Hyperion
-  - Decent for pet leveling + spawning vanquishers (spawn around magma boss arena)
-- **Blaze** - Hyperion
-- **Wither Skeleton** - Hyperion
-- **Wither Spectre** - Hyperion
-  - All 3 of these spawn in the Stronghold, we suggest creating a route to kill a few of each time whilst they respawn
-- **Ghast** - Terminator
-  - Jump around with Tarantula Boots and tp around with Aspect of the Void
-    - Be sure to have plenty of mana
-- **Matcho** - Hyperion
-  - These only spawn after the volcano eruption
+Minibosses have spawn cooldowns, so killing them in a loop means the first is back by the time the last is done.
+
+- **Ashfang** - Miniboss; Hyperion
+- **Barbarian Duke X** - Miniboss; Hyperion
+- **Bladesoul** - Miniboss; Hyperion
+- **Mage Outlaw** - Miniboss; Hyperion
+- **Magma Boss** - Miniboss; Terror armor and a Terminator
+- **Flaming Spider** - Hyperion; usually maxed by Tarantula Slayer 9
+- **Magma Cube Rider** - Hyperion; usually maxed by Tarantula Slayer 9
+- **Smoldering Blaze** - Blaze Slayer gear or Hyperion; usually maxed by Blaze Slayer 9
+- **Millenia-Aged Blaze** - Blaze Slayer gear; usually maxed by Blaze Slayer 9
+- **Flare** - Near the Magma Boss arena; Hyperion. Also good pet XP and Vanquisher spawns
+- **Blaze** - Stronghold; Hyperion
+- **Wither Skeleton** - Stronghold; Hyperion
+- **Wither Spectre** - Stronghold; Hyperion
+- **Ghast** - Terminator; move with AOTV and double-jump boots, bring mana
+- **Matcho** - After a volcano eruption; Hyperion
 - **Magma Cube** - Hyperion
-- **Mushroom Bull** - Hyperion
-  - Only spawns in Mystic Marsh
-- **Kada Knight** - Hyperion
-  - Spawn in the caves leading to the Magma Boss arena
-- **Tentacle** - Hyperion
-  - Only spawn near the matriarch
-- **Vanquisher** - Hyperion (have to wait a few seconds before damaging)
-  - Will most likely be maxed from doing other bestiaries
+- **Mushroom Bull** - Mystic Marsh only; Hyperion
+- **Kada Knight** - Caves leading to the Magma Boss arena; Hyperion
+- **Tentacle** - Near the Matriarch; Hyperion
+- **Vanquisher** - Spawns while killing other mobs; invulnerable for a few seconds after spawning
 
 ## Deep Caverns
 
 - **Emerald Slime** - AOE weapon
 - **Lapis Zombie** - AOE weapon
-- **Miner Skeleton** - AOE weapon
-- **Miner Zombie** - AOE weapon
-  - Note that for both of the miner bestiaries, you can also kill mobs in the obsidian sanctuary
+- **Miner Skeleton** - AOE weapon; also in the Obsidian Sanctuary
+- **Miner Zombie** - AOE weapon; also in the Obsidian Sanctuary
 - **Redstone Pigman** - AOE weapon
-- **Sneaky Creeper** - AOE weapon
-  - Take off intimidation talisman/ring/artifact, otherwise they won't come to you
+- **Sneaky Creeper** - AOE weapon; remove Intimidation accessories or they won't approach
 
 ## Dwarven Mines
 
-- **Diamond Goblin** - Based on hits, crimson armor + ferocity recommended
-- **Golden Goblin** - Based on hits, crimson armor + ferocity recommended
-  - For both of these, the fastest way is to buy Goblin Eggs from the bazaar and throw them (ideally in an enclosed space)
-    - Cheapest way is to use the HOTM perks Sky Mall and Luck of the cave, as they increase chances of them spawning while mining normally
-    - We also recommend maxing out the Return to sender perk in the Diamond Essence shop
-- **Ghosts** - Daedalus Axe/Dark Claymore/Giant's Sword
-  - Basically anything that can 1 shot them (Daedalus Axe best for money, but hardest to 1 shot with)
-    - They have 1mil HP so to 1 shot be sure to deal at least 500k per hit and have Crimson Armor
-- **Glacite Bowman** - Any Pickaxe/Drill
-- **Glacite Caver** - Any Pickaxe/Drill
-- **Glacite Mage** - Any Pickaxe/Drill
-- **Glacite Mutt** - Any Pickaxe/Drill
-  - All of these are found in glacite mineshafts. We recommend getting into a shaft party (you can find one in the Discord)
-    - Also note that you'll need at least HOTM 7 to even enter the Dwarven Base Camp
-- **Glacite Walker** - Any Pickaxe/Drill
-  - Not like the others, can be grinded from the start. For max efficiency, we recommend a hyperion
-- **Goblin** - Any AOE weapon
-- **Goblin Raiders** - Any Melee weapon (be sure to kill golems first otherwise you'll deal no damage)
-  - This is dependent on the Goblin Raid event within the Dwarven Mines. We recommend participating in it as often as possible to max this out quickly
-- **Powder Ghast** - Based on hits, so either crimson or ferocity
-- **Star Sentry** - Based on hits, so either crimson or ferocity
-  - Star Sentries and Powder Ghasts are influenced by Luck of the cave in the HOTM tree
-- **Treasure Hoarder** - Any AOE weapon/bow
-  - Makes ~10mil per hour
-- **Mithril Grubber** - Any Weapon
-  - Only spawns in Abandoned Quarry
+- **Diamond Goblin** - Counts hits; Crimson armor and Ferocity. Goblin Eggs from the Bazaar in a closed space are fastest
+- **Golden Goblin** - Counts hits; Crimson armor and Ferocity. Goblin Eggs are fastest; Sky Mall and Luck of the Cave raise natural spawns
+- **Ghosts** - The Mist; 1M Health, so one-shot weapons (Daedalus Axe, Dark Claymore, Giant's Sword) with Crimson armor
+- **Glacite Bowman** - Glacite Mineshafts; pickaxe or drill. Base Camp needs HOTM 7
+- **Glacite Caver** - Glacite Mineshafts; pickaxe or drill
+- **Glacite Mage** - Glacite Mineshafts; pickaxe or drill
+- **Glacite Mutt** - Glacite Mineshafts; pickaxe or drill
+- **Glacite Walker** - Glacite Tunnels, available from the start; Hyperion is fastest
+- **Goblin** - AOE weapon
+- **Goblin Raiders** - Goblin Raid event; melee, kill the golems first or damage is blocked
+- **Powder Ghast** - Counts hits; Crimson armor or Ferocity. Luck of the Cave raises spawns
+- **Star Sentry** - Counts hits; Crimson armor or Ferocity. Luck of the Cave raises spawns
+- **Treasure Hoarder** - AOE weapon or bow
+- **Mithril Grubber** - Abandoned Quarry only; any weapon
 
 ## Crystal Hollows
 
-- **Bal** - Duplex Terminator
-  - Makes ~20mil per hour
-- **Boss Corleone** - Any Weapon (sword or hype recommended)
-  - Makes ~10mil per hour
-- **Automaton** - Hyperion
-- **Butterfly** - Hyperion
-  - Only found in fairy grotto
-- **Sludge** - Hyperion
-  - Best to find a structure with lots of spawns
-    - Be wary of Kalhuiki, they one shot you
-- **Thyst** - Any Weapon
-  - Only spawn from mining Amethyst
-- **Yog** - Hyperion/Bow
-  - Keep your distance after you kill it
-    - Also be sure to have plenty of heat resistance so you can stay down there for longer
-- **Key Guardian** - Any Weapon
-  - Only spawns in specific structure, we suggest camping it whenever you find it
-- **Worm** - Daedalus Axe (for Magic Find)
-  - We suggest maximizing magic find so you can drop Scatha pets
-    - Worms/Scathas only spawn when digging in a 2x1 or 3x1 straight line
-    - They can't spawn for 30 seconds after one is spawned
+- **Bal** - Magma Fields; Terminator
+- **Boss Corleone** - Mines of Divan structures; sword or Hyperion
+- **Automaton** - Precursor Remnants; Hyperion
+- **Butterfly** - Fairy Grotto only; Hyperion
+- **Sludge** - Jungle structures with many spawns; Hyperion. Kalhuiki one-shot players
+- **Thyst** - Spawns from mining Amethyst; any weapon
+- **Yog** - Magma Fields; Hyperion or bow, keep distance after the kill. Heat resistance extends time below
+- **Key Guardian** - One structure only; camp it when found
+- **Worm** - Mining in straight 2×1 or 3×1 tunnels, 30 s cooldown between spawns; Magic Find for Scatha pets
 
 ## The Park
 
-- **Howling Spirit** - Any AOE weapon
-- **Pack Spirit** - Any AOE weapon
-- **Soul of the Alpha** - Any AOE weapon
-  - All 3 of these will likely be maxed if you decide to do wolf slayer in the Howling Caves (which we recommend)
+- **Howling Spirit** - Howling Cave; AOE weapon. Wolf Slayer there usually maxes it
+- **Pack Spirit** - Howling Cave; AOE weapon. Wolf Slayer there usually maxes it
+- **Soul of the Alpha** - Howling Cave; AOE weapon. Wolf Slayer there usually maxes it
 
 ## Spooky Festival
 
@@ -237,112 +173,78 @@ here.
 - **Trick or Treater** - Pumpkin Launcher
 - **Wither Gourd** - Pumpkin Launcher
 - **Wraith** - Pumpkin Launcher
-- **Headless Horseman** - Any Sword
-  - Must be spawned in Wilderness or Graveyard
+- **Headless Horseman** - Summoned in the Wilderness or Graveyard; any sword
 
 ## The Catacombs (dungeons)
 
-- **Angry Archeologist** - Weapon of your choice
-- **Lost Adventurer** - Weapon of your choice (Frozen Adventurers count towards this)
-- **Shadow Assassin** - Weapon of your choice
-- **King Midas** - Weapon of your choice
-  - These 4 mini-bosses will count for the bestiary of everyone inside the dungeon
-- **Bat** - Weapon of your choice (AOE is best)
-- **Mimic** - Weapon of your choice (AOE is best)
-  - These 2 count as secrets/bonus score. They are also counted towards the bestiary of everyone inside the dungeon
-- **Golem** - Weapon of your choice
-- **Terracotta** - Weapon of your choice
-  - These 2 can only be found inside the Floor 6 and Master Mode Floor 6 boss room
-- **Wither Guard** - Weapon of your choice
-- **Wither Husk** - Weapon of your choice
-- **Wither Miner** - Weapon of your choice
-  - These 3 can only be found inside the Floor 7 and Master Mode Floor 7 boss room
-- **Cellar Spider** - Weapon of your choice
-  - Found near some secrets (will drop down from the ceiling after you use superboom)
-- **Fels** - Weapon of your choice
-  - Can only be found in Floor 5 or Master Mode Floor 5 and above
-- **Lonely Spider** - Weapon of your choice (AOE is best)
-  - Can only be found in a few certain rooms (like Spider room)
-- **Crypt Lurker** - Weapon of your choice
-- **Crypt Undead** - Weapon of your choice
-- **Crypt Dreadlord** - Weapon of your choice
-- **Crypt Soulstealer** - Weapon of your choice
-- **Sniper** - Weapon of your choice
-  - These spawn near secrets often, but you may have to go out of your way to max it out
-- **Zombie Knight** - Weapon of your choice
-- **Skeletor** - Weapon of your choice
-  - All 7 of these can be found on any floor
-    - Also note that Skeletor spawns from 3 skeletons dying within proximity of each other
-- **Tank Zombie** - Weapon of your choice
-- **Skeleton Grunt** - Weapon of your choice
-  - These can only be found in floors 0-3 (0 is entrance)
-- **Zombie Grunt** - Weapon of your choice
-- **Scared Skeleton** - Weapon of your choice
-  - Only found in floors 0-2
-- **Skeleton Soldier** - Weapon of your choice
-  - Found in floor 1+
-- **Skeleton Master** - Weapon of your choice
-  - Found in floor 2+
-- **Skeleton Lord** - Weapon of your choice
-  - Found in floor 7
-- **Super Archer** - Weapon of your choice
-  - Found in floor 4+
-- **Super Tank Zombie** - Weapon of your choice
-  - Found in floor 4+
-- **Zombie Soldier** - Weapon of your choice
-  - Found in floor 3+
-- **Zombie Commander** - Weapon of your choice
-  - Found in floor 6+
-- **Zombie Lord** - Weapon of your choice
-  - Found in floor 7
-- **Withermancer** - Weapon of your choice
-  - Found in floor 4+
+Minibosses, bats and mimics count for every player in the run.
+
+Families by floor (Master Mode floors count as the same floor number):
+
+- **Crypt Lurker** - Any floor; often near secrets
+- **Crypt Undead** - Any floor
+- **Crypt Dreadlord** - Any floor
+- **Crypt Soulstealer** - Any floor
+- **Sniper** - Any floor
+- **Zombie Knight** - Any floor
+- **Skeletor** - Any floor; spawns when 3 skeletons die close together
+- **Scared Skeleton** - Floors 0–2
+- **Tank Zombie** - Floors 0–3
+- **Skeleton Grunt** - Floors 0–3
+- **Zombie Grunt** - Floors 0–3
+- **Skeleton Soldier** - Floor 1+
+- **Skeleton Master** - Floor 2+
+- **Zombie Soldier** - Floor 3+
+- **Super Archer** - Floor 4+
+- **Super Tank Zombie** - Floor 4+
+- **Withermancer** - Floor 4+
+- **Fels** - Floor 5+
+- **Golem** - Floor 6 boss room
+- **Terracotta** - Floor 6 boss room
+- **Zombie Commander** - Floor 6+
+- **Skeleton Lord** - Floor 7
+- **Zombie Lord** - Floor 7
+- **Wither Guard** - Floor 7 boss room
+- **Wither Husk** - Floor 7 boss room
+- **Wither Miner** - Floor 7 boss room
+
+- **Angry Archeologist** - Miniboss; any weapon
+- **Lost Adventurer** - Miniboss; Frozen Adventurers count too
+- **Shadow Assassin** - Miniboss; any weapon
+- **King Midas** - Miniboss; any weapon
+- **Bat** - Secret bats; AOE weapon
+- **Mimic** - Chest mimics; AOE weapon
+- **Cellar Spider** - Drop from the ceiling near some secrets after a Superboom
+- **Lonely Spider** - Only in a few rooms (such as the spider room); AOE weapon
 
 ## Kuudra
 
-- **Kuudra Berserker** - Hyperion
-- **Kuudra Follower** - Hyperion
-- **Kuudra Knocker** - Hyperion
-- **Kuudra Landmine** - Hyperion
-- **Explosive Imp** - Hyperion
-- **Inferno Magma Cube** - Hyperion
-  - Note that all of these can be done naturally without focusing on bestiary
-- **Blight** - Hyperion
-  - Can only damage when their heads are green, unless you have the Blight Slayer perk selected
-- **Wandering Blaze** - Hyperion
-  - Only spawn when Kuudra shoots them out
-- **Dropship** - Hyperion/Cannons
-  - As the waves go on, more and more spawn
-- **Wither Sentry** - Any melee weapon
-  - They are immune to ranged and magic attacks
-- **Magma Follower** - Hyperion
-  - Don't let them get too close or they'll turn into Omegma
-- **Kuudra Slasher** - Bow/Sword
-  - They have high magic damage resistance
+Basic tier has the weakest mobs. Each family spawns in set waves; runs that survive past wave 30 cover the rarer ones.
+
+- **Kuudra Berserker** - Hyperion; normal runs max it
+- **Kuudra Follower** - Hyperion; normal runs max it
+- **Kuudra Knocker** - Hyperion; normal runs max it
+- **Kuudra Landmine** - Hyperion; normal runs max it
+- **Explosive Imp** - Hyperion; normal runs max it
+- **Inferno Magma Cube** - Hyperion; normal runs max it
+- **Blight** - Hyperion; damageable only when its head is green, unless the Blight Slayer perk is active
+- **Wandering Blaze** - Shot out by Kuudra; Hyperion
+- **Dropship** - More per wave as the run goes on; Hyperion or cannons
+- **Wither Sentry** - Melee only; immune to ranged and magic
+- **Magma Follower** - Hyperion; kill before it reaches you or it becomes an Omegma
+- **Kuudra Slasher** - Bow or sword; high magic resistance
 - **Blazing Golem** - Hyperion
-  - Behaves very similarly to Thunder (the sea creature)
-
-Please note for all of these that they each spawn during specific waves. However, we don't have accurate information on
-when exactly that is. However, just a few runs of surviving past wave 30+ should give you enough kills for the harder
-bestiaries. Essentially, anything listed past Dropship, we are unsure exactly when it spawns.
-
-Also note that we HIGHLY recommend doing these bestiaries in a Basic Tier Kuudra, as the mobs are significantly weaker
-than in other tiers.
 
 ## Mythological
 
+Diana's Mythological Ritual. Enderman Slayer 9 raises rare spawn rates.
+
 - **Gaia Construct** - Hyperion or Daedalus Axe
 - **Minos Champion** - Hyperion or Daedalus Axe
-  - Enderman Slayer 9 recommended to increase spawn rate of these
 - **Minos Hunter** - Hyperion or Daedalus Axe
-- **Minos Inquisitor** - Hyperion or Daedalus Axe
-  - Can drop Chimera books
-    - Enderman Slayer 9 recommended to increase spawn rate of these
+- **Minos Inquisitor** - Hyperion or Daedalus Axe; drops Chimera books
 - **Minotaur** - Hyperion or Daedalus Axe
-- **Siamese Lynx** - Hyperion or Daedalus Axe
-  - Can only damage one at a time
-
-This is unrelated to mob kills, but we recommend doing `/ct import sbo`, as it is great for diana stats
+- **Siamese Lynx** - Hyperion or Daedalus Axe; only one can be damaged at a time
 
 ## Jerry
 
@@ -353,40 +255,31 @@ This is unrelated to mob kills, but we recommend doing `/ct import sbo`, as it i
 
 ## Fishing
 
-Due to this bestiary being split into many other smaller sub-sections, that is also how we'll be structuring it for our
-guide. We'll also be stating the best bait to use for each sea creature, rather than the best weapon, as it simply makes
-sense.
-
-In addition, we recommend wearing Frozen Blaze armor, as it will allow you to gain passive bestiary from other people
-fishing near you (due to it damaging nearby mobs)
-
-- This doesn't apply to Lava Fishing
+Fishing families are listed with bait instead of weapon. Frozen Blaze armor damages nearby sea creatures, so other players' catches can count (not for lava).
 
 ### Winter Fishing
+
+Jerry's Workshop. Icy Sinker and Icy Hook perks from the Carnival shop help.
 
 - **Frosty** - Frozen Bait
 - **Frozen Steve** - Frozen Bait
 - **Grinch** - Whale Bait
 - **Nutcracker** - Whale Bait
-- **Reindrake** - Whale Bait
-  - Ways to increase spawn chance:
-    - Drake Piper Perk
-    - Enderman Slayer 9
+- **Reindrake** - Whale Bait; Drake Piper and Enderman Slayer 9 raise the chance
 - **Yeti** - Whale Bait
 
-For all of these sea creatures, we recommend having the Icy Sinker and Icy Hook perk from the carnival perk shop.
-
 ### Fishing Festival (Sharks)
+
+Shark Sonar (Carnival shop), a Legendary Megalodon and Shark Scale armor raise shark chances.
 
 - **Nurse Shark** - Shark Bait
 - **Blue Shark** - Shark Bait
 - **Tiger Shark** - Whale Bait
 - **Great White Shark** - Whale Bait
 
-For all of these sea creatures, we recommend having the Shark Sonar perk from the carnival shop. We also recommend using
-a Legendary Megalodon pet and Shark Scale Armor as they both increase chances for sharks to spawn.
-
 ### Spooky Festival fishing
+
+Spooky Hook (Carnival shop), Phantom Hook and a Mythic Bat pet raise spooky chances.
 
 - **Scarecrow** - Spooky Bait
 - **Nightmare** - Spooky Bait
@@ -394,97 +287,71 @@ a Legendary Megalodon pet and Shark Scale Armor as they both increase chances fo
 - **Phantom Fisher** - Whale Bait
 - **Grim Reaper** - Whale Bait
 
-For all of these sea creatures, we recommend having the Spooky Hook perk from the carnival shop. We also recommend having
-the Phantom Hook on your fishing rod, and a Mythic Bat pet, as they both increase spawn chances for spooky sea creatures.
-
 ## Lava Fishing
+
+Crimson Isle and the Crystal Hollows Magma Fields; needs a lava rod. Frozen Blaze armor doesn't help here. Full gear: [Fishing Progression](/guides/fishing-progression/).
 
 - **Magma Slug** - Fish Bait
 - **Magma** - Fish Bait
 - **Lava Leech** - Fish Bait
-- **Flaming Worm** - Worm Bait
-  - Caught in the Precursor Remnants in the Crystal Hollows
+- **Flaming Worm** - Worm Bait; Precursor Remnants, Crystal Hollows
 - **Fire Eel** - Whale Bait
 - **Lava Flame** - Fish Bait
-- **Lava Blaze** - Whale Bait
-  - Only caught in Magma Fields in the Crystal Hollows
-- **Lava Pigman** - Whale Bait
-  - Only caught in Magma Fields in the Crystal Hollows
+- **Lava Blaze** - Whale Bait; Magma Fields, Crystal Hollows only
+- **Lava Pigman** - Whale Bait; Magma Fields, Crystal Hollows only
 - **Pyroclastic Worm** - Fish Bait
 - **Taurus** - Whale Bait
 - **Thunder** - Whale Bait
-- **Lord Jawbus** - Whale Bait
-  - Also affected by Enderman Slayer 9
-- **Phlegblast** - Fish Bait
-  - Use a Squid Hat to increase spawn chance to 0.2%
-    - This is also part of the Kuudra Believer questline, so we recommend using at least one of them for this
-    - Also, they have 1 billion health - so we recommend loot sharing between 5 other people for maximum efficiency
-
-Please note that you can only lava fish if you are above fishing level 27. Also note that we recommend not using Frozen
-Blaze armor for this. Instead, we recommend regular progression (for more information look in the Discord)
-
-- Note that the fishing guide was made before the Backwater Bayou, so some information may be outdated
+- **Lord Jawbus** - Whale Bait; Enderman Slayer 9 raises the chance
+- **Phlegblast** - Fish Bait; Squid Hat raises the chance (to about 0.2%). 1 billion Health, so share kills in a party. Part of the Kuudra Believer quest
 
 ## Water Fishing
 
-- **Squid** - Fish Bait
-- **Night Squid** - Fish Bait
-  - Squid Hat is recommended for both squid types
-  - Also, you can easily spawn many more squids per hour by fishing in the park (we recommend also buying rain)
+- **Squid** - Fish Bait; Squid Hat. The Park in rain gives many more
+- **Night Squid** - Fish Bait; Squid Hat. The Park in rain gives many more
 - **Sea Witch** - Fish Bait
 - **Sea Walker** - Fish Bait
 - **Sea Guardian** - Fish Bait
 - **Sea Archer** - Fish Bait
 - **Rider of the Deep** - Fish Bait
 - **Sea Leech** - Fish Bait
-- **Agarimoo** - Fish Bait
-  - Can only be caught if a Chumcap Bucket is placed near the player
-- **Water Worm** - Worm Bait
-  - Only caught in the Goblin Holdout in the Crystal Hollows
-- **Poisoned Water Worm** - Worm Bait
-  - Only caught in the Goblin Holdout in the Crystal Hollows
+- **Agarimoo** - Fish Bait; only with a Chumcap Bucket placed nearby
+- **Water Worm** - Worm Bait; Goblin Holdout, Crystal Hollows only
+- **Poisoned Water Worm** - Worm Bait; Goblin Holdout, Crystal Hollows only
 - **Catfish** - Fish Bait
 - **Deep Sea Protector** - Whale Bait
 - **Guardian Defender** - Whale Bait
-- **Carrot King** - Carrot Bait
-  - Can only be caught with Carrot Bait
+- **Carrot King** - Carrot Bait only
 - **Water Hydra** - Whale Bait
-- **Oasis Rabbit** - Whale Bait
-  - Only caught in Oasis in the Desert Settlement
-- **Oasis Sheep** - Whale Bait
-  - Only caught in Oasis in the Desert Settlement
-- **Abyssal Miner** - Whale Bait
-  - Only caught in Mithril Deposits, Precursor Remnants, or Jungle in the Crystal Hollows
-- **Mithril Grubber** - Whale Bait
-  - Only caught in Abandoned Quarry in Dwarven Mines
+- **Oasis Rabbit** - Whale Bait; Oasis (Desert) only
+- **Oasis Sheep** - Whale Bait; Oasis (Desert) only
+- **Abyssal Miner** - Whale Bait; Mithril Deposits, Precursor Remnants or Jungle, Crystal Hollows
+- **Mithril Grubber** - Whale Bait; Abandoned Quarry, Dwarven Mines
 - **Sea Emperor** - Whale Bait
 
 ## Backwater Bayou Fishing
 
 - **Dumpster Diver** - Fish Bait
-- **Trash Gobbler** - Fish Bait
-  - Common Hook
+- **Trash Gobbler** - Fish Bait; Common Hook
 - **Bayou Sludge** - Whale Bait
 - **Alligator** - Whale Bait
 - **Banshee** - Whale Bait
-- **Titanoboa** - Whale Bait
-  - Enderman Slayer 9
+- **Titanoboa** - Whale Bait; Enderman Slayer 9 raises the chance
 
 ## Hotspot Fishing
 
-- **Fiery Scuttler** - Hotspot Bait
-- **Fried Chicken** - Hotspot Bait
-- **Fireproof Witch** - Hotspot Bait
-- **Ragnarok** - Hotspot Bait
-  - Enderman 9
+Hotspot Bait for all. Hotspot Hook and a Legendary Hermit Crab help. The first four are Crimson Isle Hotspots only.
 
-These first 4 sea creatures can be caught only in the Crimson Isle Hotspots.
-
-- **Frog Man** - Hotspot Bait
-  - Enderman Slayer 9
+- **Fiery Scuttler** - Hotspot Bait; Crimson Isle
+- **Fried Chicken** - Hotspot Bait; Crimson Isle
+- **Fireproof Witch** - Hotspot Bait; Crimson Isle
+- **Ragnarok** - Hotspot Bait; Crimson Isle. Enderman Slayer 9 raises the chance
+- **Frog Man** - Hotspot Bait; Enderman Slayer 9 raises the chance
 - **Snapping Turtle** - Hotspot Bait
 - **Blue Ringed Octopus** - Hotspot Bait
-- **Wiki Tiki** - Hotspot Bait
-  - Enderman Slayer 9
+- **Wiki Tiki** - Hotspot Bait; Enderman Slayer 9 raises the chance
 
-For all of these, it is recommended to have the Hotspot Hook, as well as the Legendary Hermit Crab pet.
+## Sources
+
+- [Bestiary](https://hypixelskyblock.minecraft.wiki/w/Bestiary), [Pests](https://hypixelskyblock.minecraft.wiki/w/Pests) and [Slime (Private Island)](https://hypixelskyblock.minecraft.wiki/w/Slime_(Private_Island)) on the official wiki.
+- Families per island: SkyProgression's Bestiary data (NEU).
