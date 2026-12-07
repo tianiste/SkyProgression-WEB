@@ -15,9 +15,22 @@ export const SITE = {
   /** Running the mod's local companion with your own Hypixel key: lookups then work while the hosted key has lapsed. */
   companion: "https://github.com/tianiste/SkyProgression/blob/main/docs/SETUP.md#local-companion",
   webGithub: "https://github.com/tianiste/SkyProgression-WEB",
+  /** Every known limitation; the "estimate" labels beside rates, coins/h and stat totals link to its sections. */
+  limitations: "https://github.com/tianiste/SkyProgression/blob/main/docs/LIMITATIONS.md",
   /** Where the item and HOTM textures come from (used with permission). */
   furfsky: "https://furfsky.net",
   furfskyModrinth: "https://modrinth.com/resourcepack/furfsky-reborn",
   /** Mining Cult Discord invite. Leave empty until the invite link is confirmed; the server name is shown instead. */
   miningCultInvite: "",
 };
+
+/**
+ * Where an "estimate" label points, and what it says on hover. Rates and coins/h come from rate models that have not been
+ * checked against a measured mining session; stat totals were checked against one profile; guide rates are the guide
+ * author's figures.
+ */
+export const ESTIMATE = {
+  rates: { href: `${SITE.limitations}#rates-and-coins-per-hour`, title: "Estimate: the rate models have not yet been checked against a measured mining session." },
+  stats: { href: `${SITE.limitations}#overall-status`, title: "Estimate: stat totals have been checked against one profile so far." },
+  guide: { href: `${SITE.limitations}#website`, title: "The guide author's figure, not measured by SkyProgression." },
+} as const;

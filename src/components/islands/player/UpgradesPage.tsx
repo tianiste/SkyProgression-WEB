@@ -39,7 +39,7 @@ export default function UpgradesPage() {
         ) : (
           <div class="grid-2">
             <section class="panel" aria-labelledby="plan-title">
-              <Head id="plan-title" info="Best value first, recomputed after each buy. Unpriced upgrades skipped. Owned materials used first; resale of replaced items not subtracted.">Plan</Head>
+              <Head id="plan-title" estimate="rates" info="Best value first, recomputed after each buy. Unpriced upgrades skipped. Owned materials used first; resale of replaced items not subtracted.">Plan</Head>
               {last ? (
                 <p>{d.plan.length} steps: <strong class="gain">+{num(last.totalGain)}%</strong> for <strong class="coins">{coins(last.totalCost)}</strong>{last.rate !== null && <> → {perHour(last.rate)} {per}</>}</p>
               ) : <p class="muted">No priced upgrade.</p>}
@@ -68,7 +68,7 @@ export default function UpgradesPage() {
               })}
             </section>
             <section class="panel" aria-labelledby="ranked-title">
-              <Head id="ranked-title" info={`${model} Each one against your setup now; alternatives, not a shopping list.`}>All upgrades <span class="count">{d.ranked.length}</span></Head>
+              <Head id="ranked-title" estimate="rates" info={`${model} Each one against your setup now; alternatives, not a shopping list.`}>All upgrades <span class="count">{d.ranked.length}</span></Head>
               {d.ranked.length > 0 && <p class="muted small">{d.rankedGainBasis || "Each gain on its own, against your setup now. Best value per coin first."}</p>}
               {d.ranked.map((u, i) => <UpgradeLine key={i} u={u} rank={i + 1} unit={unit} />)}
               {d.ranked.length === 0 && <p class="muted">None found.</p>}

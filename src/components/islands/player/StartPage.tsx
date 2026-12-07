@@ -1,6 +1,6 @@
 import { Shell, usePlayer } from "../../player/Shell";
 import { ItemIcon } from "../../player/ItemIcon";
-import { Head, perHour, rateUnit } from "../../player/parts";
+import { Estimate, Head, perHour, rateUnit } from "../../player/parts";
 import { abilityText, coins, num, signed, type Start } from "../../../lib/player";
 
 const SLOTS = ["Helmet", "Chestplate", "Leggings", "Boots", "Necklace", "Cloak", "Belt", "Gloves", "Bracelet"];
@@ -23,7 +23,7 @@ export default function StartPage() {
     <Shell view="start" state={state} prices god>
       <div class="grid-2">
         <section class="panel" aria-labelledby="best-title">
-          <h2 id="best-title">Best for {d.methodLabel}</h2>
+          <h2 id="best-title">Best for {d.methodLabel}<Estimate of="rates" /></h2>
           {d.swaps.length === 0
             ? <p class="gain"><strong>{d.inventoryKnown ? "Already wearing the best." : "No swaps found."}</strong></p>
             : <p><strong>{d.swaps.length} swap{d.swaps.length === 1 ? "" : "s"}</strong>: <strong class="gain">{percent(before, after)}</strong> rate</p>}
@@ -74,7 +74,7 @@ export default function StartPage() {
               </dl>
             </details>
           ))}
-          <h3>Best method as worn</h3>
+          <h3>Best method as worn<Estimate of="rates" /></h3>
           <p>{d.wornBest ? <>{d.wornBest.label}, <strong class="coins">{coins(d.wornBest.coinsPerHour)}</strong> coins/h</> : <span class="muted">No priced method.</span>}</p>
           {d.notes.length > 0 && (
             <details class="hidden-sources">

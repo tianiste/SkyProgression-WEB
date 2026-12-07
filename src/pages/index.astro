@@ -8,22 +8,18 @@ import ModrinthButton from "../components/ModrinthButton.astro";
 
 <Base>
   <section class="hero">
-    <img class="mark pixelated" src="/brand/mark.svg" width="96" height="96" alt="" />
-    <div>
+    <div class="intro">
       <h1>SkyBlock guides and player lookup</h1>
       <p class="lead">
         Mining, foraging and fishing guides checked against your profile. Plus a <a href="/bestiary/">Bestiary</a> and
         <a href="/magic-find/">Magic Find</a> planner, and every <a href="/gear/">armor set</a> side by side.
       </p>
     </div>
+    <LookupBox />
   </section>
-  <div class="seam" aria-hidden="true"></div>
 
-  <LookupBox />
-
-  <h2>Guides</h2>
+  <h2 class="guides-title">Guides <a class="all" href="/guides/">All guides with summaries</a></h2>
   <GuideList headingLevel={3} showSummary={false} />
-  <p class="more"><a href="/guides/">All guides</a></p>
 
   <section class="mod" aria-labelledby="mod-title">
     <h2 id="mod-title">The mod</h2>
@@ -36,12 +32,15 @@ import ModrinthButton from "../components/ModrinthButton.astro";
 </Base>
 
 <style>
+  /* Intro on the left, the lookup beside it, so the first screen has no empty band. */
   .hero {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1.5rem;
-    align-items: center;
-    margin: 1rem 0 0;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    align-items: end;
+    margin: 0.5rem 0 0;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
   }
   .hero h1 {
     margin-bottom: 0.4em;
@@ -49,29 +48,37 @@ import ModrinthButton from "../components/ModrinthButton.astro";
   .hero .lead {
     margin: 0;
   }
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 1.5rem;
+    }
+  }
+  .guides-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-top: 2rem;
+  }
+  .guides-title .all {
+    font-size: var(--step--1);
+    font-weight: 400;
+  }
   .cta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.5rem;
-    margin: 1.5rem 0 0;
-  }
-  @media (max-width: 560px) {
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-    .mark {
-      width: 64px;
-      height: 64px;
-    }
-  }
-  .more {
-    margin-top: 1rem;
+    margin: 1rem 0 0;
   }
   .mod {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
     padding-top: 0.5rem;
     border-top: 1px solid var(--line);
+  }
+  .mod h2 {
+    margin-top: 1rem;
   }
 </style>

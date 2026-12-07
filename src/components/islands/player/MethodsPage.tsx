@@ -1,5 +1,5 @@
 import { Shell, usePlayer } from "../../player/Shell";
-import { Head, MethodChart, perHour, stamped } from "../../player/parts";
+import { Estimate, Head, MethodChart, perHour, stamped } from "../../player/parts";
 import { abilityText, coins, num, type DropValue, type Methods } from "../../../lib/player";
 
 const ticks = (t: number) => (t === 1 ? "instamine" : `${t} ticks`);
@@ -19,7 +19,7 @@ export default function MethodsPage() {
     <Shell view="methods" state={state} prices god>
       <div class="grid-2">
         <section class="panel" aria-labelledby="rate-title">
-          <h2 id="rate-title">{d.methodLabel} rate</h2>
+          <h2 id="rate-title">{d.methodLabel} rate<Estimate of="rates" /></h2>
           {!x.supported ? <p class="muted">No rate model yet.</p> : x.error ? <p class="warn">{x.error}</p> : x.kind === "gem" && x.gem ? (
             <>
               <p class="big-number"><strong>{perHour(x.gem.flawlessPerHour)}</strong> {x.perHourUnit || `Flawless ${x.gem.gem.name.split(" ")[0]}/h`}</p>
@@ -67,7 +67,7 @@ export default function MethodsPage() {
         </section>
 
         <section class="panel" aria-labelledby="same-title">
-          <Head id="same-title" info="What +50 Mining Fortune and +100 Mining Speed are worth on each method's own stats.">Stat value</Head>
+          <Head id="same-title" estimate="rates" info="What +50 Mining Fortune and +100 Mining Speed are worth on each method's own stats.">Stat value</Head>
           <table class="table compact">
             <thead><tr><th>Method</th><th class="num">+50 Fortune</th><th class="num">+100 Speed</th></tr></thead>
             <tbody>
@@ -87,7 +87,7 @@ export default function MethodsPage() {
         </section>
 
         <section class="panel span-2" aria-labelledby="chart-title">
-          <Head id="chart-title" info={<>{mode?.label} price ({mode?.meaning}), before tax. Best owned gear, usual zone. Not counted: Hard Stone, the grotto's other gems, mineshaft loot, crafting. ≥: some sources unknown.</>}>Coins/h by method</Head>
+          <Head id="chart-title" estimate="rates" info={<>{mode?.label} price ({mode?.meaning}), before tax. Best owned gear, usual zone. Not counted: Hard Stone, the grotto's other gems, mineshaft loot, crafting. ≥: some sources unknown.</>}>Coins/h by method</Head>
           <MethodChart rows={d.comparison.rows} selected={d.method} onPick={(method) => update({ method })} />
         </section>
       </div>

@@ -6,7 +6,7 @@
  */
 import { getCollection } from "astro:content";
 import { CATEGORIES } from "../lib/categories";
-import { categoryIcon, guideIcon, itemIcon } from "../lib/icons";
+import { guideIcon, itemIcon } from "../lib/icons";
 import { SKILLS } from "../lib/skills";
 import CategoryFilter from "./islands/CategoryFilter";
 import Icon from "./Icon.astro";
@@ -49,7 +49,7 @@ const skills = SKILLS.map((s) => {
 {
   skills.map((s) => (
     <section class="skill" id={s.id} data-skill-panel={s.id} aria-labelledby={`skill-${s.id}`}>
-      <H id={`skill-${s.id}`} class="skill-title">
+      <H id={`skill-${s.id}`} class="skill-title visually-hidden">
         {s.label}
         <span class="count">{s.total} {s.total === 1 ? "guide" : "guides"}</span>
       </H>
@@ -59,7 +59,6 @@ const skills = SKILLS.map((s) => {
           <section class="category" id={c.id === s.id ? undefined : c.id} data-category={c.id} aria-labelledby={s.groups.length > 1 ? `cat-${c.id}` : `skill-${s.id}`}>
             {s.groups.length > 1 && (
               <Sub id={`cat-${c.id}`} class="cat-title">
-                <span class="slot"><Icon icon={categoryIcon(c.id)} size={32} /></span>
                 {c.label}
                 <span class="count">{c.guides.length} {c.guides.length === 1 ? "guide" : "guides"}</span>
               </Sub>
@@ -125,42 +124,39 @@ const skills = SKILLS.map((s) => {
   .more {
     margin: 1.25rem 0 0;
   }
+  /*
+   * Categories flow in columns like a printed index, so a short one sits under a long one instead of leaving a gap
+   * beside it. Plain headed lists, no panels.
+   */
   .categories {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    align-items: start;
-    gap: 1rem;
-    margin-top: 1rem;
+    columns: 3 17rem;
+    column-gap: 2.5rem;
+    margin-top: 0.75rem;
   }
-  /* A skill with one category: one wide panel, its guides in columns. */
+  .category {
+    break-inside: avoid;
+    padding-bottom: 1rem;
+  }
+  /* A skill with one category: its guides straight into the columns. */
   .categories:has(> .category:only-child) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .category:only-child {
-    padding-top: 0;
-    overflow: hidden;
+    columns: auto;
   }
   .category:only-child ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    column-gap: 2rem;
-    margin-top: -1px;
+    columns: 3 17rem;
+    column-gap: 2.5rem;
   }
-  /* Each category is a panel; its rows are the guides, each with its icon in a slot. */
-  .category {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 0.25rem 1rem 0.5rem;
+  .category:only-child li {
+    break-inside: avoid;
   }
   .cat-title {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.75rem;
-    font-family: var(--font-pixel);
-    font-weight: 600;
-    font-size: clamp(var(--step-1), 1rem + 1vw, var(--step-2));
-    margin: 0.75rem 0 0.5rem;
+    font-size: var(--step-0);
+    font-weight: 700;
+    margin: 0.5rem 0 0.25rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--line);
   }
   .count {
     margin-left: auto;
@@ -178,11 +174,14 @@ const skills = SKILLS.map((s) => {
   .category li {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem 0;
-    border-top: 1px solid var(--line);
+    gap: 0.6rem;
+    padding: 0.3rem 0;
     max-width: none;
   }
+  .category li .slot {
+    padding: 2px;
+  }
+
   .category li:has(.summary) {
     align-items: flex-start;
   }

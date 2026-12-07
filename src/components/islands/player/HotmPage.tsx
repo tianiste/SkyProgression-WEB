@@ -213,7 +213,7 @@ function Planner({ plan, label, method, have, trees }: { plan: HotmPlan | null; 
   const rows = POWDER.filter((k) => k in plan.need || k in plan.missing);
   return (
     <section class="panel span-2" aria-labelledby="plan-title">
-      <Head id="plan-title" info="Best-rate tree for your HOTM tier, tokens and powder. Perks the rate model doesn't know are bridges.">Best tree for {label}</Head>
+      <Head id="plan-title" estimate="rates" info="Best-rate tree for your HOTM tier, tokens and powder. Perks the rate model doesn't know are bridges.">Best tree for {label}</Head>
       <p>
         <strong>{rate(plan.before)} → {rate(shown.rate)}</strong> {plan.unit}
         {gain !== null && <span class={gain > 0.005 ? "gain" : "muted"}> ({signed(gain, true)})</span>}
