@@ -6,8 +6,6 @@ authors:
   - { id: skyprogression, role: Data page }
 contributors:
   - { id: hypixel-wiki, role: Block data }
-  - { id: the-ultimate-non, role: HOTM tree picture }
-  - { id: koenigboohoo, role: HOTM tree guide }
 source: { name: SkyProgression engine and the official Hypixel SkyBlock Wiki }
 updated: 2026-12-07
 where: Royal Mines and other parts of the Dwarven Mines, the Mines of Divan in the Crystal Hollows. Pure Quartz is in the Abandoned Quarry.
@@ -17,7 +15,7 @@ blocks:
   - "Drops per block: 5 Coal, Iron, Gold, Emerald or Quartz; 9 Lapis; 5 Diamond (9 in the Obsidian Sanctuary)"
 ratesMeasured: No rate model for a mix of pure ores. The engine models Pure Gold on its own; see the Gold page.
 hotm:
-  - label: HOTM tree guide
+  - label: HOTM tree
     hotm: 7
     tokens: 15
     tree: ores

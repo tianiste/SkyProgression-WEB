@@ -2,17 +2,11 @@ title: Gold, Maniac Miner
 method: Gold
 status: published
 order: 5
-author:
-  id: the-ultimate-non
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 hotm: 7
 tokens: 17
 powder: { mithril: 8600000, gemstone: 11000000 }
 ability: maniac_miner
-note: "Gold Mining 1 in the HOTM tree guide: HOTM 7, 17 tokens."
+note: HOTM 7, 17 tokens.
 perks:
   mining_speed: max
   mining_fortune: max

@@ -2,30 +2,28 @@
 title: Cobblestone
 method: [COBBLESTONE]
 category: blocks
-summary: One of the easiest mining money makers. Run in a circle on the roof of the Dwarven Mines with Maniac Miner, barely affected by ping.
+summary: Cobblestone on the roof of the Dwarven Mines, instamined with Maniac Miner. Block data from the wiki, setup and HOTM data from SkyProgression.
 authors:
-  - { id: mining-cult, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: fazehunter, role: Location video }
-  - { id: lfalloy, role: Roof access technique }
-  - { id: the-ultimate-non, role: HOTM tree picture }
-  - { id: koenigboohoo, role: HOTM tree guide }
-source: { name: Mining Cult Discord }
-updated: 2026-10-27
+  - { id: hypixel-wiki, role: Block data }
+source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
+updated: 2026-12-07
 where: The roof of the Dwarven Mines.
 blocks:
-  - "Stone: instamine at 601 Mining Speed"
+  - "Cobblestone: Breaking Power 1, strength 20, instamine above 600 Mining Speed"
+  - "Stone: Breaking Power 1, strength 15, instamine above 450 Mining Speed"
 rates:
-  - { label: Cobblestone collection, value: about 13M to 16M per hour }
-ratesMeasured: Multiply your collection per hour by the coins per Cobblestone you sell at.
+  - { label: Cobblestone, value: about 13M to 16M per hour }
+ratesMeasured: Player-reported range, not measured by SkyProgression. Coins per hour = Cobblestone per hour × the price you sell at.
 hotm:
-  - label: Minimum and maximum
+  - label: HOTM tree
     hotm: 7
     tokens: 14
     cotm: 2
     tree: cobblestone
     powder: { mithril: 6850000, gemstone: 6700000 }
-    note: 6.8m Mithril and 6.7m Gemstone for the perks, plus 50k for Core of the Mountain 2.
+    note: About 6.8M Mithril and 6.7M Gemstone for the perks, plus 50k Mithril for Core of the Mountain 2.
 requirements:
   - { id: armor-max, tier: max, group: armor, kind: item, item: GLOSSY_MINERAL_CHESTPLATE, label: 4/4 Glossy Mineral, modifiers: [{ kind: recomb }, { kind: reforge, id: jaded }] }
   - { id: armor-budget, tier: budget, group: armor, kind: item, item: MINERAL_CHESTPLATE, label: 4/4 Mineral, modifiers: [{ kind: reforge, id: jaded }] }
@@ -35,7 +33,7 @@ requirements:
   - { id: gloves, tier: max, group: equipment, kind: item, item: DWARVEN_HANDWARMERS, modifiers: [{ kind: recomb }, { kind: reforge, id: blazing }] }
   - { id: titanium-equipment, tier: budget, group: equipment, kind: manual, label: 4/4 Titanium equipment, note: Blazing reforge. }
   - { id: pet-max, tier: max, group: pet, kind: pet, pet: { type: BLACK_CAT, minTier: LEGENDARY, level: 100, item: UNALLOYED_SPEED } }
-  - { id: pet-budget, tier: budget, group: pet, kind: pet, pet: { type: BLACK_CAT, minTier: LEGENDARY, level: 100, item: BEJEWELED_COLLAR }, note: Cheapest option is an Epic Bal with a Bejeweled Collar. }
+  - { id: pet-budget, tier: budget, group: pet, kind: pet, pet: { type: BLACK_CAT, minTier: LEGENDARY, level: 100, item: BEJEWELED_COLLAR }, note: Lower-cost alternative is an Epic Bal with a Bejeweled Collar. }
   - id: drill-max
     tier: max
     group: drill
@@ -73,11 +71,11 @@ requirements:
   - { id: artifact, tier: budget, group: accessories, kind: accessory, item: POWER_ARTIFACT, modifiers: [{ kind: gem, gem: JADE, quality: PERFECT }] }
   - { id: glossy-talisman, tier: max, group: accessories, kind: accessory, item: GLOSSY_MINERAL_TALISMAN }
   - { id: mineral-talisman, tier: budget, group: accessories, kind: accessory, item: MINERAL_TALISMAN }
-  - { id: eight-ball, group: accessories, kind: accessory, item: MAGIC_8_BALL, priority: optional, note: Random and not needed. }
-  - { id: power-stone, group: accessories, kind: manual, label: 450+ Magical Power with Intelligence tunings, note: "Bizarre power stone at max, Sighted on a budget." }
+  - { id: eight-ball, group: accessories, kind: accessory, item: MAGIC_8_BALL, priority: optional, note: Random bonus; optional. }
+  - { id: power-stone, group: accessories, kind: manual, label: 450+ Magical Power with Intelligence tunings, note: "Bizarre power stone on the max tier, Sighted on the budget tier." }
   - { id: wisp, tier: max, group: tools, kind: item, item: WILL_O_WISP, note: With 10 Mana Disintegrators. }
   - { id: lantern, tier: budget, group: tools, kind: item, item: GLACITE_LANTERN, note: With 10 Mana Disintegrators. }
-  - { id: abiphone, group: tools, kind: manual, label: Any Abiphone, note: Jotraeline Greatforge refuels your drill. }
+  - { id: abiphone, group: tools, kind: manual, label: Any Abiphone, note: Call Jotraeline Greatforge to refuel the drill. }
   - { id: sacks, group: tools, kind: manual, label: 25 to 30 Large Mining Sacks and 5 to 10 Large Enchanted Mining Sacks }
   - { id: century-cake, group: consumables, kind: manual, label: Century Cake of Hype }
   - { id: filet, group: consumables, kind: consumable, item: FILET_O_FORTUNE }
@@ -107,11 +105,23 @@ requirements:
   - { id: hotm-7, group: hotm, kind: skill, skill: HOTM, level: 7 }
 ---
 
-## How to mine
+## Mining Speed
 
-Instead of trying to mine every block, run in a circle. Look down at about 45 degrees and hold W+D or W+A, depending
-on whether you go clockwise or counter-clockwise. Use Maniac Miner whenever it is off cooldown.
+| Block | Strength | Instamine above |
+| --- | --- | --- |
+| Cobblestone | 20 | 600 |
+| Stone | 15 | 450 |
 
-Do not drill swap: keep the Blue Cheese omelette on your main drill. You refuel often and swapping gains very little.
+- Non-ore blocks instamine above 30 × strength (wiki Block Strength).
+- Airborne mining is ×5 slower, so the airborne instamine threshold is five times higher.
 
-The video in the Mining Cult post shows where to mine and how to get onto the roof of the Dwarven Mines.
+## Movement
+
+- Run a loop over the blocks instead of aiming at single blocks.
+- Camera about 45° down; hold W with A (counter-clockwise) or W with D (clockwise).
+- Maniac Miner on every cooldown. Instamined blocks make the method insensitive to ping.
+- One drill only: the Blue Cheese omelette stays on it, since refuelling is frequent and a second drill adds little.
+
+## Sources
+
+- [Block Strength](https://hypixelskyblock.minecraft.wiki/w/Block_Strength) and [Breaking Power](https://hypixelskyblock.minecraft.wiki/w/Breaking_Power) on the official wiki.

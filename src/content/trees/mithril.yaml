@@ -2,17 +2,11 @@ title: Mithril
 method: Mithril
 status: published
 order: 10
-author:
-  id: the-ultimate-non
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 hotm: 9
 tokens: 21
 powder: { mithril: 11100000, gemstone: 7400000, glacite: 2200000 }
 ability: maniac_miner
-note: The HOTM tree guide lists HOTM 9, 21 tokens and Core of the Mountain 7.
+note: HOTM 9, 21 tokens and Core of the Mountain 7.
 perks:
   mining_speed: max
   precision_mining: max

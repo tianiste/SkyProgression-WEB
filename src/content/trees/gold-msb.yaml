@@ -2,17 +2,11 @@ title: Gold, Mining Speed Boost
 method: Gold
 status: published
 order: 1
-author:
-  id: notwil
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 hotm: 9
 tokens: 20
 powder: { mithril: 8600000, gemstone: 11000000, glacite: 1300000 }
 ability: mining_speed_boost
-note: "Posted as \"Non's Gold\". Front Loaded not taken."
+note: "Front Loaded not taken."
 perks:
   mining_speed: max
   precision_mining: max

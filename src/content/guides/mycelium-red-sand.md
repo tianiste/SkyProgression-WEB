@@ -2,22 +2,23 @@
 title: Mycelium and Red Sand
 method: [MYCELIUM, RED_SAND]
 category: blocks
-summary: Mycelium and Red Sand on the Crimson Isle with a Promising Shovel, Maniac Miner and a Will-o'-wisp, where Mining Speed does not matter.
+summary: Mycelium and Red Sand on the Crimson Isle with a Promising Shovel and Maniac Miner. Block data from the wiki, setup and HOTM data from SkyProgression.
 authors:
-  - { id: mining-cult, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: the-ultimate-non, role: HOTM tree picture }
-  - { id: koenigboohoo, role: HOTM tree guide }
-source: { name: Mining Cult Discord }
-updated: 2026-10-27
-where: Crimson Isle. Place the Will-o'-wisp at -164.5 146 -901.5 for Mycelium or -695.5 124 -961.5 for Red Sand.
+  - { id: hypixel-wiki, role: Block data }
+source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
+updated: 2026-12-07
+where: "Crimson Isle. Will-o'-wisp spots: -164.5 146 -901.5 (Mycelium), -695.5 124 -961.5 (Red Sand)."
 blocks:
-  - "Mycelium or Red Sand. Max Fortune is 1,522 including Block Fortune (usually 25 less, from the Magic 8 Ball)"
+  - "Mycelium and Red Sand: strength 0.5, no Breaking Power listed; instamined at any normal Mining Speed"
+  - "Highest Mining Fortune for the setup: 1,522 with Block Fortune (1,497 without the Magic 8 Ball roll)"
 rates:
-  - { label: Mycelium, value: about 4.6M per hour, note: "About 29,000 Enchanted Mycelium, or 29,667 holding W and A or D." }
-  - { label: Red Sand, value: about 4.8M per hour, note: "About 30,000 Enchanted Red Sand, or 30,690 holding W and A or D." }
+  - { label: Mycelium, value: about 4.6M per hour, note: "About 29,000 Enchanted Mycelium; about 29,700 holding W with A or D." }
+  - { label: Red Sand, value: about 4.8M per hour, note: "About 30,000 Enchanted Red Sand; about 30,700 holding W with A or D." }
+ratesMeasured: Player-reported figures, not measured by SkyProgression.
 hotm:
-  - label: Recommended
+  - label: HOTM tree (shared block tree)
     hotm: 7
     tree: blocks
     powder: { mithril: 6759480, gemstone: 4600500 }
@@ -42,7 +43,7 @@ requirements:
   - { id: shovel, group: tools, kind: item, item: PROMISING_SPADE, modifiers: [{ kind: enchant, id: ultimate_wise, level: 5 }] }
   - { id: wisp, group: tools, kind: item, item: WILL_O_WISP, note: With 10 Mana Disintegrators. }
   - { id: ability-drill, group: drill, kind: manual, label: Any drill for the ability, note: Blue Cheese omelette and a Perfectly-Cut Fuel Tank. }
-  - { id: grimoire, group: tools, kind: item, item: GLOOMLOCK_GRIMOIRE, priority: optional, note: "If the Wisp runs out during Maniac Miner, its left-click ability buys time for 600 mana (you need 900 to 1,500 mana)." }
+  - { id: grimoire, group: tools, kind: item, item: GLOOMLOCK_GRIMOIRE, priority: optional, note: "Left-click ability costs 600 mana; covers the gap if the Wisp expires during Maniac Miner. Needs 900 to 1,500 mana." }
   - { id: scatha, group: pet, kind: pet, pet: { type: SCATHA, minTier: RARE, level: 100, item: UNALLOYED_SPEED } }
   - { id: kuudra, group: pet, kind: pet, pet: { type: KUUDRA, minTier: EPIC, level: 100 } }
   - { id: glossy-talisman, group: accessories, kind: accessory, item: GLOSSY_MINERAL_TALISMAN }
@@ -67,9 +68,22 @@ requirements:
   - { id: pickaxe-cooldown, group: attributes, kind: attribute, attribute: pickaxe_cooldown }
 ---
 
-## How to mine
+## Mining Speed
 
-Turn off Jump Boost and Rabbit effects in the Booster Cookie menu, and turn Night Vision off. Place the Will-o'-wisp at
-the coordinates above and mine with the Promising Shovel, using Maniac Miner whenever it is ready.
+- Strength 0.5 means every block instamines, so Mining Speed does not change the rate. Fortune and Spread do.
 
-Holding W with A or D is about 2.3% faster. Mouse-only mining binds help too.
+## Fortune
+
+- Mining Fortune + Block Fortune.
+- Crimson Essence perks: Fungus Fortuna (Mycelium) and Harena Fortuna (Red Sand).
+
+## Setup
+
+- Booster Cookie menu: Jump Boost and Rabbit effects off. Night Vision off.
+- Will-o'-wisp at the coordinates above; mine inside its radius with the Promising Shovel.
+- Maniac Miner on every cooldown, cast from a drill with the Blue Cheese omelette.
+- Holding W with A or D gives about 2.3% more blocks.
+
+## Sources
+
+- [Block Strength](https://hypixelskyblock.minecraft.wiki/w/Block_Strength) on the official wiki.
