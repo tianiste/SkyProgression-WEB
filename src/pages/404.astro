@@ -1,0 +1,29 @@
+---
+/**
+ * Cloudflare Pages serves this for any path with no page, with a 404 status. It points back into the site: home,
+ * the guides and a player lookup.
+ */
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found" description="This page doesn't exist on SkyProgression." noindex>
+  <h1>Page not found</h1>
+  <p class="lead">There's no page at this address. It may have moved, or the link has a typo.</p>
+  <ul class="nf-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/guides/">All guides</a></li>
+    <li><a href="/player/">Look up a player</a></li>
+  </ul>
+</Base>
+
+<style>
+  .nf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 650;
+  }
+</style>

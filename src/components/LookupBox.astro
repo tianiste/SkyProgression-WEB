@@ -8,7 +8,7 @@
 <form class="lookup" action="/player/" method="get" aria-describedby="lookup-note" data-lookup>
   <label for="player">Look up a player</label>
   <div class="row">
-    <input id="player" name="name" type="text" autocomplete="off" spellcheck="false" placeholder="Minecraft name" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" required />
+    <input id="player" name="name" type="text" autocomplete="off" spellcheck="false" placeholder="Minecraft name" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" title="1 to 16 letters, numbers or underscores" required />
     <button type="submit">Look up</button>
   </div>
   <p id="lookup-note">

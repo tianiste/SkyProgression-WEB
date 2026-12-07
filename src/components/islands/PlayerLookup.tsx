@@ -109,7 +109,8 @@ export default function PlayerLookup({ guide, total, tiers = ["Budget setup", "M
         )}
         {!answer && !error && (
           <p class="lookup-hint">
-            <strong>0 of {total}</strong>
+            {/* Not "0 of N": nothing is checked yet, so a count of zero would read as real progress. */}
+            <strong>{total}</strong> items to check
           </p>
         )}
         {answer && counts && (

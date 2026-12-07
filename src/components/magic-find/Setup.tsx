@@ -132,7 +132,7 @@ export function ProfilePanel({ s, update }: { s: State; update: Update }) {
 
   return (
     <section class="mf-block" aria-labelledby="mf-profile">
-      <h3 id="mf-profile">Profile</h3>
+      <h2 id="mf-profile">Profile</h2>
       <form class="lookup-form" onSubmit={(e) => void load(e)}>
         <label for="mf-name" class="visually-hidden">
           Minecraft name
@@ -207,7 +207,7 @@ export function FarmingPanel({ s, update, value }: { s: State; update: Update; v
   const tier = mob?.bestiary ? s.bestiary[mob.bestiary] : undefined;
   return (
     <section class="mf-block" aria-labelledby="mf-farming">
-      <h3 id="mf-farming">Farming</h3>
+      <h2 id="mf-farming">Farming</h2>
       <div class="mf-seg" role="group" aria-label="Activity">
         {ACTIVITIES.map((a) => (
           <button key={a.id} type="button" aria-pressed={a.id === s.act} onClick={() => update((st) => pickActivity(st, a.id))}>
@@ -268,7 +268,7 @@ export function StatsPanel({ s, update }: { s: State; update: Update }) {
   const valueOf = (p: ProgressStat) => s.prog[p.id] ?? 0;
   return (
     <section class="mf-block" aria-labelledby="mf-stats">
-      <h3 id="mf-stats">Your stats</h3>
+      <h2 id="mf-stats">Your stats</h2>
       {s.act === "slayer" && (
         <label class="mf-field">
           <span>Boss</span>

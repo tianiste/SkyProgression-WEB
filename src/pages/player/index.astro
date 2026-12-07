@@ -14,7 +14,7 @@ import "../../styles/player.css";
   <form class="lookup-form player-search" method="get" action="/player/">
     <label for="player-name">Minecraft name</label>
     <div class="lookup-row">
-      <input id="player-name" name="name" type="text" autocomplete="off" spellcheck="false" placeholder="Minecraft name" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" required />
+      <input id="player-name" name="name" type="text" autocomplete="off" spellcheck="false" placeholder="Minecraft name" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" title="1 to 16 letters, numbers or underscores" required />
       <button type="submit">Look up</button>
     </div>
   </form>
