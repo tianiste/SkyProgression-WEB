@@ -2,12 +2,8 @@ title: Magma Fields Gemstones, Maniac Miner
 method: Magma Fields Gemstones
 status: published
 order: 3
-author:
-  id: meow
-  role: HOTM tree picture
 hotm: 10
 ability: maniac_miner
-note: "Posted as \"Maniac Ruby\"."
 perks:
   mining_speed: max
   mining_fortune: max

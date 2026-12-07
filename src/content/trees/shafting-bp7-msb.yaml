@@ -2,17 +2,11 @@ title: Shafting 3, Breaking Power 7 gems and Mining Speed Boost Peridot
 method: Gemstone Shafting
 status: published
 order: 14
-author:
-  id: notwil
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 hotm: 10
 tokens: 25
 powder: { mithril: 3900000, gemstone: 13000000, glacite: 22200000 }
 ability: mining_speed_boost
-note: "Posted as \"BP7 Gem MSB\". A spawning tree; Crystalline and Vanguard Seeker can be turned off as in tree 2."
+note: "A spawning tree; Crystalline and Vanguard Seeker can be turned off as in tree 2."
 perks:
   mining_speed: max
   precision_mining: max

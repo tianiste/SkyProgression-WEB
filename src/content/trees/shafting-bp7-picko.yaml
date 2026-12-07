@@ -2,17 +2,11 @@ title: Shafting 2, Breaking Power 7 gems and Pickobulus Glacite
 method: Gemstone Shafting
 status: published
 order: 13
-author:
-  id: notwil
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 hotm: 10
 tokens: 25
 powder: { mithril: 3900000, gemstone: 13000000, glacite: 22200000 }
 ability: pickobulus
-note: "Posted as \"madobrick's BP7 Picko\". Loot corpses with it. Turn off Crystalline and Vanguard Seeker if you don't forge flip or sell Vanguard Mineshafts."
+note: "A spawning tree; corpses are looted with it. Crystalline and Vanguard Seeker can be turned off when you neither forge flip nor sell Vanguard Mineshafts."
 perks:
   mining_speed: max
   mining_fortune: max

@@ -2,22 +2,21 @@
 title: Gold
 method: [GOLD]
 category: ores
-summary: Gold in the Mines of Divan, either with Maniac Miner in Glossy Mineral armor or instamining during Mining Speed Boost with a second loadout.
+summary: Pure Gold in the Mines of Divan, with Maniac Miner or with Mining Speed Boost and a second loadout for instamining. Block data from the wiki, setup and HOTM data from SkyProgression.
 authors:
-  - { id: mining-cult, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: the-ultimate-non, role: Maniac Miner HOTM tree picture }
-  - { id: willo-wisp, role: Mining Speed Boost HOTM tree picture }
-  - { id: notwil, role: Drawn Mining Speed Boost tree }
-  - { id: koenigboohoo, role: HOTM tree guide }
-source: { name: Mining Cult Discord }
-updated: 2026-10-27
-where: Mines of Divan in the Mithril Deposits of the Crystal Hollows. Find it with a Wishing Compass.
+  - { id: hypixel-wiki, role: Block data }
+source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
+updated: 2026-12-07
+where: Mines of Divan in the Mithril Deposits of the Crystal Hollows (located with a Wishing Compass).
 blocks:
-  - "Gold blocks at your own height; skip the pillars"
-  - "Instamine: 36,001 Mining Speed on Gold. Goblin adds 250 and Strong Arm a bugged 505, so 35,246 during Mining Speed Boost (8,812 without it)"
+  - "Pure Gold: Breaking Power 3, strength 600; 5–7 Gold per block before Fortune (wiki)"
+  - "4 ticks above 4,000 Mining Speed; instamine above 36,000 (60 × strength)"
+  - "Gold blocks at your own height; the pillars are skipped"
+  - "Instamine needs 36,001. Goblin adds 250 and Strong Arm 505 (a known bug), so the rest of the setup needs 35,246 during Mining Speed Boost, 8,812 before its +300%"
 rates: []
-ratesMeasured: The author has not posted rates yet.
+ratesMeasured: No rate figure yet. The SkyProgression engine models Gold at 6 Gold per block before Fortune.
 hotm:
   - label: Maniac Miner
     hotm: 7
@@ -25,21 +24,21 @@ hotm:
     cotm: 5
     tree: gold-maniac-miner
     powder: { mithril: 8750000, gemstone: 11500000 }
-    note: 8.6m Mithril and 11m Gemstone for the perks, plus 150k and 500k for Core of the Mountain 5.
+    note: About 8.6M Mithril and 11M Gemstone for the perks, plus 150k and 500k for Core of the Mountain 5.
   - label: Mining Speed Boost
     hotm: 9
     tokens: 20
     cotm: 5
     tree: gold-msb
     powder: { mithril: 8750000, gemstone: 11500000, glacite: 1300000 }
-    note: 8.6m, 11m and 1.3m for the perks, plus Core of the Mountain 5.
+    note: About 8.6M, 11M and 1.3M for the perks, plus Core of the Mountain 5.
 requirements:
   - id: drill-max
     tier: max
     group: drill
     kind: item
     item: DIVAN_DRILL
-    note: Main drill. Every mining drill also gets Divan's Powder Coating, Perfectly-Cut Fuel Tank, Amber-Polished Drill Engine, 5 Polarvoid Books, Flowstate III, Efficiency X, Compact X and Fortune IV.
+    note: Main drill. Every mining drill has Divan's Powder Coating, Perfectly-Cut Fuel Tank, Amber-Polished Drill Engine, 5 Polarvoid Books, Flowstate III, Efficiency X, Compact X and Fortune IV.
     modifiers:
       - { kind: recomb }
       - { kind: reforge, id: lustrous }
@@ -59,13 +58,13 @@ requirements:
     group: drill
     kind: manual
     label: Any drill for drill swapping
-    note: Perfectly-Cut Fuel Tank and a Blue Cheese Goblin Omelette. Hold it only to use the ability.
+    note: Perfectly-Cut Fuel Tank and a Blue Cheese Goblin Omelette. Held only to cast the ability.
   - id: drill-budget
     tier: budget
     group: drill
     kind: item
     item: TITANIUM_DRILL_4
-    note: Blue Cheese omelette, or Sunny Side if you keep a second drill for swapping.
+    note: Blue Cheese omelette, or Sunny Side with a second drill for swapping.
     modifiers:
       - { kind: recomb }
       - { kind: reforge, id: auspicious }
@@ -85,7 +84,7 @@ requirements:
   - { id: titanium-equipment, tier: budget, group: equipment, kind: manual, label: 4/4 Titanium equipment, note: Blazing reforge. }
   - { id: pet-max, tier: max, group: pet, kind: pet, pet: { type: GOBLIN, minTier: LEGENDARY, level: 100, item: HEPHAESTUS_RELIC } }
   - { id: pet-budget, tier: budget, group: pet, kind: pet, pet: { type: GOBLIN, minTier: LEGENDARY, level: 100, item: BEJEWELED_COLLAR } }
-  - { id: wisp, group: tools, kind: item, item: WILL_O_WISP, note: Always stay in its radius while instamining. }
+  - { id: wisp, group: tools, kind: item, item: WILL_O_WISP, note: Instamining happens inside its radius. }
   - { id: relic, group: accessories, kind: accessory, item: POWER_RELIC, modifiers: [{ kind: recomb }, { kind: note, text: Full Perfect gemstones }] }
   - { id: titanium-relic, group: accessories, kind: accessory, item: TITANIUM_RELIC, note: For instamining. }
   - { id: haste-artifact, group: accessories, kind: accessory, item: HASTE_ARTIFACT, note: For instamining. }
@@ -106,30 +105,30 @@ requirements:
   - { id: pickaxe-cooldown, group: attributes, kind: attribute, attribute: pickaxe_cooldown, priority: recommended }
 ---
 
-## How to mine
+## Why Gold
 
-Gold collection upgrades your Bank and adds Magic Find and Strength to the Golden Dragon pet. Pick Maniac Miner or
-Mining Speed Boost as your ability, then go into the Mithril Deposits and use a Wishing Compass to find the Mines of
-Divan.
+- Gold collection unlocks Bank upgrades and adds Magic Find and Strength to the Golden Dragon pet.
 
-### Maniac Miner
+## Maniac Miner
 
-Mine in 4/4 Glossy Mineral. When the ability is ready, swap to the drill-swapping drill, use it, and go back to the main
-drill. Mine the blocks at your own height and ignore the pillars.
+- 4/4 Glossy Mineral armor, main drill with Sunny Side.
+- When the ability is ready: switch to the Blue Cheese drill, cast, switch back.
 
-### Mining Speed Boost (instamining)
+## Mining Speed Boost (instamining)
 
-Keep two loadouts: the gear you mine with outside the ability, and an ability set. Mine with the first. When the ability
-is ready, place a Will-o'-wisp, hold the Blue Cheese drill, swap to the ability loadout, wait for your Mining Speed to
-update, use the ability and mine. When it ends, swap back and keep mining with the main drill.
+- Two loadouts: one for mining between abilities, one swapped in for the ability.
+- Ability sequence: place the Will-o'-wisp, hold the Blue Cheese drill, swap to the ability loadout, wait for Mining Speed to update, cast, mine inside the Wisp radius. Swap back when it ends.
 
-Both loadouts use the max gear above unless the table says otherwise.
-
-| Setup | Outside the ability | During the ability |
+| Setup | Between abilities | During the ability |
 | --- | --- | --- |
-| 2/4 Glossy | 4/4 Glossy, Lustrous Divan's Drill with Sunny Side | 2/4 Glossy + 2/4 Divan's, Lustrous Divan's Drill with Blue Cheese |
-| 3/4 Glossy, max Fortune | 4/4 Glossy, Lustrous Divan's Drill with Sunny Side | 3/4 Glossy + 1/4 Divan's; Auspicious Divan's Drill (3 Perfect Amber, 2 Perfect Jade) with Blue Cheese; Royal equipment; Goblin with Quick Claw |
-| 3/4 Glossy, budget | 4/4 Glossy, Lustrous Divan's Drill with Sunny Side | 3/4 Glossy + 1/4 Divan's; Ambered Divan's Drill (3 Perfect Amber, 2 Perfect Jade) with Blue Cheese |
-| 4/4 Glossy | Heated Divan's Drill with Sunny Side | Heated Divan's Drill (3 Perfect Amber, 2 Perfect Jade) with Blue Cheese; Goblin with Quick Claw |
+| 2/4 Glossy | 4/4 Glossy; Lustrous Divan's Drill, Sunny Side | 2/4 Glossy + 2/4 Divan's; Lustrous Divan's Drill, Blue Cheese |
+| 3/4 Glossy, max Fortune | 4/4 Glossy; Lustrous Divan's Drill, Sunny Side | 3/4 Glossy + 1/4 Divan's; Auspicious Divan's Drill (3 Perfect Amber, 2 Perfect Jade), Blue Cheese; Royal equipment; Goblin with Quick Claw |
+| 3/4 Glossy, budget | 4/4 Glossy; Lustrous Divan's Drill, Sunny Side | 3/4 Glossy + 1/4 Divan's; Ambered Divan's Drill (3 Perfect Amber, 2 Perfect Jade), Blue Cheese |
+| 4/4 Glossy | Heated Divan's Drill, Sunny Side | Heated Divan's Drill (3 Perfect Amber, 2 Perfect Jade), Blue Cheese; Goblin with Quick Claw |
 
-The 4/4 Glossy setup only works reliably in a Mines of Divan inside the Magma Fields at 89 Heat or more.
+- Anything not in the table is the max gear from the setup list.
+- The 4/4 Glossy setup relies on Heated: it needs a Mines of Divan inside the Magma Fields at 89 Heat or more.
+
+## Sources
+
+- [Block Strength](https://hypixelskyblock.minecraft.wiki/w/Block_Strength), [Breaking Power](https://hypixelskyblock.minecraft.wiki/w/Breaking_Power) and [Mines of Divan](https://hypixelskyblock.minecraft.wiki/w/Mines_of_Divan) on the official wiki.

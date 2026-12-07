@@ -1,53 +1,58 @@
 ---
 title: Foraging Attributes
 category: foraging
-summary: How attribute shards work, how many it takes to max one, and the tools that make the rest cheap.
+summary: How attribute shards are stored, levelled and fused, and how many shards each rarity needs to reach level 10.
 authors:
-  - { id: foraging-community, role: Guide }
-source: { name: Foraging community Discord }
-updated: 2026-11-01
-where: The hunting box (/hb), the Attribute Menu (/am) and the fusing machine next to David Hunterborough.
+  - { id: skyprogression, role: Data page }
+contributors:
+  - { id: hypixel-wiki, role: Attribute data }
+source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
+updated: 2026-12-07
+where: The Hunting Box (/huntingbox), the Attribute Menu and the Fusion House on Galatea, where David Hunterborough is.
 blocks:
-  - "Maxing means level 10: 96 Common, 64 Uncommon, 48 Rare, 32 Epic or 24 Legendary shards from 0"
+  - "Level 10 from 0: 96 Common, 64 Uncommon, 48 Rare, 32 Epic or 24 Legendary shards"
   - "Maxed attributes count towards the Jade Dragon's Apex Predator perk"
 rates: []
 requirements:
-  - { id: crocodile, group: attributes, kind: attribute, attribute: pure_reptile, label: Crocodile shard maxed (Pure Reptile), note: Highly recommended to make fusing more efficient. }
+  - { id: crocodile, group: attributes, kind: attribute, attribute: pure_reptile, label: Crocodile shard maxed (Pure Reptile), note: Makes fusing cheaper. }
 ---
 
-## Attributes and shards
+## Shards to level 10
 
-Attributes are passive buffs you gain by syphoning attribute shards, which you get by hunting mobs in many different
-ways. For foraging they give large buffs to Sweep, fortune and Tree Gifts. Without them you will struggle to make a lot
-of money. The [attribute reference](/reference/attributes/) lists every one the upgrade path uses, and the
-[upgrade path](/guides/foraging-progression/) lists them in order.
+| Rarity | Shards from 0 to 10 |
+| --- | --- |
+| Common | 96 |
+| Uncommon | 64 |
+| Rare | 48 |
+| Epic | 32 |
+| Legendary | 24 |
 
-A shard goes into your inventory or your hunting box. Right-click one in your hand to send it to the box. `/hb` opens
-the box, where you syphon shards to level them up: the golden apple in the bottom right syphons everything. Shift-right-
-click a shard to pull all of that shard out if you want to sell or trade them.
+The [attribute reference](/reference/attributes/) lists every attribute the [upgrade path](/guides/foraging-progression/) uses, in order.
+
+## Storing and syphoning
+
+- Shards drop into your inventory or the Hunting Box. Right-clicking a shard in hand sends it to the box.
+- In the Hunting Box, syphoning a shard adds it to that attribute's level. One button syphons everything.
+- Shift-right-click a shard in the box to take all copies out, for selling or trading.
 
 ## Attribute Menu
 
-`/am` shows your attributes, their levels and how to get each shard. Once you own 25 unique attributes you unlock
-advanced mode, with the comparator in the bottom right, which shows every attribute rather than only yours. The easiest
-way to reach 25 is to buy shards off the Bazaar.
+- Lists your attributes, their levels and how each shard is obtained.
+- With 25 unique attributes, an advanced mode shows every attribute, not only the ones you own. Buying cheap shards from the Bazaar is the quickest way to 25.
 
 ## Getting shards
 
-Some shards are hunted with a black hole, others caught with a fishing net. Click an attribute in the menu and hover over
-the lead to see how. You can also fuse two other shards into one, which some shards require and which saves time or money
-on others. Put the shards in your hunting box, go to the fusing machine next to David Hunterborough and click two shards.
+| Method | Notes |
+| --- | --- |
+| Hunting with a Black Hole | Per-shard; the Attribute Menu shows which method applies |
+| Catching with a fishing net | Per-shard |
+| Fusion | Combine two shards at the Fusion Machine. Some shards can only be fused; for others it can be cheaper |
 
-## SkyHanni overlay
+## Third-party tools
 
-SkyHanni's Attribute Menu Overlay shows the cheapest attributes to max and how many you need once advanced mode is on.
-It is the best way to track what to max next.
+- SkyHanni's Attribute Menu overlay lists the cheapest attributes to max and the shard count for each (needs advanced mode).
+- [SkyShards](https://skyshards.com/) plans fusion trees for a target shard, for Ironman or normal profiles. Its prices can lag the Bazaar; check before buying.
 
-## SkyShards
+## Sources
 
-[SkyShards](https://skyshards.com/) works out the most efficient way to get a shard through fusing. Tell it whether you
-are an Ironman, which shard and how many you need, and your stats, then follow the fusion tree. It is also good for
-fusing for money or hunting XP.
-
-**Its prices can be wrong** because of how it gets them. Check the price of what you are buying before you send the
-instabuy.
+- [Attributes](https://hypixelskyblock.minecraft.wiki/w/Attributes) and [David's Cloak](https://hypixelskyblock.minecraft.wiki/w/David%27s_Cloak) on the official wiki.

@@ -2,22 +2,17 @@
 title: Magma Fields Gemstones
 method: [MF_GEMS, MF_RUBY, MF_TOPAZ]
 category: gemstones
-summary: Ruby, Amber, Sapphire, Jade, Amethyst and Topaz veins in the Magma Fields, using the Bal pet for extra Pristine and keeping your Heat near 95.
+summary: Ruby, Amber, Sapphire, Jade, Amethyst and Topaz veins in the Magma Fields, with Bal for extra Pristine and Heat held near 95. Block data from the wiki, setup and HOTM data from SkyProgression.
 authors:
-  - { id: mining-cult, role: Guide }
+  - { id: skyprogression, role: Data page }
 contributors:
-  - { id: notwil, role: Mining Speed Boost HOTM tree picture }
-  - { id: meow, role: Maniac Miner HOTM tree picture }
-source: { name: Mining Cult Discord }
-updated: 2026-10-27
-notices:
-  - status: stale
-    date: 2026-10-06
-    text: "The max drill's note to use Blue Cheese if you do not drill swap predates update 0.27.2. Since then the guide says not to drill swap for Magma Fields gemstones (see How to mine): put Sunny Side on the main drill when it reaches the next tick threshold, otherwise keep Blue Cheese."
-where: The Magma Fields of the Crystal Hollows, in a lobby with steady 19 to 20 TPS, little structure grief and a day count under 10.
+  - { id: hypixel-wiki, role: Block data }
+source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
+updated: 2026-12-07
+where: The Magma Fields of the Crystal Hollows, in a lobby with steady 19–20 TPS, little structure grief and a day count under 10.
 blocks:
-  - "Ruby, Amber, Sapphire, Jade, Amethyst and Topaz veins on a prepared route"
-  - "Bal's Furnace perk gives up to 3 Pristine inside the Magma Fields"
+  - "Ruby: Breaking Power 6, strength 2,500. Amber, Sapphire, Jade, Amethyst: Breaking Power 7, strength 3,000. Topaz: Breaking Power 8, strength 3,500 (wiki)"
+  - "Bal's Furnace perk: up to +3 Pristine inside the Magma Fields"
 rates:
   - { label: Ruby, value: up to 23.5 Flawless per hour }
   - { label: Amber, value: up to 20.1 Flawless per hour }
@@ -25,27 +20,27 @@ rates:
   - { label: Jade, value: up to 20.1 Flawless per hour }
   - { label: Amethyst, value: up to 20.1 Flawless per hour }
   - { label: Topaz, value: up to 16.5 Flawless per hour }
-ratesMeasured: Calculated with max stats and 60% block efficiency using SkyHelper's /gemstone command. Testing yourself gives the most accurate numbers.
+ratesMeasured: Calculated with max stats at 60% block efficiency, not measured by SkyProgression. The SkyProgression engine uses the same figures as its reference.
 hotm:
   - label: Mining Speed Boost, minimum
     hotm: 7
     tokens: 17
     cotm: 7
     powder: { mithril: 4050000, gemstone: 13500000 }
-    note: 3.9m and 12.1m for the perks plus 150k and 1.4m for Core of the Mountain 7. Skips Mining Master and the perks that lead to it.
+    note: About 3.9M and 12.1M for the perks, plus 150k and 1.4M for Core of the Mountain 7. Without Mining Master and the perks leading to it.
   - label: Mining Speed Boost, maximum
     hotm: 10
     tokens: 23
     cotm: 7
     tree: mf-gems-msb
     powder: { mithril: 4050000, gemstone: 15800000, glacite: 4700000 }
-    note: 3.9m, 14.4m and 4.7m for the perks plus Core of the Mountain 7. Levelling Mole and Efficient Miner makes routes easier.
+    note: About 3.9M, 14.4M and 4.7M for the perks, plus Core of the Mountain 7. Mole and Efficient Miner make routes easier.
   - label: Maniac Miner, minimum
     hotm: 7
     tokens: 16
     cotm: 7
     powder: { mithril: 4050000, gemstone: 13500000 }
-    note: Same powder as the Mining Speed Boost minimum; skips Mining Master.
+    note: Same powder as the Mining Speed Boost minimum; without Mining Master.
   - label: Maniac Miner, maximum
     hotm: 10
     tokens: 22
@@ -82,7 +77,7 @@ requirements:
   - { id: belt, tier: max, group: equipment, kind: item, item: JADE_BELT, modifiers: [{ kind: recomb }, { kind: reforge, id: blazing }] }
   - { id: cloak, tier: max, group: equipment, kind: item, item: SAPPHIRE_CLOAK, modifiers: [{ kind: recomb }, { kind: reforge, id: blazing }] }
   - { id: gloves, tier: max, group: equipment, kind: item, item: DWARVEN_HANDWARMERS, modifiers: [{ kind: recomb }, { kind: reforge, id: blazing }] }
-  - { id: amethyst-gauntlet, tier: max, group: equipment, kind: item, item: AMETHYST_GAUNTLET, priority: optional, note: Replaces the Handwarmers when you mine Amethyst. Same upgrades., modifiers: [{ kind: recomb }, { kind: reforge, id: blazing }] }
+  - { id: amethyst-gauntlet, tier: max, group: equipment, kind: item, item: AMETHYST_GAUNTLET, priority: optional, note: Replaces the Handwarmers on Amethyst. Same upgrades., modifiers: [{ kind: recomb }, { kind: reforge, id: blazing }] }
   - { id: titanium-equipment, tier: budget, group: equipment, kind: manual, label: "Titanium Necklace, Cloak and Belt with Dwarven Handwarmers", note: Blazing reforge. }
   - { id: pet, group: pet, kind: pet, pet: { type: BAL, minTier: LEGENDARY, level: 100, item: PET_ITEM_QUICK_CLAW } }
   - id: drill-max
@@ -90,7 +85,7 @@ requirements:
     group: drill
     kind: item
     item: DIVAN_DRILL
-    note: "Use the Blue Cheese omelette instead of Sunny Side if you do not drill swap. (Dated note, 6 Oct 2026: this line predates update 0.27.2, after which the guide says not to drill swap here. Its How to mine rule: Sunny Side on the main drill when it reaches the next tick threshold, Blue Cheese otherwise.)"
+    note: "Sunny Side when the drill reaches the next tick threshold, Blue Cheese otherwise. No drill swapping here since update 0.27.2."
     modifiers:
       - { kind: recomb }
       - { kind: reforge, id: heated }
@@ -109,7 +104,7 @@ requirements:
       - { kind: enchant, id: experience, level: 5 }
       - { kind: enchant, id: fortune, level: 4 }
       - { kind: enchant, id: prismatic, level: 5 }
-  - { id: swap-drill, tier: max, group: drill, kind: manual, label: "Any drill with Flowstate III, a Perfectly-Cut Fuel Tank and a Blue Cheese omelette", priority: optional, note: Only if you drill swap with Maniac Miner. }
+  - { id: swap-drill, tier: max, group: drill, kind: manual, label: "Any drill with Flowstate III, a Perfectly-Cut Fuel Tank and a Blue Cheese omelette", priority: optional, note: For drill swapping with Maniac Miner. }
   - id: drill-budget
     tier: budget
     group: drill
@@ -157,10 +152,10 @@ requirements:
   - { id: glossy-talisman, group: accessories, kind: accessory, item: GLOSSY_MINERAL_TALISMAN }
   - { id: titanium-relic, group: accessories, kind: accessory, item: TITANIUM_RELIC }
   - { id: haste-artifact, group: accessories, kind: accessory, item: HASTE_ARTIFACT }
-  - { id: eight-ball, group: accessories, kind: accessory, item: MAGIC_8_BALL, priority: optional, note: Random and not needed. }
-  - { id: wisp, tier: max, group: tools, kind: item, item: WILL_O_WISP, note: With 10 Mana Disintegrators. Only worth it on routes built around it. }
+  - { id: eight-ball, group: accessories, kind: accessory, item: MAGIC_8_BALL, priority: optional, note: Random bonus; optional. }
+  - { id: wisp, tier: max, group: tools, kind: item, item: WILL_O_WISP, note: With 10 Mana Disintegrators. For routes planned around it. }
   - { id: lantern, tier: budget, group: tools, kind: item, item: GLACITE_LANTERN, note: With 10 Mana Disintegrators. }
-  - { id: abiphone, group: tools, kind: manual, label: Any Abiphone, note: Jotraeline Greatforge refuels your drill; the Alchemist sells Water Bottles to lower Heat. }
+  - { id: abiphone, group: tools, kind: manual, label: Any Abiphone, note: Jotraeline Greatforge refuels the drill; the Alchemist sells Water Bottles for Heat. }
   - { id: filet, group: consumables, kind: consumable, item: FILET_O_FORTUNE }
   - { id: century-cake, group: consumables, kind: manual, label: Century Cake of Hype }
   - { id: mason-jar, group: consumables, kind: manual, label: Celestial Mason Jar }
@@ -183,58 +178,50 @@ requirements:
   - { id: fiesta-fortune, group: attributes, kind: attribute, attribute: fiesta_fortune, priority: optional }
 ---
 
-## How to mine
+## Mining Speed
 
-Find a lobby with steady 19 to 20 TPS, little structure grief and a day count under 10. To see the day count, press
-F3 + F6 and set `day_count` to "Always".
+| Gemstone | Strength | 6 ticks above | 5 ticks above | 4 ticks above |
+| --- | --- | --- | --- | --- |
+| Ruby | 2,500 | 11,538 | 13,636 | 16,667 |
+| Amber, Sapphire, Jade, Amethyst | 3,000 | 13,846 | 16,364 | 20,000 |
+| Topaz | 3,500 | 16,154 | 19,091 | 23,333 |
 
-Load a route and dig to it. At each waypoint, place a Cobblestone, aim at it and throw a Bob-omb. Once every waypoint is
-done, turn off all Heat Resistance sources, stand in lava until you reach about 95 Heat, then turn them back on.
+- Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum.
+- Mining Speed Boost adds +300% at level 3 and +250% at level 2.
+- The SkyProgression engine currently uses 2,300 for Ruby and 3,800 for Topaz; the wiki lists 2,500 and 3,500. Not yet reconciled.
+- A Royal Pendant of Divan is reported to be just enough Mining Speed for 6-tick Ruby.
 
-Stay near 95 Heat the whole time. If it climbs too high, drink a Water Bottle, kill a Yog or jump a few times. Heat
-Resistance comes from Keep It Cool, Blazing equipment, Armor of Divan, the Bal pet, the Yog Membrane attribute and
-mining deployables.
+## Lobby
 
-Mine each vein fully, then Etherwarp to the next. Use your ability as soon as it is ready. Ping gliding helps a lot:
-move to the next block before the last one breaks, to make up for your ping. The ping-offset-miner mod shows when to do
-it.
+- Day count: F3 + F6, set `day_count` to "Always".
 
-### Drill swapping
+## Route prep
 
-Since update 0.27.2, Mining Speed Boost updates your stats while it runs, so drill swapping only works with two Divan's
-Drills. Do not drill swap for Magma Fields gemstones. The ability also ends early if you swap to an item without a Blue
-Cheese omelette in its last 5 seconds.
+- Dig to each waypoint, place Cobblestone, aim at it and throw a Bob-omb.
+- Routes list where to place deployables and where to bridge between waypoints.
 
-### Ruby
+## Heat
 
-Run two 30-minute tests to see whether Maniac Miner or Mining Speed Boost earns more for you. If Maniac Miner wins,
-keep drill swapping with the Maniac Miner tree. If Mining Speed Boost wins, put the Sunny Side omelette on the main
-drill and stop swapping. A Royal Pendant of Divan gives just enough Mining Speed to break Ruby in 6 ticks.
+- Target about 95 Heat: Heat Resistance sources off, stand in lava up to 95, sources back on.
+- Lower Heat: Water Bottle, Yog kill, a few jumps.
+- Heat Resistance sources: Keep It Cool, Blazing equipment, Armor of Divan, Bal, the Yog Membrane attribute, mining deployables.
 
-### Breaking Power 7 gemstones
+## Mining
 
-Use the Sunny Side omelette on the main drill if you reach the 4-tick threshold with a level 2 Mining Speed Boost
-(+250% instead of +300%). Otherwise keep Blue Cheese on the main drill.
+- Each vein mined fully, then Etherwarp to the next; ability on every cooldown.
+- Ping gliding: move to the next block before the current one breaks, to offset ping.
 
-## Routes
+## Omelette and drill swapping
 
-Example routes for each gemstone, in SkyHanni and Coleweight format, are shared in the Mining Cult Discord along with
-more in the route-sharing channel. Each route lists where to place mining deployables and where to bridge between
-waypoints.
+- Since update 0.27.2 Mining Speed Boost recalculates stats while it runs, so swapping works only between two Divan's Drills. Magma Fields gemstones are mined without swapping.
+- Swapping in the last 5 s of the ability to an item without Blue Cheese ends it early.
+- Main drill omelette: Sunny Side when it reaches the 4-tick threshold with Mining Speed Boost II (+250%), Blue Cheese otherwise.
+- Ruby: Maniac Miner (with drill swapping and the Maniac Miner tree) and Mining Speed Boost (Sunny Side, no swapping) are close. Two 30-minute tests show which earns more for a given setup.
 
-| Gemstone | Veins | Deployable waypoints |
-| --- | --- | --- |
-| Ruby | 53 | 1, 29 |
-| Amber | 48 | 1, 11, 21, 33, 43 |
-| Sapphire | 39 | 1, 16, 25, 37 |
-| Jade | 35 | 1, 9, 16, 25, 35 |
-| Amethyst | 38 | 1, 11, 21, 36 |
-| Topaz | 27 | 1 |
+## Mods often used
 
-## Useful mods
+- SkyHanni (routes), Waypointer (routes), SkyblockCollectionTracker (rates, ability timer, stats), ping-offset-miner (ping gliding, efficiency), NoFrills (drill fuel fix).
 
-- SkyHanni for quality of life (and routes).
-- Waypointer for routes.
-- SkyblockCollectionTracker for rates, the ability timer and a stat overlay.
-- ping-offset-miner for ping gliding and an efficiency display.
-- NoFrills for quality of life and a drill fuel fix.
+## Sources
+
+- [Block Strength](https://hypixelskyblock.minecraft.wiki/w/Block_Strength), [Breaking Power](https://hypixelskyblock.minecraft.wiki/w/Breaking_Power), [Heat](https://hypixelskyblock.minecraft.wiki/w/Heat) and [Bal](https://hypixelskyblock.minecraft.wiki/w/Bal_Pet) on the official wiki.

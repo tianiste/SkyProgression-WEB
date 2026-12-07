@@ -7,8 +7,6 @@ authors:
   - { id: skyprogression, role: Data page }
 contributors:
   - { id: hypixel-wiki, role: Block data }
-  - { id: the-ultimate-non, role: HOTM tree picture }
-  - { id: koenigboohoo, role: HOTM tree guide }
 source: { name: SkyProgression engine and the official Hypixel SkyBlock Wiki }
 updated: 2026-12-07
 where: Crystal Hollows (the engine's default zone for Coal). The wiki also lists Coal Ore in the Coal Mine, Gold Mine, Gunpowder Mines and Dwarven Mines.
@@ -25,7 +23,7 @@ rates:
     note: Mining Speed above 9,001, Fortune + Ore Fortune about 2,700, Spread 400, 82.5% efficiency.
 ratesMeasured: Estimates from the SkyProgression rate model, not a measured session. Coal only; Hard Stone is not counted.
 hotm:
-  - label: HOTM tree guide
+  - label: HOTM tree
     hotm: 7
     tokens: 17
     tree: coal

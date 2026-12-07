@@ -2,17 +2,11 @@ title: Shafting 4, Breaking Power 7 gems, Pickobulus and Mining Speed Boost
 method: Gemstone Shafting
 status: published
 order: 15
-author:
-  id: notwil
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 hotm: 10
 tokens: 25
 powder: { mithril: 3900000, gemstone: 13000000, glacite: 19700000 }
 ability: pickobulus
-note: "Posted as \"BP7 Gem MSB/Picko\": two Pickobulus Glacite, one Mining Speed Boost Peridot. Both abilities are unlocked; Pickobulus is selected."
+note: "Two Pickobulus Glacite, one Mining Speed Boost Peridot. Both abilities are unlocked; Pickobulus is selected."
 perks:
   mining_speed: max
   mining_speed_boost: 1

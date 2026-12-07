@@ -2,17 +2,11 @@ title: Obsidian
 method: Obsidian
 status: published
 order: 11
-author:
-  id: the-ultimate-non
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 hotm: 7
 tokens: 15
 powder: { mithril: 8600000, gemstone: 9600000 }
 ability: mining_speed_boost
-note: The HOTM tree guide lists HOTM 7 and 15 tokens.
+note: HOTM 7 and 15 tokens.
 perks:
   mining_speed: max
   precision_mining: max

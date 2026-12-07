@@ -2,18 +2,12 @@ title: Glacite Tunnels commissions, money
 method: Glacite Tunnels Commissions
 status: published
 order: 30
-author:
-  id: notwil
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 group: Commissions and Scatha
 hotm: 10
 tokens: 24
 powder: { mithril: 8600000, gemstone: 18700000, glacite: 19600000 }
 ability: pickobulus
-note: "Posted as \"GT comm $\". Minimum skips Mole."
+note: "Minimum skips Mole."
 perks:
   mining_speed: max
   mining_speed_boost: 1

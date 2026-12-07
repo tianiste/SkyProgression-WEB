@@ -2,17 +2,11 @@ title: Magma Fields Gemstones, Mining Speed Boost
 method: Magma Fields Gemstones
 status: published
 order: 2
-author:
-  id: notwil
-  role: HOTM tree picture
-collector:
-  id: koenigboohoo
-  role: HOTM tree guide
 hotm: 10
 tokens: 21
 powder: { mithril: 3900000, gemstone: 14400000, glacite: 4700000 }
 ability: mining_speed_boost
-note: "Posted as \"MF gems\". Also the Fairy Grotto tree. Add Front Loaded if you have the tokens."
+note: "Also used for Fairy Grotto. Front Loaded is optional when tokens allow."
 perks:
   mining_speed: max
   precision_mining: 1

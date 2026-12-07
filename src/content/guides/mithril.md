@@ -6,8 +6,6 @@ authors:
   - { id: skyprogression, role: Data page }
 contributors:
   - { id: hypixel-wiki, role: Block data }
-  - { id: the-ultimate-non, role: HOTM tree picture }
-  - { id: koenigboohoo, role: HOTM tree guide }
 source: { name: SkyProgression engine and the official Hypixel SkyBlock Wiki }
 updated: 2026-12-07
 where: Dwarven Mines, Crystal Hollows and Glacite Tunnels (wiki). In the Dwarven Mines and Glacite Tunnels, Mithril has a 2% chance to turn into Titanium (up to 7% with Titanium Insanium).
@@ -20,7 +18,7 @@ blocks:
   - "Drops 1, 2 or 5 Mithril (and the same Mithril Powder) per block, more for the stronger variants"
 ratesMeasured: No rate model for Mithril in the SkyProgression engine, so no rate here.
 hotm:
-  - label: HOTM tree guide
+  - label: HOTM tree
     hotm: 9
     tokens: 21
     tree: mithril
