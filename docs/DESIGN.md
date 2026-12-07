@@ -94,6 +94,11 @@ read as parent and child. Each is a real link, so a skill can be shared and work
   Highest value per row ▲ in green, delta chips (green +, red −) against the baseline, set bonus as one small card per
   ability, then gem slots, stars, how to get, sources; footer legend, "base stats" note and Swap columns.
   The symbols come from a 11 KB Noto subset (`public/fonts/stat-symbols-*.woff`) loaded only for those glyphs.
+  Payload: the island's props are only a packed index (names, uses, icons, piece names for search, and the cited
+  advice), as tab-separated rows in one string; stats, set bonuses and the other compared facts are `/gear/sets.json`
+  (`src/pages/gear/sets.json.ts`), fetched once a set is picked, with "Loading stats…" and a retry in the dialog.
+  The grid's tiles use one `.gr-tile` class (the outline toggle's utilities, applied in `gear-ui.css`). See
+  `src/gear/split.ts`.
 - **Icons carry meaning, text stays.** Item icons (FurfSky Reborn first, then Hypixel's own art, Minecraft blocks, then our pixel glyphs) sit
   next to their names, at whole-number scales. Stat symbols use the Hypixel stat colours. Bestiary mobs show the head of
   Hypixel's Bestiary menu (its face, pixel art) in a slot, from one sprite sheet; a mob with no head gets the empty slot.

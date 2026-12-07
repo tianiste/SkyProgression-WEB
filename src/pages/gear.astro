@@ -2,18 +2,21 @@
 import Base from "../layouts/Base.astro";
 import ArmorSets from "../components/gear-ui/ArmorSets";
 import { gearIcons, loadGear } from "../gear/load";
+import { gearIndex, packIndex } from "../gear/split";
 import "../styles/gear-ui.css";
 import "../styles/gear.css";
 
-const data = loadGear();
-const icons = gearIcons(data);
+// Only a packed index goes into the island's props (src/gear/split.ts); stats and set bonuses are /gear/sets.json,
+// fetched once a set is picked.
+const index = gearIndex(loadGear());
+const packed = packIndex(index, gearIcons(index));
 ---
 
 <Base title="Armor sets" description="Every Hypixel SkyBlock armor set: compare stats and set bonuses side by side, and see what to apply for dungeons, slayer, mining, farming, fishing or foraging.">
   <h1>Armor sets</h1>
   <p class="lead">Pick 2 to 4 sets to compare.</p>
   <div class="seam" aria-hidden="true"></div>
-  <ArmorSets client:idle data={data} icons={icons} />
+  <ArmorSets client:idle index={packed} />
   <p class="muted small gr-credit">
     Data: Hypixel, the <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO">NEU repo</a> (MIT), the
     <a href="https://hypixelskyblock.minecraft.wiki/">SkyBlock wiki</a> (CC BY-NC-SA). Textures: FurfSky Reborn.
