@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Sea creature and item data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Magma Fields, the part of the Crystal Hollows at or below Y 64. Any lava there, with a lava rod (wiki Magma Fields, Lava Blaze).
 blocks:
   - "Sea creatures: Lava Blaze (Fishing 20) and Lava Pigman (Fishing 22), both Epic, weight 36 each, so 50% / 50%"
@@ -39,7 +39,7 @@ requirements: []
 | Rod | Rarity | Fishing level | Fishing Speed | Sea Creature Chance | Trophy Chance |
 | --- | --- | --- | --- | --- | --- |
 | Starter Lava Rod | Uncommon | 10 | 10 | none | 5 |
-| Topaz Rod | Rare | 19 | 40 (Fishing Speed page: 50) | 10 | none |
+| Topaz Rod | Rare | 19 | 40 | 10 | none |
 | Magma Rod | Rare | 27 | 40 | 10 | 15 |
 | Inferno Rod | Epic | 30 | 50 | 15 | 20 |
 | Hellfire Rod | Legendary | 35 | 60 | 20 | 25 |
@@ -63,7 +63,7 @@ requirements: []
 | Magmatic Ruler | Stridersurfer | +30% damage against Magmatic mobs |
 | Infernal Ruler | Flare | +30% damage against Infernal mobs |
 | Dominance | Thorn | +15% damage at full health |
-| Blazing Fortune | Lava Flame | Magic Find on Magmatic mobs (+5 in our Magic Find data; the attribute list says +10) |
+| Blazing Fortune | Lava Flame | +5 Magic Find on Magmatic mobs (+10 before 0.27.3) |
 | Magic Find | Cinderbat | +5 Magic Find |
 
 ## Sources

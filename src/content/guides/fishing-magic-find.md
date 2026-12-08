@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Magic Find data }
 source: { name: SkyProgression Magic Find data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Magic Find raises drop chances when you kill a mob, sea creatures included. The wiki doesn't say it affects treasure or Trophy Fish.
 blocks:
   - "Cap: 500 (900 before 17 Nov 2026). Past 100% a drop works like Fortune"
@@ -25,7 +25,7 @@ requirements: []
 | Magma Lord Helmet | 2.5 | Takes the helmet slot |
 | Lava Flame Shard 10 (Blazing Fortune) | 5 | Magmatic mobs; 48 shards |
 | Odger's Diamond Tooth | 4 | Magmatic mobs; Bronze 1, Silver 2, Gold 3 |
-| Bobbin' Time V | 5 | +1 per bobber nearby, max 5 |
+| Bobbin' Time V | 5 | On armor. +1 per bobber within 30 blocks, max 5; sea creatures only |
 
 ## Sharks (Fishing Festival)
 
@@ -34,7 +34,7 @@ requirements: []
 | Shark Tooth Heirloom | 5 | Shark Tooth line, +1 to +5 |
 | Megalodon pet | up to 10 | Blood Scent; level × 0.1, active pet only |
 | Denture Collector | 3 | Carnival tickets |
-| Bobbin' Time V | 5 | +1 per bobber nearby, max 5 |
+| Bobbin' Time V | 5 | On armor. +1 per bobber within 30 blocks, max 5; sea creatures only |
 
 ## Other sea creatures
 

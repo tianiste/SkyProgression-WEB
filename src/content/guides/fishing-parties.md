@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Loot Share and sea creature data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Any public island where you fish with other players. Loot Share doesn't work on the Private Island or in Dungeons.
 blocks:
   - "Loot Share: deal at least 1% damage (10% on a Slayer boss), be within 30 blocks when the mob dies, and be in the top 5 damagers"
@@ -43,15 +43,14 @@ A party of six fills the server cap of 60 when each player has 10 out. When the 
 
 ## Weapons for spreading damage
 
-Any item that hits many mobs at once helps everyone in the party reach 1% on every Sea Creature. Common choices:
+Any item that hits many mobs at once helps everyone in the party reach 1% on every Sea Creature. Ability data from the wiki:
 
-| Item | Use |
-| --- | --- |
-| Spirit Sceptre | Many mobs at once |
-| Frozen Scythe | One mob |
-| Dreadlord Sword | High-health mobs such as Flaming Worms |
-| Yeti Sword | Groups of mobs |
-| Hyperion, Flaming Flay | Main killing weapons |
+| Item | Ability | Area |
+| --- | --- | --- |
+| Spirit Sceptre | Guided Bat: 2,000 base damage, 200 Mana | Explodes in a 6-block radius |
+| Dreadlord Sword | Dreadlord: 500 base damage, 40 Mana, no cooldown | Explodes in a 3-block radius |
+| Yeti Sword | Terrain Toss: up to 15,000 base damage, 250 Mana, 1 s cooldown | Explodes on impact; less damage away from the center |
+| Frozen Scythe | Ice Bolt: 1,000 base damage and 5 s slow, 50 Mana | One bolt, mobs it hits |
 
 ## Frozen Blaze Armor
 
@@ -65,4 +64,4 @@ Since it hits every nearby mob, a party in full Frozen Blaze shares drops withou
 
 ## Sources
 
-- [Loot Sharing](https://hypixelskyblock.minecraft.wiki/w/Loot_Share), [Sea Creatures](https://hypixelskyblock.minecraft.wiki/w/Sea_Creature) and [Frozen Blaze Armor](https://hypixelskyblock.minecraft.wiki/w/Frozen_Blaze_Armor) on the official wiki.
+- [Loot Sharing](https://hypixelskyblock.minecraft.wiki/w/Loot_Share), [Sea Creatures](https://hypixelskyblock.minecraft.wiki/w/Sea_Creature) and [Frozen Blaze Armor](https://hypixelskyblock.minecraft.wiki/w/Frozen_Blaze_Armor), [Spirit Sceptre](https://hypixelskyblock.minecraft.wiki/w/Spirit_Sceptre), [Dreadlord Sword](https://hypixelskyblock.minecraft.wiki/w/Dreadlord_Sword), [Yeti Sword](https://hypixelskyblock.minecraft.wiki/w/Yeti_Sword) and [Frozen Scythe](https://hypixelskyblock.minecraft.wiki/w/Frozen_Scythe) on the official wiki.

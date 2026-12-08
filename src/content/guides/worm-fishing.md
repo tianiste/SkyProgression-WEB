@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Sea creature and item data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Any lava source in the Precursor Remnants of the Crystal Hollows, above Y 64.
 blocks:
   - "Flaming Worm: Rare, Fishing 19, weight 180; the only sea creature in this lava, so every sea creature catch is one"
@@ -66,7 +66,7 @@ Gemstone Chambers unlock slots on Armor of Divan and the Pendant of Divan. 20 fi
 | Who gets drops | You | Killer plus the top 5 damagers |
 
 - In a party, everyone deals at least 1% to every worm before the killer kills them all. With 100,000 Health, that is 1,000 damage each.
-- A Totem of Corruption makes catches nearby Corrupted, which can drop Obfuscated Trophy Fish. A Trophy Fishing Sack stores them.
+- A Totem of Corruption lasts 5 minutes and buffs only the player who placed it, within 30 blocks: their Sea Creatures are Corrupted and can drop Obfuscated 1 Trophy Fish. Each player needs their own. A Trophy Fishing Sack stores them.
 
 ## Stats that apply
 
@@ -76,5 +76,5 @@ Gemstone Chambers unlock slots on Armor of Divan and the Pendant of Divan. 20 fi
 
 ## Sources
 
-- [Flaming Worm](https://hypixelskyblock.minecraft.wiki/w/Flaming_Worm), [Worm Membrane](https://hypixelskyblock.minecraft.wiki/w/Worm_Membrane) and [Gemstone Chamber](https://hypixelskyblock.minecraft.wiki/w/Gemstone_Chamber) on the official wiki.
+- [Flaming Worm](https://hypixelskyblock.minecraft.wiki/w/Flaming_Worm), [Worm Membrane](https://hypixelskyblock.minecraft.wiki/w/Worm_Membrane) and [Gemstone Chamber](https://hypixelskyblock.minecraft.wiki/w/Gemstone_Chamber) and [Totem of Corruption](https://hypixelskyblock.minecraft.wiki/w/Totem_of_Corruption) on the official wiki.
 - Lava rods and attributes: [Stridersurfer Fishing](/guides/stridersurfer-fishing/) and the [attribute list](/reference/attributes/) on this site.
