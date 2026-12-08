@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression engine and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Crimson Isle (wiki).
 blocks:
   - "Netherrack: Breaking Power 1"
@@ -17,9 +17,9 @@ ratesMeasured: No rate model for Netherrack in the SkyProgression engine, so no 
 hotm:
   - label: HOTM tree
     hotm: 7
-    tokens: 14
+    tokens: 11
     tree: blocks
-    powder: { mithril: 5500000, gemstone: 4700000 }
+    powder: { mithril: 6800000, gemstone: 4700000 }
 requirements: []
 ---
 

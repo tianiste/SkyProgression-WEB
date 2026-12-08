@@ -8,7 +8,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: "Crimson Isle. Will-o'-wisp spots: -164.5 146 -901.5 (Mycelium), -695.5 124 -961.5 (Red Sand)."
 blocks:
   - "Mycelium and Red Sand: strength 0.5, no Breaking Power listed; instamined at any normal Mining Speed"
@@ -20,8 +20,9 @@ ratesMeasured: Player-reported figures, not measured by SkyProgression.
 hotm:
   - label: HOTM tree (shared block tree)
     hotm: 7
+    tokens: 11
     tree: blocks
-    powder: { mithril: 6759480, gemstone: 4600500 }
+    powder: { mithril: 6800000, gemstone: 4700000 }
 requirements:
   - id: armor
     group: armor

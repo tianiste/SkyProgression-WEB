@@ -24,7 +24,7 @@ const trees = defineCollection({
     /** Heading on the other-trees page, for trees whose method has no guide here. */
     group: z.string().optional(),
     hotm: z.number().int().min(1).max(10).optional(),
-    /** The HOTM tree guide's token count and maximum powder for the perks (rounded up as the guide gives them). */
+    /** Tokens: every unlocked node, the selected ability included. Powder: the perks at the drawn levels, from the wiki LevelCost formulas, rounded up to 0.1M; Core of the Mountain not included. */
     tokens: z.number().int().min(1).optional(),
     powder: z.object({ mithril: z.number().int().optional(), gemstone: z.number().int().optional(), glacite: z.number().int().optional() }).optional(),
     ability: z.enum(["mining_speed_boost", "maniac_miner", "pickobulus", "anomalous_desire", "gemstone_infusion", "sheer_force"]).optional(),

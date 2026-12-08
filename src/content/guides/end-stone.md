@@ -8,7 +8,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: The End, on a flat End Stone area.
 blocks:
   - "End Stone: Breaking Power 1, strength 30, instamine above 900 Mining Speed"
@@ -18,11 +18,11 @@ ratesMeasured: Player-reported range, not measured by SkyProgression. Coins per 
 hotm:
   - label: HOTM tree (shared block tree)
     hotm: 7
-    tokens: 14
+    tokens: 11
     cotm: 2
     tree: blocks
-    powder: { mithril: 6850000, gemstone: 6700000 }
-    note: About 6.8M Mithril and 6.7M Gemstone for the perks, plus 50k Mithril for Core of the Mountain 2.
+    powder: { mithril: 6850000, gemstone: 4700000 }
+    note: About 6.8M Mithril and 4.7M Gemstone for the perks, plus 50k Mithril for Core of the Mountain 2.
 requirements:
   - { id: armor-max, tier: max, group: armor, kind: item, item: GLOSSY_MINERAL_CHESTPLATE, label: 4/4 Glossy Mineral, modifiers: [{ kind: recomb }, { kind: reforge, id: jaded }] }
   - { id: armor-budget, tier: budget, group: armor, kind: item, item: MINERAL_CHESTPLATE, label: 4/4 Mineral, modifiers: [{ kind: reforge, id: jaded }] }

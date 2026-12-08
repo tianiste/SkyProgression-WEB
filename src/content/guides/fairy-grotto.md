@@ -8,7 +8,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: A Fairy Grotto in the Jungle of the Crystal Hollows, found or bought. Mansion and Palace layouts have the most Jasper; grottos inside the Magma Fields yield more.
 blocks:
   - "Jasper: Breaking Power 9, strength 4,000 (wiki)"
@@ -25,8 +25,8 @@ hotm:
     tokens: 23
     cotm: 7
     tree: mf-gems-msb
-    powder: { mithril: 4050000, gemstone: 15800000, glacite: 4700000 }
-    note: About 3.9M, 14.4M and 4.7M for the perks, plus 150k and 1.4M for Core of the Mountain 7. Mole and Efficient Miner make routes easier.
+    powder: { mithril: 4050000, gemstone: 15800000, glacite: 4800000 }
+    note: About 3.9M, 14.4M and 4.8M for the perks, plus 150k and 1.4M for Core of the Mountain 7. Mole and Efficient Miner make routes easier.
 requirements:
   - id: armor-max
     tier: max
@@ -146,7 +146,7 @@ requirements:
 | Amber, Jade, Sapphire, Amethyst | 3,000 | 20,000 | 5,714 |
 
 - Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum.
-- The SkyProgression engine currently uses 4,800 for Jasper (4 ticks above 32,000); the wiki lists 4,000. Not yet reconciled.
+- Jasper went from 4,800 to 4,000 strength on 3 November 2026 (wiki Block Strength history).
 
 ## Grotto prep
 

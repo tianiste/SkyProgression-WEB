@@ -8,7 +8,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Glacite Tunnels routes (Umber, Tungsten or both), plus Umber and Tungsten Mineshafts when they spawn.
 blocks:
   - "Umber and Tungsten blocks: Breaking Power 9, strength 5,600"
@@ -31,10 +31,11 @@ hotm:
     note: About 8.6M Mithril, 7.4M Gemstone and 10.2M Glacite for the perks, plus 150k, 1.4M and 3M for Core of the Mountain 10. Without Blockhead, No Stone Unturned, Gifts from the Departed and Warm Heart.
   - label: Maximum
     hotm: 10
+    tokens: 25
     cotm: 10
     tree: dwarven-metals-msb
-    powder: { mithril: 8750000, gemstone: 9700000, glacite: 17900000 }
-    note: About 8.6M, 8.3M and 14.9M for the perks, plus Core of the Mountain 10.
+    powder: { mithril: 8750000, gemstone: 9700000, glacite: 20300000 }
+    note: About 8.6M, 8.3M and 17.3M for the perks, plus 150k, 1.4M and 3M for Core of the Mountain 10.
 requirements:
   - id: drill-max
     tier: max

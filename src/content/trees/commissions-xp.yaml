@@ -4,8 +4,8 @@ status: published
 order: 31
 group: Commissions and Scatha
 hotm: 10
-tokens: 24
-powder: { mithril: 8600000, gemstone: 20000000, glacite: 16200000 }
+tokens: 25
+powder: { mithril: 8700000, gemstone: 20000000, glacite: 16200000 }
 ability: pickobulus
 note: "For XP, or XP and money. Minimum skips Mole and Dead Man's Chest."
 perks:

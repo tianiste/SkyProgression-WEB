@@ -5,7 +5,7 @@ order: 27
 group: Powder mining
 hotm: 10
 tokens: 21
-powder: { mithril: 6500000, gemstone: 7400000, glacite: 8500000 }
+powder: { mithril: 9000000, gemstone: 14100000, glacite: 8500000 }
 ability: pickobulus
 note: "Mithril spawning for Vanguard corpses. Minimum HOTM 7, 15 tokens; skips Strong Arm, Surveyor, Dead Man's Chest and Vanguard Seeker."
 perks:
