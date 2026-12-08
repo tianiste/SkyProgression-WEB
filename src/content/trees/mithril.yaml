@@ -4,7 +4,7 @@ status: published
 order: 10
 hotm: 9
 tokens: 21
-powder: { mithril: 11100000, gemstone: 7400000, glacite: 2200000 }
+powder: { mithril: 11100000, gemstone: 8700000, glacite: 2200000 }
 ability: maniac_miner
 note: HOTM 9, 21 tokens and Core of the Mountain 7.
 perks:

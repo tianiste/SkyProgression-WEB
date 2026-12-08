@@ -3,8 +3,8 @@ method: Gold
 status: published
 order: 1
 hotm: 9
-tokens: 20
-powder: { mithril: 8600000, gemstone: 11000000, glacite: 1300000 }
+tokens: 21
+powder: { mithril: 8600000, gemstone: 15600000, glacite: 1300000 }
 ability: mining_speed_boost
 note: "Front Loaded not taken."
 perks:

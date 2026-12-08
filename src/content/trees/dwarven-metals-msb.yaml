@@ -4,7 +4,7 @@ status: published
 order: 4
 hotm: 10
 tokens: 25
-powder: { mithril: 8600000, gemstone: 8300000, glacite: 14900000 }
+powder: { mithril: 8600000, gemstone: 8300000, glacite: 17300000 }
 ability: mining_speed_boost
 note: "For Umber and Tungsten, and Shafting tree 5. Core of the Mountain 10 for the tokens."
 perks:

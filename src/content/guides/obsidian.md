@@ -8,7 +8,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: An Obsidian waypoint route (SkyHanni waypoints), mined floor then wall, clockwise.
 blocks:
   - "Obsidian: Breaking Power 4, strength 500"
@@ -19,8 +19,9 @@ ratesMeasured: Player-reported figure with high Magical Power, not measured by S
 hotm:
   - label: HOTM tree
     hotm: 10
+    tokens: 15
     tree: obsidian
-    powder: { mithril: 8517747, gemstone: 9550915 }
+    powder: { mithril: 8600000, gemstone: 9600000 }
     note: 8,283,870 Gemstone without Seasoned Mineman. The tree maxes the Mining Speed and Block Fortune perks; Seasoned Mineman matters only with a pet on EXP share.
 requirements:
   - id: armor

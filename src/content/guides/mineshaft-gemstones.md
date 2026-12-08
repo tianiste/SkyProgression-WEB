@@ -8,7 +8,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 notices:
   - status: stale
     date: 2026-10-28
@@ -38,35 +38,35 @@ hotm:
     tokens: 25
     cotm: 10
     tree: shafting-mineshaft
-    powder: { mithril: 8600000, gemstone: 18800000, glacite: 17400000 }
+    powder: { mithril: 8750000, gemstone: 20200000, glacite: 20400000 }
     note: For mining out a Gemstone Mineshaft and killing Littlefoots. Minimum 10.7M Glacite (without No Stone Unturned and Steady Hand), plus 150k, 1.4M and 3M for Core of the Mountain 10.
   - label: "Shafting 2: Breaking Power 7 gems, Pickobulus Glacite"
     hotm: 10
     tokens: 25
     cotm: 10
     tree: shafting-bp7-picko
-    powder: { mithril: 3900000, gemstone: 13000000, glacite: 22200000 }
+    powder: { mithril: 4050000, gemstone: 14400000, glacite: 25200000 }
     note: Spawning tree; corpses are looted with it. Minimum 12.1M Gemstone and 14.3M Glacite (without Blockhead, Crystalline, Vanguard Seeker), plus 150k, 1.4M and 3M for Core of the Mountain 10. Mineshaft Mayhem stays active in a shaft after a tree swap.
   - label: "Shafting 3: Breaking Power 7 gems, Mining Speed Boost Peridot"
     hotm: 10
     tokens: 25
     cotm: 10
     tree: shafting-bp7-msb
-    powder: { mithril: 3900000, gemstone: 13000000, glacite: 22200000 }
+    powder: { mithril: 4050000, gemstone: 14400000, glacite: 25200000 }
     note: Spawning tree. Same minimum and omissions as Shafting 2, plus Core of the Mountain 10.
   - label: "Shafting 4: Breaking Power 7 gems, two Pickobulus Glacite and one Mining Speed Boost Peridot"
     hotm: 10
     tokens: 25
     cotm: 10
     tree: shafting-bp7-picko-msb
-    powder: { mithril: 3900000, gemstone: 13000000, glacite: 19700000 }
+    powder: { mithril: 4050000, gemstone: 14400000, glacite: 22700000 }
     note: Spawning tree. Minimum 12.1M Gemstone and 11.8M Glacite (without Blockhead, Crystalline, Vanguard Seeker), plus Core of the Mountain 10.
   - label: "Shafting 5: Dwarven Metals, Mining Speed Boost"
     hotm: 10
     tokens: 25
     cotm: 10
     tree: dwarven-metals-msb
-    powder: { mithril: 8600000, gemstone: 8300000, glacite: 17300000 }
+    powder: { mithril: 8750000, gemstone: 9700000, glacite: 20300000 }
     note: Spawning tree, same as Dwarven Metals. Minimum 7.4M Gemstone and 10.2M Glacite (without Blockhead, No Stone Unturned, Gifts from the Departed, Warm Heart), plus Core of the Mountain 10.
 requirements:
   - id: armor

@@ -8,7 +8,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: The Magma Fields of the Crystal Hollows, in a lobby with steady 19–20 TPS, little structure grief and a day count under 10.
 blocks:
   - "Ruby: Breaking Power 6, strength 2,500. Amber, Sapphire, Jade, Amethyst: Breaking Power 7, strength 3,000. Topaz: Breaking Power 8, strength 3,500 (wiki)"
@@ -33,8 +33,8 @@ hotm:
     tokens: 23
     cotm: 7
     tree: mf-gems-msb
-    powder: { mithril: 4050000, gemstone: 15800000, glacite: 4700000 }
-    note: About 3.9M, 14.4M and 4.7M for the perks, plus Core of the Mountain 7. Mole and Efficient Miner make routes easier.
+    powder: { mithril: 4050000, gemstone: 15800000, glacite: 4800000 }
+    note: About 3.9M, 14.4M and 4.8M for the perks, plus Core of the Mountain 7. Mole and Efficient Miner make routes easier.
   - label: Maniac Miner, minimum
     hotm: 7
     tokens: 16
@@ -46,7 +46,7 @@ hotm:
     tokens: 22
     cotm: 7
     tree: mf-gems-maniac
-    powder: { mithril: 4050000, gemstone: 15800000, glacite: 4700000 }
+    powder: { mithril: 4050000, gemstone: 15800000, glacite: 4800000 }
 requirements:
   - id: armor-max
     tier: max
@@ -188,7 +188,7 @@ requirements:
 
 - Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum.
 - Mining Speed Boost adds +300% at level 3 and +250% at level 2.
-- The SkyProgression engine currently uses 2,300 for Ruby and 3,800 for Topaz; the wiki lists 2,500 and 3,500. Not yet reconciled.
+- Ruby went from 2,300 to 2,500 strength and Topaz from 3,800 to 3,500 on 3 November 2026 (wiki Block Strength history).
 - A Royal Pendant of Divan is reported to be just enough Mining Speed for 6-tick Ruby.
 
 ## Lobby

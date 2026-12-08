@@ -3,6 +3,8 @@ method: Magma Fields Gemstones
 status: published
 order: 3
 hotm: 10
+tokens: 22
+powder: { mithril: 3900000, gemstone: 14400000, glacite: 4800000 }
 ability: maniac_miner
 perks:
   mining_speed: max

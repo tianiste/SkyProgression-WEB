@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block and pet data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Pure Diamond veins in the Dwarven Mines, linked by Etherwarp.
 blocks:
   - "Pure Diamond: Breaking Power 3, strength 600"
@@ -27,8 +27,8 @@ hotm:
     tokens: 15
     cotm: 2
     tree: ores
-    powder: { mithril: 8600000, gemstone: 7400000 }
-    note: Same tree as Ores. Minimum 8.6M Mithril, 3.7M Gemstone and 12 tokens (without Speedy Mineman), plus 50k for Core of the Mountain 2.
+    powder: { mithril: 8650000, gemstone: 8300000 }
+    note: Same tree as Ores. Without Speedy Mineman it needs 8.6M Mithril, 4.7M Gemstone and 14 tokens, plus 50k for Core of the Mountain 2.
 requirements:
   - id: drill-budget
     tier: budget

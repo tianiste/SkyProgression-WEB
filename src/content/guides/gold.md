@@ -8,13 +8,13 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Mines of Divan in the Mithril Deposits of the Crystal Hollows (located with a Wishing Compass).
 blocks:
   - "Pure Gold: Breaking Power 3, strength 600; 5–7 Gold per block before Fortune (wiki)"
   - "4 ticks above 4,000 Mining Speed; instamine above 36,000 (60 × strength)"
   - "Gold blocks at your own height; the pillars are skipped"
-  - "Instamine needs 36,001. Goblin adds 250 and Strong Arm 505 (a known bug), so the rest of the setup needs 35,246 during Mining Speed Boost, 8,812 before its +300%"
+  - "Instamine needs 36,001. A level 100 Goblin adds 250 (Grunt Work, on Ores) and maxed Strong Arm 500 (its hidden Pure Ore buff, capped at 500 even with the omelette), so the rest of the setup needs 35,251 during Mining Speed Boost, 8,813 before its +300%"
 rates: []
 ratesMeasured: No rate figure yet. The SkyProgression engine models Gold at 6 Gold per block before Fortune.
 hotm:
@@ -23,15 +23,15 @@ hotm:
     tokens: 17
     cotm: 5
     tree: gold-maniac-miner
-    powder: { mithril: 8750000, gemstone: 11500000 }
-    note: About 8.6M Mithril and 11M Gemstone for the perks, plus 150k and 500k for Core of the Mountain 5.
+    powder: { mithril: 8750000, gemstone: 12400000 }
+    note: About 8.6M Mithril and 11.9M Gemstone for the perks, plus 150k and 500k for Core of the Mountain 5.
   - label: Mining Speed Boost
     hotm: 9
-    tokens: 20
+    tokens: 21
     cotm: 5
     tree: gold-msb
-    powder: { mithril: 8750000, gemstone: 11500000, glacite: 1300000 }
-    note: About 8.6M, 11M and 1.3M for the perks, plus Core of the Mountain 5.
+    powder: { mithril: 8750000, gemstone: 16100000, glacite: 1300000 }
+    note: About 8.6M, 15.6M and 1.3M for the perks, plus 150k and 500k for Core of the Mountain 5.
 requirements:
   - id: drill-max
     tier: max

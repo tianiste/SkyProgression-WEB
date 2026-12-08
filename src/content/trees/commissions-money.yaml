@@ -4,8 +4,8 @@ status: published
 order: 30
 group: Commissions and Scatha
 hotm: 10
-tokens: 24
-powder: { mithril: 8600000, gemstone: 18700000, glacite: 19600000 }
+tokens: 25
+powder: { mithril: 8600000, gemstone: 18800000, glacite: 19600000 }
 ability: pickobulus
 note: "Minimum skips Mole."
 perks:

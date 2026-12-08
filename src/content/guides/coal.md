@@ -8,11 +8,11 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression engine and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Crystal Hollows (the engine's default zone for Coal). The wiki also lists Coal Ore in the Coal Mine, Gold Mine, Gunpowder Mines and Dwarven Mines.
 blocks:
   - "Coal Ore: Breaking Power 1, strength 30"
-  - "Drop: 1 Coal, 4–6 in the Crystal Hollows (wiki Ores)"
+  - "Drop: 1 Coal; the wiki lists 4–6 in the Crystal Hollows, marked as needing confirmation"
   - "Hard Stone around it: Breaking Power 4, strength 50"
 rates:
   - label: Test profile
@@ -27,7 +27,7 @@ hotm:
     hotm: 7
     tokens: 17
     tree: coal
-    powder: { mithril: 8600000, gemstone: 16200000 }
+    powder: { mithril: 8600000, gemstone: 19400000 }
 requirements: []
 ---
 
@@ -53,7 +53,7 @@ requirements: []
 
 - Efficiency 82.5%: the share of time spent breaking blocks. Lobby hops, travel and aiming are inside it.
 - 8% of blocks mined in the air (from the Mining Cat Coal page; a route estimate).
-- 1 Coal per block before Fortune. The wiki lists 4–6 in the Crystal Hollows; that is not yet reconciled with the model, so read the numbers as a comparison between setups.
+- 1 Coal per block before Fortune. The wiki lists 4–6 in the Crystal Hollows but flags that figure as needing confirmation, so the model keeps 1. Read the numbers as a comparison between setups.
 - On the test profile, reaching 9,001 Mining Speed adds about 20%.
 
 ## Sources
