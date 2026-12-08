@@ -124,11 +124,11 @@ export const SOURCES: Source[] = [
   { id: "magma4", act: "lava", name: "Magma Lord 4/5", mf: 7.5, cost: null, note: "Chest, legs, boots, necklace." },
   { id: "magma5", act: "lava", need: "magma4", name: "Magma Lord Helmet", mf: 2.5, cost: null, slot: "helmet", note: "Clover Helmet is usually better here." },
   { id: "odger", act: "lava", name: "Odger's Diamond Tooth", mf: 4, cost: null, note: "" },
-  { id: "bobbinL", act: "lava", name: "Bobbin' Time V", mf: 5, cost: null, goesOn: "your fishing rod", note: "+1 per bobber nearby, max 5." },
+  { id: "bobbinL", act: "lava", name: "Bobbin' Time V", mf: 5, cost: null, goesOn: "your armor", note: "+1 per bobber within 30 blocks, max 5. Sea creatures only." },
 
   { id: "sharktooth", act: "shark", name: "Shark Tooth Heirloom", mf: 5, cost: null, note: "" },
   { id: "denture", act: "shark", name: "Denture Collector", mf: 3, cost: null, note: "Carnival tickets." },
-  { id: "bobbinS", act: "shark", name: "Bobbin' Time V", mf: 5, cost: null, goesOn: "your fishing rod", note: "+1 per bobber nearby, max 5." },
+  { id: "bobbinS", act: "shark", name: "Bobbin' Time V", mf: 5, cost: null, goesOn: "your armor", note: "+1 per bobber within 30 blocks, max 5. Sea creatures only." },
 
   { id: "sorrow", act: "ghost", name: "Sorrow Armor", mf: 10, cost: null, slot: "helmet", note: "Piece count per tier unconfirmed." },
 ];

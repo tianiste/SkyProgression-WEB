@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Stat data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Applies everywhere you fish. Caps and island rules are listed per stat.
 blocks:
   - "Sea Creature Chance: base 20, 100 means every catch is a sea creature; ÷4 on your Private Island and the Garden"
@@ -113,11 +113,9 @@ Fishing XP × (1 + Fishing Wisdom ÷ 100). No cap given.
 | Lure | VI | 5% shorter maximum wait per level |
 | Spiked Hook | VII | +5% rod damage per level |
 | Flash (ultimate) | V | 1–5% chance to hook a fish instantly (+50% with a Mythic Flying Fish) |
-| Bobbin' Time (ultimate, armor) | V | Magic Find, Tracking and fishing stats per bobber nearby (reworked in 0.27.3; check the wiki for the new values) |
-
-Per-level effects for Blessing, Caster, Charm, Corruption, Frail, Lure and Spiked Hook come from the wiki's enchantment list and weren't checked against each enchantment's own page.
+| Bobbin' Time (ultimate, armor) | V | Per fishing bobber within 30 blocks, up to 5: +1% to all fishing stats, +1 Magic Find and +1 Tracking on sea creatures (III: 0.6, IV: 0.8) |
 
 ## Sources
 
-- [Sea Creature Chance](https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Chance), [Fishing Speed](https://hypixelskyblock.minecraft.wiki/w/Fishing_Speed), [Double Hook Chance](https://hypixelskyblock.minecraft.wiki/w/Double_Hook_Chance), [Treasure Chance](https://hypixelskyblock.minecraft.wiki/w/Treasure_Chance), [Trophy Chance](https://hypixelskyblock.minecraft.wiki/w/Trophy_Chance), [Fishing Wisdom](https://hypixelskyblock.minecraft.wiki/w/Fishing_Wisdom), [Fishing Rods](https://hypixelskyblock.minecraft.wiki/w/Fishing_Rods), [Enchantments](https://hypixelskyblock.minecraft.wiki/w/Enchantments) and [Flash](https://hypixelskyblock.minecraft.wiki/w/Flash) on the official wiki.
+- [Sea Creature Chance](https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Chance), [Fishing Speed](https://hypixelskyblock.minecraft.wiki/w/Fishing_Speed), [Double Hook Chance](https://hypixelskyblock.minecraft.wiki/w/Double_Hook_Chance), [Treasure Chance](https://hypixelskyblock.minecraft.wiki/w/Treasure_Chance), [Trophy Chance](https://hypixelskyblock.minecraft.wiki/w/Trophy_Chance), [Fishing Wisdom](https://hypixelskyblock.minecraft.wiki/w/Fishing_Wisdom), [Fishing Rods](https://hypixelskyblock.minecraft.wiki/w/Fishing_Rods), [Enchantments](https://hypixelskyblock.minecraft.wiki/w/Enchantments), [Flash](https://hypixelskyblock.minecraft.wiki/w/Flash) and [Bobbin' Time](https://hypixelskyblock.minecraft.wiki/w/Bobbin%27_Time) on the official wiki.
 - Armor set values: SkyProgression's armor data (Hypixel item API).

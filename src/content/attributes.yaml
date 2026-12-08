@@ -422,7 +422,7 @@
 - { id: bayou_treasure, name: "Bayou Treasure", shard: "Cheeky Tiki", rarity: Uncommon, family: fishing, effect: "+1 Treasure Chance in the Backwater Bayou" }
 - { id: magmatic_ruler, name: "Magmatic Ruler", shard: "Stridersurfer", rarity: Uncommon, family: fishing, effect: "+30% more damage against Magmatic mobs" }
 - { id: spirit_axe, name: "Woodland Ruler", shard: "Ent", rarity: Uncommon, family: fishing, effect: "+30% more damage against Woodland mobs" }
-- { id: blazing_fortune, name: "Blazing Fortune", shard: "Lava Flame", rarity: Rare, family: fishing, effect: "+10 Magic Find on Magmatic mobs" }
+- { id: blazing_fortune, name: "Blazing Fortune", shard: "Lava Flame", rarity: Rare, family: fishing, effect: "+5 Magic Find on Magmatic mobs" }
 - { id: great_treasure, name: "Great Treasure", shard: "Mantis Shrimp", rarity: Rare, family: fishing, effect: "Treasure catches up to 10% more likely to be Great" }
 - { id: blazing, name: "Infernal Ruler", shard: "Flare", rarity: Epic, family: fishing, effect: "+30% more damage against Infernal mobs" }
 - { id: lucky_rod, name: "Lucky Rod", shard: "Moray Eel", rarity: Epic, family: fishing, effect: "Fish Treasure Shards up to 10% easier to find" }

@@ -7,14 +7,14 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Sea creature and item data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Stride-Ember Fissure, a lava pool in Moonglade Marsh, Galatea (around -673, 78, -54). Reached through Side-Ember Way from the North Wetlands or Dive-Ember Pass from the Murkwater Depths.
 blocks:
   - "Stridersurfer: Rare, Fishing 17, weight 200; the only sea creature in this pool, so every sea creature catch is one"
   - "Fished: level 62, 20,000 Health, 400 damage. A level 58 version also spawns on its own"
   - "Mob types: Magmatic, Undead, Woodland"
   - "Lava pool, so it needs a lava rod"
-  - "The wiki lists Galatea as a Foraging location. Forest Fishing and Loch Hook work on Foraging Islands; the wiki doesn't confirm Galatea counts"
+  - "Galatea is a Foraging Island, so Forest Fishing and Loch Hook (both 'on Foraging Islands') apply here"
 requirements: []
 ---
 
@@ -29,7 +29,6 @@ requirements: []
 - Drops when fished: Gill Membrane (100%), Sturdy Bone (40%), Carmine Dye (0.00004%).
 - Per catch: 775 Fishing XP, 77 coins.
 - Its shard isn't a drop. Stridersurfer Shards come from Hunting (or Charming, or a Black Hole) and give the Magmatic Ruler attribute.
-- The wiki's Fishing and Sea Creatures tables list it at Fishing 21; the Stridersurfer and Stride-Ember Fissure pages say 17.
 - Bait that changes weight (Whale, Light, Dark) does nothing here, since it's alone in the pool.
 
 ## Lava rods

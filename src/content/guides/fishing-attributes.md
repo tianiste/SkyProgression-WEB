@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Attribute data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Attributes come from syphoning Attribute Shards. Effects below are at level 10.
 blocks:
   - "Shards for level 10 (our attribute data): Common 96, Uncommon 64, Rare 48, Epic 32, Legendary 24"
@@ -50,7 +50,7 @@ requirements: []
 | --- | --- | --- | --- |
 | Magic Find | Cinderbat | Legendary | +5 Magic Find |
 | Fisher's Fortune | Giant Isopod | Epic | +5 Magic Find on Fishing Islands |
-| Blazing Fortune | Lava Flame | Rare | Magic Find on Magmatic mobs: +10 in the attribute list, +5 in our Magic Find data (after the 0.27.3 rework) |
+| Blazing Fortune | Lava Flame | Rare | +5 Magic Find on Magmatic mobs (+10 before 0.27.3) |
 
 ## Treasure
 
@@ -86,4 +86,4 @@ Echo of Wisdom (Wyvern Shard) raises Sea Wisdom by 2–20%, and Echo of Echoes (
 ## Sources
 
 - [Attributes](https://hypixelskyblock.minecraft.wiki/w/Attributes) and [Fishing Wisdom](https://hypixelskyblock.minecraft.wiki/w/Fishing_Wisdom) on the official wiki, via the [attribute list](/reference/attributes/#fam-fishing) on this site. Rarities from the NEU repo.
-- Blazing Fortune's newer value: SkyProgression's Magic Find data.
+- Blazing Fortune: [Lava Flame Shard](https://hypixelskyblock.minecraft.wiki/w/Lava_Flame_Shard) on the official wiki (0.27.3 change).

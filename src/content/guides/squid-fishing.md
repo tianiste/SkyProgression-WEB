@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Sea creature and item data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-07
+updated: 2026-12-08
 where: The Park. Vanessa, who sells rain, is in Birch Park (around -304, 76, -79). Fishing Hotspots appear on the island once you have spoken to Hattie in the Backwater Bayou.
 blocks:
   - "Night Squid was turned into the Inkling in 0.25 (May 26, 2026)"
@@ -108,4 +108,4 @@ These skip the weight table and replace a catch at a fixed chance:
 
 ## Sources
 
-- [Inkling](https://hypixelskyblock.minecraft.wiki/w/Inkling), [Night Squid](https://hypixelskyblock.minecraft.wiki/w/Night_Squid), [Squid](https://hypixelskyblock.minecraft.wiki/w/Squid), [Fishing Hotspots](https://hypixelskyblock.minecraft.wiki/w/Fishing_Hotspots), [Vanessa](https://hypixelskyblock.minecraft.wiki/w/Vanessa), [Agarimoo](https://hypixelskyblock.minecraft.wiki/w/Agarimoo), [Carrot King](https://hypixelskyblock.minecraft.wiki/w/Carrot_King), [Squid Hat](https://hypixelskyblock.minecraft.wiki/w/Squid_Hat) and the [May 26, 2026 changelog](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/May_26) on the official wiki.
+- [Inkling](https://hypixelskyblock.minecraft.wiki/w/Inkling), [Night Squid](https://hypixelskyblock.minecraft.wiki/w/Night_Squid), [Squid](https://hypixelskyblock.minecraft.wiki/w/Squid), [Fishing Hotspots](https://hypixelskyblock.minecraft.wiki/w/Fishing_Hotspots) (its table leaves out the Carnival perk; the [0.25 patch notes](https://hypixel.net/threads/6100264) list it, for 90% in total), [Vanessa](https://hypixelskyblock.minecraft.wiki/w/Vanessa), [Agarimoo](https://hypixelskyblock.minecraft.wiki/w/Agarimoo), [Carrot King](https://hypixelskyblock.minecraft.wiki/w/Carrot_King), [Squid Hat](https://hypixelskyblock.minecraft.wiki/w/Squid_Hat) and the [May 26, 2026 changelog](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/May_26) on the official wiki.

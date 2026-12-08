@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Trophy Fish and item data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-07
+updated: 2026-12-08
 where: Anywhere you fish on the Crimson Isle, with conditions per fish. Odger, who takes the fish and sells the gear, is at Odger's Hut.
 blocks:
   - "Tier odds: Diamond 0.2%, Gold 2%, Silver 25% per roll, Bronze otherwise; overall Bronze 73.35%, Silver 24.45%, Gold 2.00%, Diamond 0.20%"
@@ -31,7 +31,7 @@ requirements: []
 | Obfuscated 2 | Uncommon | Obfuscated 1 as bait | 20% |
 | Slugfish | Uncommon | Bobber out at least 20 s (10 s with a Slug pet) | 15% |
 | Lavahorse | Rare | Anywhere | 4% |
-| Mana Ray | Rare | At least 1,200 Mana (the wiki's table says 1,000) | 10% |
+| Mana Ray | Rare | At least 1,200 Mana | Mana ÷ 1,000, in % (1.2% at 1,200 Mana) |
 | Obfuscated 3 | Rare | Obfuscated 2 as bait | 10% |
 | Vanille | Rare | Starter Lava Rod with no enchantments | 8% |
 | Volcanic Stonefish | Rare | Blazing Volcano | 4% |
@@ -59,7 +59,10 @@ Rolled Diamond first, then Gold, then Silver. Gold and Diamond buffs on top: Mid
 | Fire Eel Shard (Trophy Hunter attribute) | +20 |
 | Hellfire / Inferno / Magma / Starter Lava Rod | +25 / +20 / +15 / +5 |
 | Hellfire / Inferno / Magma Rod stars | +0.5 / +0.4 / +0.3 per star |
-| Diamond / Gold / Silver / Bronze Hunter armor, full set | +30 / +20 / +10 / +5 |
+| Diamond Hunter armor, 2 / 3 / 4 pieces | +20 / +25 / +30 |
+| Gold Hunter armor, 2 / 3 / 4 pieces | +10 / +15 / +20 |
+| Silver Hunter armor, 2 / 3 / 4 pieces | +5 / +7.5 / +10 |
+| Bronze Hunter armor, 2 / 3 / 4 pieces | +3 / +4 / +5 |
 | Kuudra pet, on the Crimson Isle | +15 (Uncommon, Rare), +20 (Epic, Legendary) |
 | Spinosaurus pet / Mythic Frog pet | +5 / +5 |
 | Odger's Bronze / Silver / Gold / Diamond Tooth | +1 / +2 / +3 / +4 |
@@ -81,7 +84,7 @@ Rolled Diamond first, then Gold, then Silver. Gold and Diamond buffs on top: Mid
 | Expert | Gold of every fish | Gold Hunter (1M), Gold Tooth |
 | Master | Every tier of every fish | Diamond Hunter (2.5M), Diamond Tooth, Diamond the Fish |
 
-- Hunter armor: 2 pieces give Peace Treaty (sea creatures ignore you and you can't catch them). 4 pieces give Star Fisher: +0.2 / +0.4 / +0.7 / +1 Fishing Speed per star (Bronze / Silver / Gold / Diamond), up to +8 / +16 / +28 / +40.
+- Hunter armor: Odger's Blessing (Trophy Chance) is a tiered bonus that starts at 2 pieces; 1 piece gives none. 2 pieces also give Peace Treaty (sea creatures ignore you and you can't catch them). 4 pieces give Star Fisher: +0.2 / +0.4 / +0.7 / +1 Fishing Speed per star (Bronze / Silver / Gold / Diamond), up to +8 / +16 / +28 / +40.
 - Odger's Teeth also give Sea Creature Chance (+0.5 / +1 / +1.5 / +2) and Magic Find on Magmatic mobs (+1 / +2 / +3 / +4).
 - Starter Lava Rod: 10,000 coins from Odger.
 - Gold and Diamond catches give 15 and 30 Bits. First catch of each tier: 4 / 8 / 16 / 32 SkyBlock XP.
@@ -97,6 +100,6 @@ Rolled Diamond first, then Gold, then Silver. Gold and Diamond buffs on top: Mid
 
 ## Sources
 
-- [Trophy Fish](https://hypixelskyblock.minecraft.wiki/w/Trophy_Fishing), [Trophy Chance](https://hypixelskyblock.minecraft.wiki/w/Trophy_Chance), [Odger](https://hypixelskyblock.minecraft.wiki/w/Odger), [Odger's Tooth](https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Tooth) and [Fishing Speed](https://hypixelskyblock.minecraft.wiki/w/Fishing_Speed) on the official wiki. The wiki marks the Trophy Fish article as partly outdated.
+- [Trophy Fish](https://hypixelskyblock.minecraft.wiki/w/Trophy_Fishing), [Trophy Chance](https://hypixelskyblock.minecraft.wiki/w/Trophy_Chance), [Odger](https://hypixelskyblock.minecraft.wiki/w/Odger), [Odger's Tooth](https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Tooth), [Bronze](https://hypixelskyblock.minecraft.wiki/w/Bronze_Hunter_Armor), [Silver](https://hypixelskyblock.minecraft.wiki/w/Silver_Hunter_Armor), [Gold](https://hypixelskyblock.minecraft.wiki/w/Gold_Hunter_Armor) and [Diamond Hunter Armor](https://hypixelskyblock.minecraft.wiki/w/Diamond_Hunter_Armor) and [Fishing Speed](https://hypixelskyblock.minecraft.wiki/w/Fishing_Speed) on the official wiki. The wiki marks the Trophy Fish article as partly outdated.
 - Hunter armor set bonuses: SkyProgression's armor data (Hypixel item API and NEU repo).
 - Attributes: the [attribute list](/reference/attributes/#fam-fishing) on this site.
