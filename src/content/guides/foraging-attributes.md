@@ -37,8 +37,9 @@ The [attribute reference](/reference/attributes/) lists every attribute the [upg
 
 ## Attribute Menu
 
+- Open it from the Hunting Box (the chest at the top swaps between the two menus).
 - Lists your attributes, their levels and how each shard is obtained.
-- With 25 unique attributes, an advanced mode shows every attribute, not only the ones you own. Buying cheap shards from the Bazaar is the quickest way to 25.
+- At 30 unique attributes, Advanced Mode unlocks: it shows every attribute, not only the ones you own, and how to get it. Buying cheap shards from the Bazaar is the quickest way to 30.
 
 ## Getting shards
 
@@ -55,4 +56,4 @@ The [attribute reference](/reference/attributes/) lists every attribute the [upg
 
 ## Sources
 
-- [Attributes](https://hypixelskyblock.minecraft.wiki/w/Attributes) and [David's Cloak](https://hypixelskyblock.minecraft.wiki/w/David%27s_Cloak) on the official wiki.
+- [Attributes](https://hypixelskyblock.minecraft.wiki/w/Attributes), the [Attribute Menu](https://hypixelskyblock.minecraft.wiki/w/Attributes/UI) and [David's Cloak](https://hypixelskyblock.minecraft.wiki/w/David%27s_Cloak) on the official wiki.

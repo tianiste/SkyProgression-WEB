@@ -24,6 +24,8 @@ requirements: []
 | Mangrove | 50 | Under about 150 | Second; needs about 350 Sweep, 700 for money |
 | Fig | 10 | Works on high ping (250+) | Least gear needed |
 
+Toughness is from the wiki. The ping limits and Sweep targets are community guidance; the wiki has no figures for them. For comparison, the wiki's Sweep table reaches the 20-log cap at 234 Sweep on Fig trunks, 1,055 on Mangrove trunks and roots, and 2,190 on Helix.
+
 Details: [Fig](/guides/fig/), [Mangrove](/guides/mangrove/), [Helix](/guides/helix/), [Big Fig Trees](/guides/big-fig-trees/).
 
 ## What sets the rate
@@ -40,9 +42,9 @@ Details: [Fig](/guides/fig/), [Mangrove](/guides/mangrove/), [Helix](/guides/hel
 
 | | Etherwarp | Double jump |
 | --- | --- | --- |
-| Source | AOTV / AOTE with Etherwarp Conduit | Frog's Spirit scroll on Fig or Helix Boots (5,000 Forest Essence, 0.27.2) |
-| Stat cost | None | About −9 Sweep and −65 Foraging Fortune (−67.5 with a Jade Dragon) |
-| Mana | Yes | Yes |
+| Source | AOTV / AOTE with Etherwarp Conduit | Frog's Spirit scroll on Fig Striders, Helix Boots or Canopy Sandals (5,000 Forest Essence, 0.27.2); works only on Foraging Islands |
+| Stat cost | None | The scroll adds no stats. Community figure: about −9 Sweep and −65 Foraging Fortune (−67.5 with a Jade Dragon) against a setup without it; not on the wiki |
+| Mana per use | Yes | 25 per jump |
 | Lag and ping | Less affected | More affected |
 
 The Frog pet's Hop perk also gives permanent Jump Boost IV.
@@ -70,4 +72,4 @@ The Frog pet's Hop perk also gives permanent Jump Boost IV.
 
 ## Sources
 
-- [Toughness](https://hypixelskyblock.minecraft.wiki/w/Toughness), [Heart of the Forest](https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest) and the [4 Aug 2026 changelog](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/August_4) on the official wiki.
+- [Toughness](https://hypixelskyblock.minecraft.wiki/w/Toughness), [Sweep](https://hypixelskyblock.minecraft.wiki/w/Sweep), [Frog's Spirit](https://hypixelskyblock.minecraft.wiki/w/Frog%27s_Spirit), [Heart of the Forest](https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest), the [4 Aug 2026](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/August_4) and [6 Oct 2026](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/October_6) changelogs on the official wiki.

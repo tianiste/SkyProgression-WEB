@@ -10,7 +10,7 @@ source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
 updated: 2026-12-07
 where: The big Fig trees on Galatea, cut along a waypoint route.
 blocks:
-  - "About 400 Sweep: one hit clears a whole branch"
+  - "About 400 Sweep: one hit clears a whole branch (route guidance)"
   - "Fig toughness 10 on the trunk, half that on branches"
   - "Teleport between trees with an AOTV or an AOTE with Etherwarp Conduit"
 rates: []
@@ -35,7 +35,7 @@ requirements:
 
 ## Branches
 
-- With about 400 Sweep, one log per branch clears it.
+- With about 400 Sweep, one log per branch clears it. This is route guidance; the wiki gives no branch figure. It does say branches have half the trunk's toughness and that one cut breaks at most 20 logs on Galatea.
 - Leave the branch you are standing on for last.
 - Fewer camera turns between branches means a faster tree.
 - End facing the next tree on the route so the next teleport needs no large turn.
