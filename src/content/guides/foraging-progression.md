@@ -95,7 +95,7 @@ requirements:
   - { id: karma-6, stage: post-fig, group: axe, kind: manual, label: Distant Echo on your Helix Chopper for Karma VI }
   - { id: cheapest-100, stage: post-fig, group: attributes, kind: manual, label: Another 100 of the cheapest attributes maxed, note: For the Apex Predator perk on the Jade Dragon. }
   - { id: jade-dragon, stage: jade, group: pet, kind: pet, pet: { type: JADE_DRAGON, minTier: LEGENDARY, level: 1 }, label: Jade Dragon, note: Buy as early as affordable. }
-  - { id: relic, stage: jade, group: accessories, kind: accessory, item: POWER_RELIC, priority: optional, note: Relic of Power with a Perfect Citrine. About +8 Foraging Fortune. }
+  - { id: relic, stage: jade, group: accessories, kind: accessory, item: POWER_RELIC, priority: optional, note: "Relic of Power with a Perfect Citrine: +6 Foraging Fortune (gems give half stats; +8 once all 12 Perfect gems make it Legendary)." }
   - { id: every-attribute, stage: jade, group: attributes, kind: manual, label: Every single attribute maxed }
   - { id: god-potion, stage: buffs, group: consumables, kind: manual, label: God Potion, note: +20 Foraging Wisdom plus Speed and Strength. }
   - { id: cookie, stage: buffs, group: consumables, kind: manual, label: Booster Cookie, note: "+25 Wisdom. Most useful once pet leveling with a Jade Dragon." }
@@ -105,7 +105,7 @@ requirements:
 ## Why Sweep first
 
 - Fig sells well above its NPC price, so early Fig money pays for most of Stage 1.
-- About 300 Sweep makes Fig fast to cut; fortune only adds profit after that.
+- About 300 Sweep makes Fig fast to cut; fortune only adds profit after that. (Route guidance, not a wiki figure. The wiki's Sweep table reaches the 20-log cap on Fig trunks at 234 Sweep.)
 - If HotF is the bottleneck, raising David's Cloak rarity earlier gives Sweep without HotF.
 - Helix needs as much Sweep as possible, which takes Forest Whispers (see [Heart of the Forest](/guides/heart-of-the-forest/)).
 
@@ -122,4 +122,4 @@ requirements:
 ## Sources
 
 - Item IDs and pets: SkyProgression's item data (Hypixel item API).
-- [Absorb](https://hypixelskyblock.minecraft.wiki/w/Absorb) and [Attributes](https://hypixelskyblock.minecraft.wiki/w/Attributes) on the official wiki.
+- [Absorb](https://hypixelskyblock.minecraft.wiki/w/Absorb), [Attributes](https://hypixelskyblock.minecraft.wiki/w/Attributes), [Sweep](https://hypixelskyblock.minecraft.wiki/w/Sweep), [Relic of Power](https://hypixelskyblock.minecraft.wiki/w/Relic_of_Power) and [Gemstone stats](https://hypixelskyblock.minecraft.wiki/w/Gemstone/Stats) on the official wiki.
