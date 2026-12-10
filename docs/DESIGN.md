@@ -49,6 +49,13 @@ becomes a collapsed "On this page" menu under the XP bar, and each gear group ca
 rows, the gear columns stack, and below 720 px the navigation folds into a
 Menu button (a `<details>`, no script) with the download button reduced to its arrow.
 
+## Navigation
+
+The header holds Guides, a Tools menu (`src/lib/tools.ts`: also the home page cards) and Reference; About and player
+lookup are in the footer and the phone menu. On the right are the last player looked up (kept in this browser,
+`src/lib/me.ts`, which also fills every name box) and one search over players, guides, reference entries, mobs and armor
+sets, opened with `/` or Ctrl+K. Guide contents mark the current section, and below 1000 px stick to the top.
+
 ## Skill tabs
 
 The top level of the guide list and the player pages: one tab per skill, an item icon in a slot and the name in bold,

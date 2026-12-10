@@ -3,6 +3,7 @@
  * answer into a static page, whose to-do rows carry data-requirement. Used by guide pages and by a skill's player page.
  */
 import { SITE } from "../config";
+import { rememberName } from "./me";
 import { LookupError, SERVER_DOWN, lookupError, type ProfileInfo } from "./player";
 
 export type State = "owned" | "partial" | "missing" | "unknown" | "manual";
@@ -64,6 +65,7 @@ export async function requestChecklist(guide: string, player: string, profile = 
   }
   const body = (await response.json().catch(() => ({}))) as Partial<Answer> & { error?: string; code?: string };
   if (!response.ok) throw lookupError(response.status, body.code, body.error, player, NOT_AVAILABLE);
+  rememberName(body.player);
   return body as Answer;
 }
 

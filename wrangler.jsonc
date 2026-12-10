@@ -1,0 +1,7 @@
+// Production: `npx wrangler deploy` serves the static build. Without "404-page", a path with no page gets an empty
+// response instead of dist/404.html.
+{
+  "name": "skyprogression-web",
+  "compatibility_date": "2026-10-23",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

@@ -62,6 +62,7 @@ export const SKILLS: Skill[] = [
     label: "Bestiary",
     community: "bestiary-community",
     icon: "ROGUE_SWORD",
+    more: { text: "Which mob to hunt next:", href: "/bestiary/", label: "Bestiary planner" },
     page: "bestiary",
   },
 ];

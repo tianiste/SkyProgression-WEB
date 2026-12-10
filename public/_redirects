@@ -1,5 +1,4 @@
-/reference /reference/stats/ 301
-/reference/ /reference/stats/ 301
+/reference /reference/ 301
 /hotm /guides/ 301
 /hotm/ /guides/ 301
 # Player pages: one static shell per page; the island reads the name from the address.

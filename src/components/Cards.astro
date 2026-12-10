@@ -1,0 +1,59 @@
+---
+/** A row of linked cards, each a name and one line about it: the home page's tools and the Reference index. */
+interface Props {
+  cards: { href: string; title: string; text: string }[];
+  label: string;
+}
+const { cards, label } = Astro.props;
+---
+
+<ul class="cards" aria-label={label}>
+  {
+    cards.map((c) => (
+      <li>
+        <a href={c.href}>
+          <strong>{c.title}</strong>
+          <span>{c.text}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+  }
+  li {
+    display: grid;
+    margin: 0;
+  }
+  a {
+    display: block;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  a:hover {
+    border-color: var(--accent);
+  }
+  strong {
+    display: block;
+    color: var(--accent);
+  }
+  span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+</style>

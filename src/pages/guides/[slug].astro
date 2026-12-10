@@ -108,7 +108,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
       </section>}
 
       <details class="toc-mobile">
-        <summary>On this page</summary>
+        <summary>On this page <span class="toc-now" aria-hidden="true"></span></summary>
         <ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul>
       </details>
 
@@ -351,6 +351,46 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
       <ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul>
     </aside>
   </div>
+  <script>
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a, .toc-mobile a")];
+    const ids = [...new Set(links.map((a) => decodeURIComponent(a.hash.slice(1))))];
+    const targets = ids.flatMap((id) => document.getElementById(id) ?? []);
+    const menu = document.querySelector<HTMLDetailsElement>(".toc-mobile")!;
+    const now = menu.querySelector<HTMLElement>(".toc-now")!;
+    let queued = false;
+
+    function mark() {
+      queued = false;
+      // The current section is the last one whose top has passed the upper part of the window.
+      const line = Math.min(160, innerHeight / 3);
+      let current = "";
+      for (const t of targets) if (t.getBoundingClientRect().top <= line) current = t.id;
+      // The last sections may be too short to ever reach that line.
+      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = targets.at(-1)?.id ?? current;
+      let label = "";
+      for (const a of links) {
+        const on = decodeURIComponent(a.hash.slice(1)) === current;
+        if (on) {
+          a.setAttribute("aria-current", "location");
+          label = a.textContent ?? "";
+        } else a.removeAttribute("aria-current");
+      }
+      now.textContent = label ? `· ${label}` : "";
+    }
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(mark);
+      }
+    };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    mark();
+    // Closing before the browser follows the link, so it scrolls to the right place.
+    menu.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) menu.open = false;
+    });
+  </script>
 </Base>
 
 <style>
@@ -396,7 +436,25 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
   .toc li a:hover {
     color: var(--accent);
   }
+  .toc li a[aria-current] {
+    color: var(--text);
+    font-weight: 650;
+    box-shadow: inset 2px 0 0 var(--xp);
+    margin-left: -2px;
+    padding-left: calc(0.75rem + 2px);
+  }
+  .toc-mobile li a[aria-current] {
+    font-weight: 650;
+    box-shadow: inset 3px 0 0 var(--xp);
+  }
+  .toc-now {
+    font-weight: 400;
+    color: var(--muted);
+  }
   .toc-mobile {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     margin: 0 0 2rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -408,6 +466,8 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
     cursor: pointer;
   }
   .toc-mobile ul {
+    max-height: 60vh;
+    overflow-y: auto;
     list-style: none;
     margin: 0;
     padding: 0 1rem 0.75rem 0.25rem;
@@ -462,6 +522,13 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
   section[id],
   .prose :global(h2) {
     scroll-margin-top: 1rem;
+  }
+  /* Room for the contents bar that sticks to the top. */
+  @media (max-width: 999px) {
+    section[id],
+    .prose :global(h2) {
+      scroll-margin-top: 4rem;
+    }
   }
   .with-icon {
     display: flex;

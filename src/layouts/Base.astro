@@ -3,7 +3,8 @@ import "../styles/global.css";
 import { SITE } from "../config";
 import ModrinthButton from "../components/ModrinthButton.astro";
 import ApiNotice from "../components/ApiNotice.astro";
-import { loadGear } from "../gear/load";
+import SiteSearch from "../components/SiteSearch.astro";
+import { TOOLS } from "../lib/tools";
 
 interface Props {
   title?: string;
@@ -21,21 +22,12 @@ const { title, description = SITE.description, noindex = false, ogImage = DEFAUL
 const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: Hypixel SkyBlock guides and player lookup`;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = new URL(path === "/" ? "/" : `${path}/`, SITE.url).href;
-const nav = [
-  { href: "/guides/", label: "Guides" },
-  { href: "/player/", label: "Players", match: "/player" },
-  { href: "/magic-find/", label: "Magic Find" },
-  { href: "/accessories/", label: "Accessories" },
-  { href: "/bestiary/", label: "Bestiary" },
-  // Shown once the armor data is in src/data/skyblock/.
-  ...(loadGear().sets.length > 0 ? [{ href: "/gear/", label: "Gear" }] : []),
-  { href: "/reference/stats/", label: "Reference", match: "/reference" },
-  { href: "/about/", label: "About" },
-];
-const current = (href: string, match?: string) => {
-  const base = (match ?? href).replace(/\/$/, "");
+const current = (href: string) => {
+  const base = href.replace(/\/$/, "");
   return path === base || path.startsWith(`${base}/`);
 };
+const inTools = TOOLS.some((t) => current(t.href));
+const page = (href: string) => (current(href) ? "page" : undefined);
 ---
 
 <!doctype html>
@@ -80,20 +72,25 @@ const current = (href: string, match?: string) => {
         </a>
         <nav class="nav-wide" aria-label="Main">
           <ul>
-            {
-              nav.map((n) => (
-                <li>
-                  <a href={n.href} aria-current={current(n.href, n.match) ? "page" : undefined}>
-                    {n.label}
-                  </a>
-                </li>
-              ))
-            }
+            <li><a href="/guides/" aria-current={page("/guides/")}>Guides</a></li>
+            <li>
+              {/* <details> opens and closes without a script; the script below adds closing on Escape and outside clicks. */}
+              <details class="nav-drop" data-menu>
+                <summary class:list={{ current: inTools }}>Tools <span aria-hidden="true">▾</span></summary>
+                <ul>
+                  {TOOLS.map((t) => <li><a href={t.href} aria-current={page(t.href)}>{t.label}</a></li>)}
+                </ul>
+              </details>
+            </li>
+            <li><a href="/reference/" aria-current={page("/reference/")}>Reference</a></li>
           </ul>
         </nav>
         <div class="actions">
+          {/* The last player looked up in this browser; hidden until the script finds one. */}
+          <a class="me" data-me hidden></a>
+          <SiteSearch />
           {/* Phones: the same links behind a menu button. <details> opens and closes without a script. */}
-          <details class="nav-menu">
+          <details class="nav-menu" data-menu>
             <summary>
               <svg width="20" height="20" viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges">
                 <path fill="currentColor" d="M1 2h8v1H1zM1 4.5h8v1H1zM1 7h8v1H1z"></path>
@@ -102,15 +99,12 @@ const current = (href: string, match?: string) => {
             </summary>
             <nav aria-label="Main">
               <ul>
-                {
-                  nav.map((n) => (
-                    <li>
-                      <a href={n.href} aria-current={current(n.href, n.match) ? "page" : undefined}>
-                        {n.label}
-                      </a>
-                    </li>
-                  ))
-                }
+                <li><a href="/guides/" aria-current={page("/guides/")}>Guides</a></li>
+                <li class="group">Tools</li>
+                {TOOLS.map((t) => <li class="sub"><a href={t.href} aria-current={page(t.href)}>{t.label}</a></li>)}
+                <li><a href="/reference/" aria-current={page("/reference/")}>Reference</a></li>
+                <li><a href="/player/" aria-current={page("/player/")}>Player lookup</a></li>
+                <li><a href="/about/" aria-current={page("/about/")}>About</a></li>
               </ul>
             </nav>
           </details>
@@ -138,6 +132,8 @@ const current = (href: string, match?: string) => {
         </p>
         <p>Not affiliated with Hypixel, Mojang or Microsoft.</p>
         <p class="links">
+          <a href="/player/">Player lookup</a>
+          <a href="/about/">About</a>
           {SITE.modrinthListed && <a href={SITE.modrinth}>Modrinth</a>}
           <a href={SITE.github}>Mod source</a>
           <a href={SITE.webGithub}>Site source</a>
@@ -161,15 +157,33 @@ const current = (href: string, match?: string) => {
           } catch {}
           label();
         });
-        // The phone menu closes with Escape and returns focus to its button.
-        const menu = document.querySelector(".nav-menu");
-        menu?.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && menu.open) {
-            menu.open = false;
-            menu.querySelector("summary").focus();
-          }
-        });
+        // The header menus close with Escape (focus goes back to their button) and on a click elsewhere.
+        const menus = document.querySelectorAll("[data-menu]");
+        menus.forEach((menu) =>
+          menu.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && menu.open) {
+              menu.open = false;
+              menu.querySelector("summary").focus();
+            }
+          }),
+        );
+        document.addEventListener("click", (e) => menus.forEach((m) => m.contains(e.target) || (m.open = false)));
       })();
+    </script>
+    <script>
+      import { NAME_EVENT, rememberedName } from "../lib/me";
+
+      const link = document.querySelector<HTMLAnchorElement>("[data-me]")!;
+      const show = () => {
+        const name = rememberedName();
+        link.hidden = !name;
+        if (!name) return;
+        link.href = `/player/${encodeURIComponent(name)}/`;
+        link.textContent = name;
+        link.title = `${name}'s profile`;
+      };
+      show();
+      window.addEventListener(NAME_EVENT, show);
     </script>
   </body>
 </html>
@@ -216,6 +230,57 @@ const current = (href: string, match?: string) => {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
+  }
+  .nav-drop {
+    position: relative;
+  }
+  .nav-drop summary {
+    list-style: none;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-drop summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-drop summary:hover,
+  .nav-drop[open] summary {
+    color: var(--accent);
+  }
+  .nav-drop summary.current {
+    border-bottom-color: var(--xp);
+  }
+  .nav-drop ul {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: -0.75rem;
+    z-index: 20;
+    flex-direction: column;
+    gap: 0;
+    min-width: 12rem;
+    padding: 0.35rem 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .nav-drop ul a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 0;
+    border-left: 3px solid transparent;
+  }
+  .nav-drop ul a[aria-current="page"] {
+    border-left-color: var(--xp);
+  }
+  .me {
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .me[hidden] {
+    display: none;
   }
   nav a {
     color: var(--text);
@@ -307,6 +372,15 @@ const current = (href: string, match?: string) => {
     flex-direction: column;
     gap: 0;
   }
+  .nav-menu .group {
+    padding: 0.7rem 0 0.2rem 0.75rem;
+    margin-left: 3px;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .nav-menu .sub a {
+    padding-left: 1.75rem;
+  }
   .nav-menu nav a {
     display: block;
     padding: 0.7rem 0;
@@ -332,6 +406,10 @@ const current = (href: string, match?: string) => {
     }
     .actions {
       gap: 0.5rem;
+    }
+    /* The profile link is in the search on phones; the bar has no room for it. */
+    .me {
+      display: none;
     }
     /* The download button shrinks to its arrow; the label stays for screen readers. */
     .actions :global(.dl) {

@@ -1,4 +1,5 @@
 import { SITE } from "../config";
+import { rememberName } from "../lib/me";
 import { LookupError, SERVER_DOWN, lookupError } from "../lib/player";
 import type { BossId } from "./sources";
 import { BOSSES } from "./sources";
@@ -23,6 +24,7 @@ export async function loadProfiles(name: string): Promise<ProfilesAnswer> {
   }
   const body = (await response.json().catch(() => ({}))) as { player?: string; uuid?: string; fetchedAt?: string; data?: { profiles?: Profile[] | null }; error?: string; code?: string };
   if (!response.ok) throw lookupError(response.status, body.code, body.error, name, UNAVAILABLE);
+  rememberName(body.player ?? name);
   return { player: body.player ?? name, uuid: body.uuid ?? "", fetchedAt: body.fetchedAt ?? "", profiles: body.data?.profiles ?? [] };
 }
 

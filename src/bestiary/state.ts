@@ -2,6 +2,7 @@
 import type { Filters, Goal, Sort, Status } from "./hunt";
 import { NO_FILTERS } from "./hunt";
 import { ACTIVITIES, FAMILIES, family, familyByName } from "./families";
+import { rememberedName } from "../lib/me";
 
 export interface HuntState {
   goal: Goal;
@@ -83,13 +84,16 @@ export function loadHunt(): HuntState {
   } catch {
     raw = null;
   }
-  if (!raw || typeof raw !== "object") return s;
+  if (!raw || typeof raw !== "object") {
+    s.name = rememberedName();
+    return s;
+  }
   if (GOALS.includes(raw.goal as Goal)) s.goal = raw.goal as Goal;
   if (isFamily(raw.farm)) s.farm = raw.farm;
   if (isFamily(raw.pinned)) s.pinned = raw.pinned;
   s.filters = filters(raw.filters);
   if (SORTS.includes(raw.sort as Sort)) s.sort = raw.sort as Sort;
-  if (typeof raw.name === "string") s.name = raw.name;
+  s.name = (typeof raw.name === "string" && raw.name) || rememberedName();
   if (typeof raw.player === "string") s.player = raw.player;
   if (typeof raw.fetchedAt === "string") s.fetchedAt = raw.fetchedAt;
   if (typeof raw.fishing === "number" && raw.fishing >= 0 && raw.fishing <= 60) s.fishing = raw.fishing;
