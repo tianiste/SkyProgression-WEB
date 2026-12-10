@@ -34,9 +34,8 @@ export function sourceValue(l: { percent: boolean }, s: Source): string {
   return s.additive ? `+${num(s.value)}%` : signed(s.value, l.percent);
 }
 
-export function maxOf(l: LedgerHead): number {
-  return l.attainable ?? l.attainableKnown;
-}
+import { maxOf, wikiMaxOf } from "../../lib/wiki-max";
+export { maxOf, wikiMaxOf };
 
 /**
  * Where the known maximum sits on a bar whose maximum is only a lower bound (some sources' maxima are unknown): the
@@ -77,7 +76,8 @@ export function perHundredM(gain: number, cost: number | null, given?: number | 
 export function Meter({ ledger: l, sources, more }: { ledger: LedgerHead; sources: Source[]; more?: string }) {
   const max = maxOf(l);
   const maxed = l.attainable !== null && l.total >= l.attainable - 1e-9;
-  const open = l.attainable === null;
+  const wiki = wikiMaxOf(l) !== null;
+  const open = l.attainable === null && !wiki;
   const share = max > 0 ? Math.min(1, l.total / Math.max(l.total, max)) : 0;
   const fill = open ? share * OPEN_END : share;
   return (
@@ -86,7 +86,7 @@ export function Meter({ ledger: l, sources, more }: { ledger: LedgerHead; source
         <span class="meter-label">{l.label}</span>
         <span class="meter-value">
           {l.complete ? "" : "≥ "}<strong>{amount(l.total, l.percent)}</strong>
-          <span class="muted"> of {l.attainable === null ? "≥ " : ""}{amount(max, l.percent)}</span>
+          <span class="muted"> of {open ? "≥ " : ""}{amount(max, l.percent)}{wiki && " wiki max"}</span>
           {maxed && <span class="tick" aria-label="maxed"> ✔</span>}
         </span>
         {open ? (
@@ -98,7 +98,7 @@ export function Meter({ ledger: l, sources, more }: { ledger: LedgerHead; source
             <span class="muted small">max unknown</span>
           </span>
         ) : (
-          <span class="xp" role="img" aria-label={`${Math.round(fill * 100)}% of attainable`}><span style={{ width: `${fill * 100}%` }} /></span>
+          <span class="xp" role="img" aria-label={`${Math.round(fill * 100)}% of ${wiki ? "the wiki maximum" : "attainable"}`}><span style={{ width: `${fill * 100}%` }} /></span>
         )}
       </summary>
       <ul class="sources">
