@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "preact/hooks";
-import type { Catalog, Filters, Rarity, Row, SortKey, SourceFilter } from "../../accessories/calc";
-import { DEFAULT_FILTERS, Index, RARITY_ORDER, applyFilters, cumulative, evaluate, sortEarn, title } from "../../accessories/calc";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import type { Catalog, Filters, Plan, Rarity, Row, SortKey, SourceFilter } from "../../accessories/calc";
+import { DEFAULT_FILTERS, Index, RARITY_ORDER, applyFilters, evaluate, plan, sortEarn, title } from "../../accessories/calc";
 import type { OwnedScan } from "../../accessories/owned";
 import { scanOwned } from "../../accessories/owned";
 import type { PriceState } from "../../accessories/prices";
@@ -16,7 +16,8 @@ import data from "../../data/accessories.json";
 const catalog = data as Catalog;
 
 const SAVE_KEY = "sp-accessories";
-const PAGE = 60;
+const PAGE_SIZE = 20;
+const EARN_PAGE_SIZE = 12;
 
 const SORTS: { id: SortKey; label: string }[] = [
   { id: "perMp", label: "Cheapest per MP" },
@@ -91,7 +92,6 @@ function Details({ row, ix }: { row: Row; ix: Index }) {
           ))}
         </ul>
       )}
-      {row.buy !== null && row.method !== "ah" && row.method !== "bazaar" && row.method !== "recomb" && <p class="muted">Buying it: {coins(row.buy)}.</p>}
       {row.where && <p>It is in your {row.where}. Put it in the accessory bag.</p>}
       {row.obtain && <p>{row.obtain}</p>}
       {row.requirement && <p class="muted">Requires {row.requirement}.</p>}
@@ -108,10 +108,69 @@ function Details({ row, ix }: { row: Row; ix: Index }) {
   );
 }
 
-function BuyTable({ rows, icons, ix, sort }: { rows: Row[]; icons: IconTable; ix: Index; sort: SortKey }) {
-  const [shown, setShown] = useState(PAGE);
-  const totals = cumulative(rows);
-  useEffect(() => setShown(PAGE), [rows.length, sort]);
+/** What the planner needs to offer "Add" on a row: which rows are picked, and the Magical Power now (null without a profile). */
+interface Picking {
+  picked: ReadonlySet<string>;
+  toggle: (key: string) => void;
+  bagMp: number | null;
+}
+
+function PickButton({ row, picking }: { row: Row; picking: Picking }) {
+  const on = picking.picked.has(row.key);
+  return (
+    <button type="button" class="acc-pick" aria-pressed={on} aria-label={`${on ? "Remove" : "Add"} ${row.name}`} onClick={() => picking.toggle(row.key)}>
+      {on ? "Added" : "Add"}
+    </button>
+  );
+}
+
+/** One page of a list, going back to the first page when `resetKey` (the filters) changes. */
+function usePage<T>(list: T[], size: number, resetKey: string) {
+  const [state, setState] = useState({ key: resetKey, page: 0 });
+  // Stored during render, so undoing a filter change does not jump back to the old page.
+  if (state.key !== resetKey) setState({ key: resetKey, page: 0 });
+  const pages = Math.max(1, Math.ceil(list.length / size));
+  const page = state.key === resetKey ? Math.min(state.page, pages - 1) : 0;
+  return { page, pages, items: list.slice(page * size, (page + 1) * size), go: (n: number) => setState({ key: resetKey, page: n }) };
+}
+
+/** First, last and the pages around the current one; 0 stands for a gap. */
+function pageNumbers(page: number, pages: number): number[] {
+  const wanted = [...new Set([1, page, page + 1, page + 2, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  return wanted.flatMap((n, i) => (i && n - wanted[i - 1]! > 1 ? [0, n] : [n]));
+}
+
+function Pager({ page, pages, go, label, anchor }: { page: number; pages: number; go: (n: number) => void; label: string; anchor: string }) {
+  if (pages < 2) return null;
+  const to = (n: number) => {
+    go(n);
+    document.getElementById(anchor)?.scrollIntoView({ block: "start" });
+  };
+  return (
+    <nav class="acc-pager" aria-label={`${label} pages`}>
+      <button type="button" disabled={page === 0} onClick={() => to(page - 1)}>
+        Previous
+      </button>
+      {pageNumbers(page, pages).map((n, i) =>
+        n === 0 ? (
+          <span key={`gap${i}`} class="muted">
+            …
+          </span>
+        ) : (
+          <button type="button" key={n} aria-current={n === page + 1 ? "page" : undefined} aria-label={`Page ${n}`} onClick={() => to(n - 1)}>
+            {n}
+          </button>
+        ),
+      )}
+      <button type="button" disabled={page === pages - 1} onClick={() => to(page + 1)}>
+        Next
+      </button>
+    </nav>
+  );
+}
+
+function BuyTable({ rows, icons, ix, picking, resetKey }: { rows: Row[]; icons: IconTable; ix: Index; picking: Picking; resetKey: string }) {
+  const { items, ...pager } = usePage(rows, PAGE_SIZE, resetKey);
   if (!rows.length) return <p class="muted">Nothing matches these filters.</p>;
   return (
     <>
@@ -120,15 +179,18 @@ function BuyTable({ rows, icons, ix, sort }: { rows: Row[]; icons: IconTable; ix
           <tr>
             <th scope="col">Accessory</th>
             <th scope="col" class="num">MP</th>
-            <th scope="col" class="num">Cost</th>
+            <th scope="col" class="num">Lowest BIN</th>
+            <th scope="col" class="num">Cheapest</th>
             <th scope="col" class="num">Per MP</th>
             <th scope="col">How</th>
-            <th scope="col" class="num">Running total</th>
+            <th scope="col">
+              <span class="acc-hidden">Add to your total</span>
+            </th>
           </tr>
         </thead>
         <tbody>
-          {rows.slice(0, shown).map((r, i) => (
-            <tr key={r.key}>
+          {items.map((r) => (
+            <tr key={r.key} class={picking.picked.has(r.key) ? "acc-picked" : ""}>
               <td data-label="Accessory">
                 <span class="acc-name">
                   <Icon icons={icons} id={r.id} />
@@ -141,10 +203,21 @@ function BuyTable({ rows, icons, ix, sort }: { rows: Row[]; icons: IconTable; ix
                   </span>
                 </span>
               </td>
-              <td data-label="MP" class="num acc-mp">
-                +{r.gain}
+              <td data-label="MP" class="num">
+                <span class="acc-mp">+{r.gain}</span>
+                {picking.bagMp !== null && <span class="acc-sub">{picking.bagMp + r.gain} total</span>}
               </td>
-              <td data-label="Cost" class="num acc-coin">
+              <td data-label="Lowest BIN" class="num">
+                {r.buy === null ? (
+                  <span class="muted">{r.method === "stored" ? "—" : "not listed"}</span>
+                ) : (
+                  <>
+                    <span class="acc-coin">{coins(r.buy)}</span>
+                    {r.buyMarket === "bazaar" && <span class="acc-sub">Bazaar</span>}
+                  </>
+                )}
+              </td>
+              <td data-label="Cheapest" class="num acc-coin">
                 {r.cost === null ? "?" : r.cost === 0 ? "free" : coins(r.cost)}
               </td>
               <td data-label="Per MP" class="num">
@@ -156,47 +229,98 @@ function BuyTable({ rows, icons, ix, sort }: { rows: Row[]; icons: IconTable; ix
                   <Details row={r} ix={ix} />
                 </details>
               </td>
-              <td data-label="Running total" class="num muted">
-                {coins(totals[i]!.cost)} · +{totals[i]!.gain}
+              <td class="acc-pick-cell">
+                <PickButton row={r} picking={picking} />
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      {rows.length > shown && (
-        <button type="button" class="acc-more" onClick={() => setShown(shown + PAGE)}>
-          Show {Math.min(PAGE, rows.length - shown)} more of {rows.length - shown}
-        </button>
-      )}
+      <Pager {...pager} label="Buy or craft" anchor="buy" />
     </>
   );
 }
 
-function EarnList({ rows, icons }: { rows: Row[]; icons: IconTable }) {
+function EarnList({ rows, icons, picking, resetKey }: { rows: Row[]; icons: IconTable; picking: Picking; resetKey: string }) {
+  const { items, ...pager } = usePage(rows, EARN_PAGE_SIZE, resetKey);
   if (!rows.length) return <p class="muted">Nothing left to earn with these filters.</p>;
   return (
-    <ul class="acc-earn">
-      {rows.map((r) => (
-        <li key={r.key}>
-          <Icon icons={icons} id={r.id} />
-          <div>
-            <p>
-              <span class={rarityClass(r.rarity)}>{r.name}</span> <span class="acc-mp">+{r.gain} MP</span>
-              {r.soulbound === "coop" && <span class="acc-sub"> · shared with your co-op</span>}
-            </p>
-            <p class="small">{r.obtain || "Hypixel gives no description."}</p>
-            {r.requirement && <p class="small muted">Requires {r.requirement}.</p>}
-            {r.wiki && (
-              <p class="small">
-                <a href={r.wiki} rel="noopener">
-                  Wiki page
-                </a>
+    <>
+      <ul class="acc-earn">
+        {items.map((r) => (
+          <li key={r.key} class={picking.picked.has(r.key) ? "acc-picked" : ""}>
+            <Icon icons={icons} id={r.id} />
+            <div>
+              <p>
+                <span class={rarityClass(r.rarity)}>{r.name}</span> <span class="acc-mp">+{r.gain} MP</span>
+                {picking.bagMp !== null && <span class="muted small"> ({picking.bagMp + r.gain} total)</span>}
+                {r.soulbound === "coop" && <span class="acc-sub"> · shared with your co-op</span>}
               </p>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
+              <p class="small">{r.obtain || "Hypixel gives no description."}</p>
+              {r.requirement && <p class="small muted">Requires {r.requirement}.</p>}
+              {r.wiki && (
+                <p class="small">
+                  <a href={r.wiki} rel="noopener">
+                    Wiki page
+                  </a>
+                </p>
+              )}
+            </div>
+            <PickButton row={r} picking={picking} />
+          </li>
+        ))}
+      </ul>
+      <Pager {...pager} label="Earn it yourself" anchor="earn" />
+    </>
+  );
+}
+
+/** The picks' total, stuck to the bottom of the screen while anything is picked. */
+function PlanBar({ total, picking, clear }: { total: Plan; picking: Picking; clear: () => void }) {
+  const picks = total.counted.length;
+  if (!picks) return null;
+  return (
+    <section class="acc-plan" aria-label="Your picks">
+      <div class="acc-plan-totals" aria-live="polite">
+        <p>
+          <span class="muted small">Total cost</span>
+          <span class="acc-big acc-coin">{coins(total.cost)}</span>
+        </p>
+        <p>
+          <span class="muted small">{picking.bagMp === null ? "Magical Power added" : "Your Magical Power"}</span>
+          <span class="acc-big acc-mp">{picking.bagMp === null ? `+${total.gain}` : `${picking.bagMp} → ${picking.bagMp + total.gain}`}</span>
+        </p>
+        <p class="small muted">
+          {picks} picked{picking.bagMp !== null && `, +${total.gain} MP`}
+          {total.unpriced > 0 && `. ${total.unpriced} without a price, not in the total`}
+          {total.earned > 0 && `. ${total.earned} to earn yourself`}
+        </p>
+        <button type="button" class="acc-pick" onClick={clear}>
+          Clear
+        </button>
+      </div>
+      <details>
+        <summary class="small">Show picks</summary>
+        <ul>
+          {total.counted.map((r) => (
+            <li key={r.key}>
+              <span class={rarityClass(r.rarity)}>{r.name}</span>
+              <span class="small muted">
+                +{r.gain} MP · {r.method === "earn" ? "earn it" : r.cost === null ? "no price" : r.cost === 0 ? "free" : coins(r.cost)}
+              </span>
+              <PickButton row={r} picking={picking} />
+            </li>
+          ))}
+          {total.covered.map(({ row, by }) => (
+            <li key={row.key}>
+              <span class={rarityClass(row.rarity)}>{row.name}</span>
+              <span class="small muted">not counted: same family as {by.name}</span>
+              <PickButton row={row} picking={picking} />
+            </li>
+          ))}
+        </ul>
+      </details>
+    </section>
   );
 }
 
@@ -213,6 +337,8 @@ export default function AccessoryPlanner({ icons }: { icons: IconTable }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [outage, setOutage] = useState(false);
+  const [picked, setPicked] = useState<ReadonlySet<string>>(new Set<string>());
+  const shownFor = useRef("");
 
   const setF = (change: Partial<Filters>) =>
     setFilters((f) => {
@@ -245,6 +371,10 @@ export default function AccessoryPlanner({ icons }: { icons: IconTable }) {
   async function applyProfile(a: ProfilesAnswer, id: string) {
     const p = a.profiles.find((x) => x.profile_id === id);
     setScan(null);
+    // Picks are about one profile's missing accessories; those made before any lookup carry over to the first one.
+    const who = `${a.uuid}:${id}`;
+    if (shownFor.current && shownFor.current !== who) setPicked(new Set<string>());
+    shownFor.current = who;
     if (!p) return;
     try {
       setScan(await scanOwned(p.members?.[a.uuid], ids));
@@ -284,6 +414,19 @@ export default function AccessoryPlanner({ icons }: { icons: IconTable }) {
   const earn = useMemo(() => sortEarn(result.earn, filters), [result, filters]);
   const unpriced = result.rows.filter((r) => r.cost === null).length;
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+  // From every row, not the filtered ones: a pick stays in the total when a filter hides it.
+  const total = useMemo(() => plan([...result.rows, ...result.earn], picked), [result, picked]);
+  const picking: Picking = {
+    picked,
+    toggle: (key) =>
+      setPicked((old) => {
+        const next = new Set(old);
+        if (!next.delete(key)) next.add(key);
+        return next;
+      }),
+    bagMp: scan?.inventoryApi ? result.bagMp : null,
+  };
+  const resetKey = JSON.stringify(filters);
 
   const priceLine = prices.loading
     ? "Loading prices…"
@@ -429,9 +572,9 @@ export default function AccessoryPlanner({ icons }: { icons: IconTable }) {
         Buy or craft <span class="acc-count">{rows.length}</span>
       </h2>
       <p class="small muted acc-explain">
-        Cost per Magical Power gained: the cheapest of buying it and crafting it, after what its family already gives you. Crafting costs every ingredient at market price, including ones you already have.
+        Cost per Magical Power gained: the cheapest of buying it and crafting it, after what its family already gives you. Crafting costs every ingredient at market price, including ones you already have. Add accessories to see their total cost and the Magical Power you'd have.
       </p>
-      <BuyTable rows={rows} icons={icons} ix={ix} sort={filters.sort} />
+      <BuyTable rows={rows} icons={icons} ix={ix} picking={picking} resetKey={resetKey} />
 
       <h2 id="earn">
         Earn it yourself <span class="acc-count">{earn.length}</span>
@@ -439,9 +582,10 @@ export default function AccessoryPlanner({ icons }: { icons: IconTable }) {
       <p class="small muted acc-explain">
         Soulbound: quest, race, milestone and shop rewards that can't be bought from other players, so they have no price. Most Magical Power first.
       </p>
-      <EarnList rows={earn} icons={icons} />
+      <EarnList rows={earn} icons={icons} picking={picking} resetKey={resetKey} />
 
       <p class="small muted acc-prices">{priceLine}</p>
+      <PlanBar total={total} picking={picking} clear={() => setPicked(new Set<string>())} />
     </div>
   );
 }
