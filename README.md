@@ -187,6 +187,11 @@ own icons. The last argument is the mod's icon table: the player pages show any 
 essences) from API answers, so those textures are kept too, with NEU's heads for pets, shards and essences and
 Minecraft's own textures (dyed leather tinted) for plain items.
 
+The weekly accessory-list workflow does this on its own when a new accessory has no icon:
+`scripts/fetch-icon-sources.mjs` downloads the same FurfSky Reborn and Minecraft versions the `sources` in
+`icons.generated.json` name, the newest Hypixel pack and the mod's table (checksums verified), then it runs the import.
+`node scripts/check-accessory-icons.mjs` lists accessories still without an icon.
+
 ## License
 
 The [MIT License](LICENSE) covers the code and the project's own content (logo, stat symbols, fallback icons). It does
