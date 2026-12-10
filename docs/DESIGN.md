@@ -51,10 +51,16 @@ Menu button (a `<details>`, no script) with the download button reduced to its a
 
 ## Navigation
 
-The header holds Guides, a Tools menu (`src/lib/tools.ts`: also the home page cards) and Reference; About and player
+The header holds Guides, a Tools menu (`src/lib/tools.ts`: also in the home page menu) and Reference; About and player
 lookup are in the footer and the phone menu. On the right are the last player looked up (kept in this browser,
 `src/lib/me.ts`, which also fills every name box) and one search over players, guides, reference entries, mobs and armor
 sets, opened with `/` or Ctrl+K. Guide contents mark the current section, and below 1000 px stick to the top.
+
+## Home menu
+
+Beside the intro and player lookup, every page of the site is an item in a chest menu: a raised panel of inventory slots,
+four across, each with its name under it. Hover or keyboard focus opens an item tooltip with one line about the page;
+below 480 px the tooltips are off and a tap opens the page.
 
 ## Skill tabs
 

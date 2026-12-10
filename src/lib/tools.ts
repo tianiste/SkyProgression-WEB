@@ -1,4 +1,4 @@
-/** The site's tools: the header's Tools menu, the home page cards and the search are all built from this list. */
+/** The site's tools: the header's Tools menu, the home page menu and the search are all built from this list. */
 export const TOOLS = [
   { href: "/magic-find/", label: "Magic Find", title: "Magic Find planner", text: "The cheapest Magic Find to buy next." },
   { href: "/accessories/", label: "Accessories", title: "Accessories", text: "The cheapest Magical Power you don't have yet." },
