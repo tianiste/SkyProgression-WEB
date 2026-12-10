@@ -5,7 +5,7 @@
 //   whether they are soulbound (quest and milestone rewards: never on the market) and Hypixel's own "obtainment" text.
 // - NotEnoughUpdates-REPO constants/misc.json: accessory families (talisman_upgrades: only the best of a family counts)
 //   and the accessories that give no Magical Power (ignored_talisman).
-// - NotEnoughUpdates-REPO items/<ID>.json: crafting, forge, shop and trade recipes, and the wiki link.
+// - NotEnoughUpdates-REPO items/<ID>.json: crafting, forge and shop recipes, and the wiki link.
 // Prices are not stored here: the page reads them live. Run again (or let .github/workflows/accessories.yml run it) to
 // pick up new accessories.
 import fs from "node:fs";
@@ -89,10 +89,9 @@ function recipesOf(neu) {
     } else if (r.type === "npc_shop") {
       for (const p of [r.cost ?? []].flat()) addPart(parts, p);
       list.push({ kind: "shop", parts });
-    } else if (r.type === "trade") {
-      for (const p of [r.cost ?? []].flat()) addPart(parts, p);
-      list.push({ kind: "trade", parts });
     }
+    // "trade" entries are left out: they price Dark Auction and event-drop accessories at a few emeralds (the Ender
+    // Artifact at 312 Enchanted Emeralds), which the wiki does not list and the Auction House prices contradict.
   }
   // One of each identical recipe.
   const seen = new Set();

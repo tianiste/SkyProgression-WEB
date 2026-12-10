@@ -1254,14 +1254,6 @@
    "name": "Blood God Crest",
    "rarity": "COMMON",
    "obtain": "Dropped rarely from Shiny Pigs during the Year Of Pig.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "EMERALD": 100
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blood_God_Crest"
   },
   {
@@ -1696,14 +1688,6 @@
    "rarity": "UNCOMMON",
    "soulbound": "solo",
    "obtain": "Earned by completing all objectives in one of the Dungeon Hub races.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "EMERALD": 100
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cat_Talisman"
   },
   {
@@ -1761,14 +1745,6 @@
    "rarity": "EPIC",
    "soulbound": "solo",
    "obtain": "Upgrade earned by completing all objectives in three of the Dungeon Hub races.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "ENCHANTED_EMERALD": 32
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cheetah_Talisman"
   },
   {
@@ -1815,14 +1791,6 @@
    "rarity": "RARE",
    "soulbound": "solo",
    "obtain": "Upgrade earned by purchasing even more items at the Dark Auction.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "ENCHANTED_EMERALD": 38
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crooked_Artifact"
   },
   {
@@ -1961,14 +1929,6 @@
    "rarity": "COMMON",
    "museum": true,
    "obtain": "Purchased during the Year Of Pig.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "ENCHANTED_EMERALD": 35
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dante%27s_Talisman"
   },
   {
@@ -2195,14 +2155,6 @@
    "name": "Ender Artifact",
    "rarity": "EPIC",
    "obtain": "Purchased at the Dark Auction.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "ENCHANTED_EMERALD": 312
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ender_Artifact"
   },
   {
@@ -2656,14 +2608,6 @@
    "rarity": "RARE",
    "soulbound": "solo",
    "obtain": "Earned by reaching Cluckpoint 3 in the Chicken Race on Winter Island.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "ENCHANTED_EMERALD": 8
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frozen_Chicken"
   },
   {
@@ -3178,14 +3122,6 @@
    "name": "Intimidation Talisman",
    "rarity": "COMMON",
    "obtain": "Purchased from the Adventurer.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "EMERALD": 100
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Intimidation_Talisman"
   },
   {
@@ -3481,14 +3417,6 @@
    "rarity": "RARE",
    "soulbound": "solo",
    "obtain": "Upgrade earned by completing all objectives in two of the Dungeon Hub races.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "ENCHANTED_EMERALD": 6
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lynx_Talisman"
   },
   {
@@ -4139,14 +4067,6 @@
    "rarity": "RARE",
    "soulbound": "solo",
    "obtain": "Earned by completing Enderman Sanctuary race in 48s or less.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "EMERALD": 100
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pig%27s_Foot"
   },
   {
@@ -4226,14 +4146,6 @@
    "rarity": "COMMON",
    "museum": true,
    "obtain": "Dropped rarely from Shiny Pigs during the Year Of Pig.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "EMERALD": 200
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potato_Talisman"
   },
   {
@@ -5052,14 +4964,6 @@
    "name": "Skeleton Talisman",
    "rarity": "COMMON",
    "obtain": "Purchased from the Adventurer.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "EMERALD": 10
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Skeleton_Talisman"
   },
   {
@@ -6028,14 +5932,6 @@
    "name": "Wither Artifact",
    "rarity": "EPIC",
    "obtain": "Purchased at the Dark Auction.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "ENCHANTED_EMERALD": 312
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wither_Artifact"
   },
   {
@@ -6078,14 +5974,6 @@
    "rarity": "UNCOMMON",
    "soulbound": "solo",
    "obtain": "Earned by completing the Woods Race in The Park in 32s or less.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "EMERALD": 100
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Paw"
   },
   {
@@ -6170,14 +6058,6 @@
    "name": "Zombie Talisman",
    "rarity": "COMMON",
    "obtain": "Purchased from the Adventurer.",
-   "recipes": [
-    {
-     "kind": "trade",
-     "parts": {
-      "EMERALD": 10
-     }
-    }
-   ],
    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Talisman"
   }
  ],

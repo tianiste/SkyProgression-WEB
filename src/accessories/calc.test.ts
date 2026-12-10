@@ -125,3 +125,16 @@ test("the shipped catalog joins upgrade chains missing from NotEnoughUpdates' ta
   assert.equal(rows.find((r) => r.id === "HASTE_TALISMAN"), undefined);
   assert.equal(rows.find((r) => r.id === "WOLF_ARTIFACT")?.gain, mpOf("WOLF_ARTIFACT", "EPIC") - mpOf("WOLF_RING", "RARE"));
 });
+
+test("Dark Auction accessories are priced at their lowest BIN, not an emerald trade", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const real = new Index(JSON.parse(await readFile(new URL("../data/accessories.json", import.meta.url), "utf8")) as Catalog);
+  const rows = evaluate(real, none, {
+    ENDER_ARTIFACT: { buy: 177_100_000, market: "ah" },
+    WITHER_ARTIFACT: { buy: 56_400_000, market: "ah" },
+    ENCHANTED_EMERALD: { buy: 2000, market: "bazaar" },
+  }).rows;
+  const sorted = applyFilters(rows, DEFAULT_FILTERS).map((r) => r.id);
+  assert.equal(rows.find((r) => r.id === "ENDER_ARTIFACT")!.cost, 177_100_000);
+  assert.ok(sorted.indexOf("WITHER_ARTIFACT") < sorted.indexOf("ENDER_ARTIFACT"));
+});
