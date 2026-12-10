@@ -4,7 +4,7 @@ import type { ProfilesAnswer } from "../../magic-find/profile";
 import { levelFromXp, loadProfiles } from "../../magic-find/profile";
 import { BESTIARY_MF_PER_TIER } from "../../magic-find/progress";
 import { LookupError, NAME, age, profileLabel } from "../../lib/player";
-import { ACTIVITIES, FAMILIES, USED_ACTIVITIES, activityName, family, familyInputs, familyKills } from "../../bestiary/families";
+import { ACTIVITIES, FAMILIES, USED_ACTIVITIES, activityName, family, familyByName, familyInputs, familyKills } from "../../bestiary/families";
 import type { FamilyIcons } from "../../bestiary/icons";
 import { hasMobIcon } from "../../bestiary/mob-icons";
 import { MobIcon } from "../MobIcon";
@@ -52,6 +52,15 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
     setTipOpen(false);
     rerender(0);
   };
+  // /bestiary/?mob=<name> (the site search links here) shows that family.
+  useEffect(() => {
+    const mob = new URLSearchParams(location.search).get("mob")?.slice(0, 40);
+    if (!mob) return;
+    update((st) => {
+      st.filters = { ...NO_FILTERS, search: mob };
+      st.pinned = familyByName(mob)?.id ?? null;
+    });
+  }, []);
   // The activity row scrolls sideways on phones: keep the picked activity in view.
   const actsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {

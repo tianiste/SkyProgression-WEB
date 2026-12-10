@@ -1,8 +1,8 @@
 // Only for Cloudflare preview builds of pull requests: `npx wrangler preview --config wrangler.preview.jsonc`.
-// Production stays on `npx wrangler deploy`, which sets itself up because the repo has no default wrangler.jsonc.
+// Production is `npx wrangler deploy` with wrangler.jsonc; keep the two "assets" blocks the same.
 {
   "name": "skyprogression-web",
   "compatibility_date": "2026-10-23",
-  "assets": { "directory": "./dist" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
   "previews": {}
 }

@@ -915,7 +915,11 @@
     margin: 0.5rem 0 0.75rem;
   }
   .player-head .skill-tabs ul {
+    flex-wrap: nowrap;
     gap: 0.25rem;
+  }
+  .player-head .skill-tabs li {
+    flex: 1 1 0;
   }
   .player-head .skill-tabs a {
     flex-direction: column;
@@ -931,14 +935,15 @@
     margin-bottom: 0.5rem;
   }
 
-  /* Page tabs wrap instead of running off the edge. */
+  /* Page tabs stay on one row and scroll sideways; the fade says there is more. */
   .player-tabs ul {
-    flex-wrap: wrap;
-    overflow-x: visible;
     gap: 0 1rem;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    padding-right: 2rem;
   }
   .player-tabs a {
-    padding: 0.45rem 0;
+    padding: 0.6rem 0;
   }
 }
 

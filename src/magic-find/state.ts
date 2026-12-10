@@ -4,6 +4,7 @@ import { ACTIVITIES, BOSSES, SOURCES } from "./sources";
 import { MOBS } from "./mobs";
 import type { Quote } from "./price-spec";
 import { BESTIARY_MF_PER_TIER } from "./progress";
+import { rememberedName } from "../lib/me";
 
 export interface State {
   act: ActivityId;
@@ -76,7 +77,10 @@ export function load(): State {
   } catch {
     raw = null;
   }
-  if (!raw || typeof raw !== "object") return s;
+  if (!raw || typeof raw !== "object") {
+    s.name = rememberedName();
+    return s;
+  }
   if (ACTIVITIES.some((a) => a.id === raw.act)) s.act = raw.act as ActivityId;
   if (BOSSES.some((b) => b.id === raw.boss)) s.boss = raw.boss as BossId;
   s.own = boolMap(raw.own) as Record<string, boolean>;
@@ -85,7 +89,7 @@ export function load(): State {
   s.slayers = numberMap(raw.slayers);
   if (raw.tog && typeof raw.tog === "object") s.tog = boolMap(raw.tog);
   s.budget = num(raw.budget) ?? s.budget;
-  if (typeof raw.name === "string") s.name = raw.name;
+  s.name = (typeof raw.name === "string" && raw.name) || rememberedName();
   if (typeof raw.mob === "string" && MOBS.some((m) => m.id === raw.mob)) s.mob = raw.mob;
   s.kph = numberMap(raw.kph) as Record<string, number>;
   s.bestiary = numberMap(raw.bestiary) as Record<string, number>;

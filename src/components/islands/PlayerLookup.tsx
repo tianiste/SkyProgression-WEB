@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { API_NAMES, apply, count, requestChecklist, reset, type Answer } from "../../lib/checklist";
 import { LookupError, profileLabel, type LookupKind } from "../../lib/player";
 import { SITE } from "../../config";
+import { rememberedName } from "../../lib/me";
 
 /**
  * "Check a player" on a guide page: sends the guide's requirements and a player name to the API, then ticks off the
@@ -64,6 +65,8 @@ export default function PlayerLookup({ guide, total, tiers = ["Budget setup", "M
     if (player) {
       setName(player);
       void check(player, q.get("profile") ?? "");
+    } else {
+      setName(rememberedName());
     }
   }, []);
 

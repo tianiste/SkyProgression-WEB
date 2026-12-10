@@ -8,6 +8,7 @@ import { emptyPrices, loadPrices } from "../../accessories/prices";
 import type { IconTable } from "../../accessories/icons";
 import type { ProfilesAnswer } from "../../magic-find/profile";
 import { loadProfiles } from "../../magic-find/profile";
+import { rememberedName } from "../../lib/me";
 import { LookupError, NAME, age, coins, num, profileLabel } from "../../lib/player";
 import { SITE } from "../../config";
 import data from "../../data/accessories.json";
@@ -235,6 +236,8 @@ export default function AccessoryPlanner({ icons }: { icons: IconTable }) {
     if (NAME.test(fromUrl)) {
       setName(fromUrl);
       void lookup(fromUrl);
+    } else {
+      setName(rememberedName());
     }
     return () => clearInterval(timer);
   }, []);

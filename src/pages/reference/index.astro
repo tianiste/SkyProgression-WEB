@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import Cards from "../../components/Cards.astro";
+
+const pages = [
+  { href: "/reference/stats/", title: "Mining stat sources", text: "Where every mining stat comes from: gear, pets, HOTM, accessories and more." },
+  { href: "/reference/attributes/", title: "Attributes", text: "Mining, foraging and fishing attributes, their shards and effects." },
+  { href: "/guides/hotm-trees/", title: "Heart of the Mountain trees", text: "HOTM trees for powder, Glacite and Scatha." },
+];
+---
+
+<Base title="Reference" description="Mining stat sources, attributes and Heart of the Mountain trees for Hypixel SkyBlock.">
+  <h1>Reference</h1>
+  <Cards cards={pages} label="Reference pages" />
+</Base>

@@ -1,5 +1,5 @@
 import type { ComponentChildren } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { ItemIcon } from "./ItemIcon";
 import { VIEWS, age, load, pageUrl, profileLabel, readQuery, LookupError, NAME, type Common, type Option, type Query, type View } from "../../lib/player";
 import { SKILLS } from "../../lib/skills";
@@ -96,6 +96,13 @@ export function Shell<T extends Common>({ view, state, prices = false, cost = fa
   const known = data || !error || error.retry;
   const phone = usePhone();
   const [optionsOpen, setOptionsOpen] = useState(false);
+  // The page tabs scroll sideways on phones: keep the current one in view.
+  const tabsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const row = tabsRef.current?.querySelector<HTMLElement>("ul");
+    const on = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (row && on) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - 16);
+  }, [view, known]);
   const methodId = view === "hotm" ? q?.method || "MF_GEMS" : data?.method;
   const summary = data ? [
     data.methods.find((m) => m.id === methodId)?.label,
@@ -167,7 +174,7 @@ export function Shell<T extends Common>({ view, state, prices = false, cost = fa
             {costIgnored && <> · costs at instant-buy</>}
           </p>
         )}
-        {known && <nav class="player-tabs" aria-label="Mining pages">
+        {known && <nav class="player-tabs" aria-label="Mining pages" ref={tabsRef}>
           <ul>
             {VIEWS.map((v) => (
               <li key={v.id}><a href={tab(v.id)} aria-current={v.id === view ? "page" : undefined}>{v.label}</a></li>

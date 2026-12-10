@@ -32,7 +32,7 @@ npm test          # unit tests (Node's test runner): the Bestiary planner and it
 | `src/schema/guide.ts` | The guide data model (zod); also served as JSON Schema at `/schema/guide.json` |
 | `src/data/` | Perk layout, item names, credited people |
 | `src/lib/skills.ts`, `src/lib/categories.ts` | The skills, in tab order, and the guide categories under each |
-| `src/pages/` | Routes: `/`, `/guides` (a tab per skill: `#mining`, `#foraging`, `#fishing`), `/guides/<guide>` (with its HOTM trees), `/player`, `/magic-find`, `/bestiary`, `/reference/*`, `/about` |
+| `src/pages/` | Routes: `/`, `/guides` (a tab per skill: `#mining`, `#foraging`, `#fishing`), `/guides/<guide>` (with its HOTM trees), `/player`, `/magic-find`, `/bestiary`, `/reference` (an index) and `/reference/*`, `/about`, and `/search.json` (what the header search can open) |
 | `src/pages/player-page/` | Static shells for `/player/<name>/` (Mining: Overview, `gear/`, `upgrades/`, `methods/`, `start/`, `hotm/`) and `/player/<name>/foraging/` and `/player/<name>/fishing/` (the upgrade paths) |
 | `src/magic-find/`, `src/components/magic-find/`, `src/components/islands/MagicFindPlanner.tsx` | The Magic Find planner at `/magic-find/` (see below) |
 | `src/bestiary/`, `src/components/islands/BestiaryHunt.tsx` | The Bestiary guide at `/bestiary/` (see below) |
@@ -164,8 +164,9 @@ node scripts/import-bestiary.mjs <NEU-REPO constants/bestiary.json> <NEU commit>
 
 The site is static and hosted on Cloudflare Pages: build command `npm run build`, output directory `dist`.
 `public/_redirects` holds the redirects. CI builds every push and runs Lighthouse on a guide page. Preview builds of a
-branch use `npx wrangler preview --config wrangler.preview.jsonc`; do not rename that file to `wrangler.jsonc`, because
-production would then deploy from it.
+branch use `npx wrangler preview --config wrangler.preview.jsonc`; production (`npx wrangler deploy`) reads
+`wrangler.jsonc`. Both set `not_found_handling`, without which a missing page is an empty response instead of the 404 page.
+The player API only answers `skyprogression.dev` and `localhost:4321`, so lookups fail on preview URLs.
 
 ## Icons
 

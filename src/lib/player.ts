@@ -4,13 +4,14 @@
  * rewrites them to the static shells under /player-page/ (public/_redirects), the dev server does the same in middleware.
  */
 import { SITE } from "../config";
+import { rememberName } from "./me";
 
 export const VIEWS = [
   { id: "overview", label: "Overview" },
   { id: "gear", label: "Gear" },
   { id: "upgrades", label: "Upgrades" },
   { id: "methods", label: "Methods" },
-  { id: "start", label: "Start with" },
+  { id: "start", label: "Best owned" },
   { id: "hotm", label: "HOTM" },
 ] as const;
 export type View = (typeof VIEWS)[number]["id"];
@@ -338,7 +339,10 @@ export async function load<T extends Common>(q: Query, signal?: AbortSignal): Pr
   if (q.gear) params.set("gear", q.gear);
   const url = `${SITE.api}/player?${params}`;
   const hit = cache.get(url);
-  if (hit) return hit as T;
+  if (hit) {
+    rememberName((hit as T).player);
+    return hit as T;
+  }
   let response: Response;
   try {
     response = await fetch(url, { signal });
@@ -351,6 +355,7 @@ export async function load<T extends Common>(q: Query, signal?: AbortSignal): Pr
   if (!response.ok) throw lookupError(response.status, body.code, body.error, q.name);
   if (cache.size > 24) cache.clear();
   cache.set(url, body as T);
+  rememberName(body.player);
   return body as T;
 }
 

@@ -17,8 +17,12 @@
 </form>
 
 <script>
+  import { rememberedName } from "../lib/me";
+
   // Skip the hop through /player/?name=X when scripts run.
   const form = document.querySelector<HTMLFormElement>("form[data-lookup]")!;
+  const input = form.elements.namedItem("name") as HTMLInputElement;
+  if (!input.value) input.value = rememberedName();
   form.addEventListener("submit", (e) => {
     const submitter = (e as SubmitEvent).submitter as HTMLButtonElement | null;
     if (submitter?.getAttribute("formaction")) return;

@@ -2,6 +2,8 @@
 import Base from "../layouts/Base.astro";
 import LookupBox from "../components/LookupBox.astro";
 import GuideList from "../components/GuideList.astro";
+import Cards from "../components/Cards.astro";
+import { TOOLS } from "../lib/tools";
 import { SITE } from "../config";
 import ModrinthButton from "../components/ModrinthButton.astro";
 ---
@@ -10,13 +12,13 @@ import ModrinthButton from "../components/ModrinthButton.astro";
   <section class="hero">
     <div class="intro">
       <h1>SkyBlock guides and player lookup</h1>
-      <p class="lead">
-        Mining, foraging and fishing guides checked against your profile. Plus a <a href="/bestiary/">Bestiary</a> and
-        <a href="/magic-find/">Magic Find</a> planner, and every <a href="/gear/">armor set</a> side by side.
-      </p>
+      <p class="lead">Mining, foraging and fishing guides checked against your profile.</p>
     </div>
     <LookupBox />
   </section>
+
+  <h2 class="tools-title">Tools</h2>
+  <Cards cards={TOOLS} label="Tools" />
 
   <h2 class="guides-title">Guides <a class="all" href="/guides/">All guides with summaries</a></h2>
   <GuideList headingLevel={3} showSummary={false} />
@@ -53,6 +55,9 @@ import ModrinthButton from "../components/ModrinthButton.astro";
       grid-template-columns: minmax(0, 1fr);
       padding-bottom: 1.5rem;
     }
+  }
+  .tools-title {
+    margin: 2rem 0 0;
   }
   .guides-title {
     display: flex;
