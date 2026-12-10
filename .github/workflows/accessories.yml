@@ -1,0 +1,37 @@
+name: Accessory list
+
+# Once a week, rebuild src/data/accessories.json from Hypixel's item list and NotEnoughUpdates-REPO, so new accessories
+# appear on /accessories/ without anyone editing the site. Prices are live on the page and need no job. When the list
+# changed and the site still builds, the new list is committed to main (which deploys it).
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: node scripts/import-accessories.mjs
+      - name: Commit if the list changed
+        run: |
+          # The date line changes every run; only commit when an accessory, family or recipe changed.
+          if git diff --quiet -I '"generatedAt"' -- src/data/accessories.json; then
+            echo "No accessory changes."
+            exit 0
+          fi
+          npm ci
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/accessories.json
+          git commit -m "Accessory list: update from Hypixel and NotEnoughUpdates-REPO"
+          git push
