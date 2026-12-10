@@ -10,7 +10,8 @@ source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
 updated: 2026-12-07
 where: The big Fig trees on Galatea, cut along a waypoint route.
 blocks:
-  - "About 400 Sweep: one hit clears a whole branch (route guidance)"
+  - text: "About 400 Sweep: one hit clears a whole branch (route guidance)"
+    callout: { label: Pre-0.27 figure, note: "The 400 Sweep figure dates from June 2026. Patch 0.27 (4 Aug 2026) then raised Fig toughness from 7 to 10, and the figure has not been retested since." }
   - "Fig toughness 10 on the trunk, half that on branches"
   - "Teleport between trees with an AOTV or an AOTE with Etherwarp Conduit"
 rates: []

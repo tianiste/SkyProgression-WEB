@@ -10,8 +10,10 @@ source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
 updated: 2026-12-07
 where: Everywhere you forage.
 blocks:
-  - "Most profitable wood: Helix, then Mangrove, then Fig; Fig depends least on ping"
-  - "About 400 Sweep to start big Fig trees"
+  - text: "Most profitable wood: Helix, then Mangrove, then Fig; Fig depends least on ping"
+    callout: { label: Rates disagree, note: "The Fig page's top estimate (about 100m coins per hour) is higher than the Mangrove page's (50m to 55m), the reverse of this ranking. Neither has been measured." }
+  - text: "About 400 Sweep to start big Fig trees"
+    callout: { label: Pre-0.27 figure, note: "The 400 Sweep figure dates from June 2026. Patch 0.27 (4 Aug 2026) then raised Fig toughness from 7 to 10, and the figure has not been retested since." }
 rates: []
 requirements: []
 ---

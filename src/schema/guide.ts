@@ -115,6 +115,9 @@ export const hotmPreset = z.strictObject({
   note: z.string().optional(),
 });
 
+/** A short badge beside one fact or rate that is old or disagrees with another page, explained under the box. */
+export const callout = z.strictObject({ label: z.string().max(24), note: z.string() });
+
 export const guideSchema = z.strictObject({
   title: z.string(),
   /** Matches the mod's MiningMethod names when the mod covers the method. */
@@ -126,8 +129,8 @@ export const guideSchema = z.strictObject({
   source: z.strictObject({ name: z.string(), posted: z.coerce.date().optional() }),
   updated: z.coerce.date(),
   where: z.string(),
-  blocks: z.array(z.string()).default([]),
-  rates: z.array(z.strictObject({ label: z.string(), value: z.string(), note: z.string().optional() })).default([]),
+  blocks: z.array(z.union([z.string(), z.strictObject({ text: z.string(), callout })])).default([]),
+  rates: z.array(z.strictObject({ label: z.string(), value: z.string(), note: z.string().optional(), callout: callout.optional() })).default([]),
   ratesMeasured: z.string().optional(),
   /**
    * Dated notices shown at the top: "outdated" when the author marked the source thread outdated, "stale" when a later

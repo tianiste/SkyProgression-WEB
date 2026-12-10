@@ -15,7 +15,7 @@ blocks:
   - "Contest points: 3 per 100 Fig logs, 10 per Tree Gift (Agatha)"
   - "Lowest toughness of the three Galatea-era woods, so the least Sweep is needed"
 rates:
-  - { label: Top setups, value: "about 100m coins per hour", note: "about 3.5m Fig collection per hour; community estimate" }
+  - { label: Top setups, value: "about 100m coins per hour", note: "about 3.5m Fig collection per hour; community estimate", callout: { label: Rankings disagree, note: "The Foraging Quick Reference ranks Mangrove above Fig for profit, but this estimate is about double the Mangrove page's top figure (50m to 55m). Neither has been measured." } }
   - { label: Mid setups, value: "about 60m coins per hour", note: community estimate }
   - { label: Agatha contest, value: "700k to 800k logs", note: with a good setup; community estimate }
 ratesMeasured: Community estimates, not measured by SkyProgression. Rates depend on route, ping and setup.
