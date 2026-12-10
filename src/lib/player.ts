@@ -67,7 +67,7 @@ export interface Source {
   condition: string;
   note: string;
 }
-export interface LedgerHead { stat: string; label: string; percent: boolean; total: number; attainable: number | null; attainableKnown: number; complete: boolean }
+export interface LedgerHead { stat: string; label: string; percent: boolean; total: number; attainable: number | null; attainableKnown: number; complete: boolean; wikiMax?: number | null }
 
 export interface DropValue {
   drop: { name: string; unit: string; perHour: number | null; source: string };
