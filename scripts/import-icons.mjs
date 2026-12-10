@@ -27,7 +27,7 @@ const modItems = modTable ? JSON.parse(fs.readFileSync(modTable, "utf8")).items 
 /** Items the player pages can show; kept even though no built page uses them. */
 const playerItems = new Set([...Object.keys(modItems), ...(map.player ?? [])]);
 
-/** Item IDs the site can show: everything in guide data plus the icon map. */
+/** Item IDs the site can show: everything in guide data, the icon map and the accessory list (/accessories/). */
 function wantedItems() {
   const ids = new Set();
   for (const f of fs.readdirSync(path.join(root, "src/content/guides"))) {
@@ -40,6 +40,9 @@ function wantedItems() {
     for (const id of Array.isArray(v) ? v : Object.values(v)) if (!id.startsWith("#")) ids.add(id);
   }
   for (const id of playerItems) ids.add(id);
+  const accessories = JSON.parse(fs.readFileSync(path.join(root, "src/data/accessories.json"), "utf8"));
+  for (const a of accessories.items) ids.add(a.id);
+  ids.add("RECOMBOBULATOR_3000");
   return [...ids].sort();
 }
 
@@ -103,7 +106,8 @@ const furfAssets = path.join(furfsky, "assets");
 const furfTexture = textureResolver(furfAssets, ["firmskyblock", "cittofirmgenerated"]);
 const fromFurfsky = (id) => furfTexture(`firmskyblock:item/${id.toLowerCase()}`);
 
-// Hypixel SkyBlock Resource Pack: hypixel_skyblock/items/item/**/<id>.json, an item definition pointing at a model.
+// Hypixel SkyBlock Resource Pack: the item definition the items resource names as the item's item_model
+// (hypixel_skyblock:item/<path> -> hypixel_skyblock/items/item/<path>.json), else hypixel_skyblock/items/item/**/<id>.json.
 // Only Hypixel's own namespace is used; the vanilla Minecraft files in the pack are not.
 let fromHypixel = () => null;
 if (hypixel) {
@@ -114,7 +118,8 @@ if (hypixel) {
   const hypTexture = textureResolver(hypAssets, ["hypixel_skyblock"]);
   const firstModel = (node) => {
     if (!node || typeof node !== "object") return null;
-    if (node.type === "minecraft:model" && typeof node.model === "string") return node.model;
+    // Item definitions name the type with or without the minecraft: namespace.
+    if ((node.type === "minecraft:model" || node.type === "model") && typeof node.model === "string") return node.model;
     for (const v of Object.values(node)) {
       const found = firstModel(v);
       if (found) return found;
@@ -122,7 +127,9 @@ if (hypixel) {
     return null;
   };
   fromHypixel = (id) => {
-    const file = index.get(id.toLowerCase());
+    const named = apiItems.get(id)?.im;
+    const byModel = named?.startsWith("hypixel_skyblock:item/") ? path.join(itemsDir, `${named.slice("hypixel_skyblock:item/".length)}.json`) : null;
+    const file = byModel && fs.existsSync(byModel) ? byModel : index.get(id.toLowerCase());
     if (!file) return null;
     const model = firstModel(JSON.parse(fs.readFileSync(file, "utf8")));
     return model?.startsWith("hypixel_skyblock:") ? hypTexture(model) : null;
@@ -153,12 +160,12 @@ const LEGACY = {
 };
 
 /**
- * The Minecraft item an item of the mod's table is in game, as a texture written to dest: leather dyed with its colour
+ * The Minecraft item an item is in game (the mod's table, else the items resource), as a texture written to dest: leather dyed with its colour
  * (base layer tinted, overlay on top), anything else as is. Paper and textureless heads are left out: in game those are
  * drawn by Hypixel's pack or a skin, so a sheet of paper or a Steve head would be the wrong picture.
  */
 function vanillaTexture(id, dest) {
-  const e = modItems[id];
+  const e = modItems[id] ?? apiItems.get(id);
   if (!e || e.m === "PAPER" || e.m === "SKULL_ITEM") return null;
   const name = LEGACY[`${e.m}:${e.d ?? 0}`] ?? LEGACY[e.m] ?? e.m.toLowerCase();
   const tex = fromMinecraft(`minecraft:${name}`);
@@ -180,10 +187,13 @@ function vanillaTexture(id, dest) {
   return png.width;
 }
 
-// Player head skins from Hypixel's public items resource (no API key needed).
+// Player head skins and base materials from Hypixel's public items resource (no API key needed).
 const skins = new Map();
+/** Item ID -> { m, d, c } like the mod's table (for items the mod does not list), and im: the item's resource-pack model. */
+const apiItems = new Map();
 const items = await (await fetch("https://api.hypixel.net/v2/resources/skyblock/items")).json();
 for (const item of items.items ?? []) {
+  apiItems.set(item.id, { m: item.material, d: item.durability, c: item.color, im: item.item_model });
   if (!item.skin?.value) continue;
   try {
     const url = JSON.parse(Buffer.from(item.skin.value, "base64").toString("utf8")).textures?.SKIN?.url;

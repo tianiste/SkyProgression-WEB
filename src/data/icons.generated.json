@@ -36,6 +36,21 @@
    "size": 16,
    "source": "furfsky"
   },
+  "ACCRETION_ARTIFACT": {
+   "file": "hypixel/accretion_artifact.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "ACCRETION_RING": {
+   "file": "hypixel/accretion_ring.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "ACCRETION_TALISMAN": {
+   "file": "hypixel/accretion_talisman.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "ADAPTIVE_BELT": {
    "file": "items/adaptive_belt.png",
    "size": 16,
@@ -113,11 +128,6 @@
   },
   "AMBER_POLISHED_DRILL_ENGINE": {
    "file": "items/amber_polished_drill_engine.png",
-   "size": 16,
-   "source": "furfsky"
-  },
-  "AMBER_POWER_SCROLL": {
-   "file": "items/amber_power_scroll.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -271,6 +281,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "ARCHAEOLOGIST_COMPASS": {
+   "file": "minecraft/item_compass_16.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "ARGOFAY_TRINKET": {
    "file": "heads/argofay_trinket.png",
    "size": 32,
@@ -356,6 +371,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "ASPECT_OF_THE_END": {
+   "file": "items/aspect_of_the_end.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "ASPECT_OF_THE_VOID": {
    "file": "items/aspect_of_the_void.png",
    "size": 16,
@@ -385,6 +405,11 @@
    "file": "items/aurora_leggings.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "AUTOSTEP_TALISMAN": {
+   "file": "hypixel/autostep_talisman.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "AUTO_RECOMBOBULATOR": {
    "file": "items/auto_recombobulator.png",
@@ -431,10 +456,20 @@
    "size": 16,
    "source": "hypixel"
   },
+  "BAIT_ARTIFACT": {
+   "file": "hypixel/bait_artifact.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "BAIT_RING": {
    "file": "items/bait_ring.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "BAIT_TALISMAN": {
+   "file": "hypixel/bait_talisman.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "BAL": {
    "file": "heads/bal.png",
@@ -535,6 +570,11 @@
    "file": "items/beastmaster_crest_uncommon.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "BEASTSLAYERS_CODEX": {
+   "file": "hypixel/beastslayers_codex.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "BEATING_HEART": {
    "file": "items/beating_heart.png",
@@ -1236,6 +1276,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "CATACOMBS_GOBBLER": {
+   "file": "hypixel/catacombs_gobbler.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "CAT_TALISMAN": {
    "file": "items/cat_talisman.png",
    "size": 16,
@@ -1435,6 +1480,11 @@
    "file": "heads/combo_mania_talisman.png",
    "size": 32,
    "source": "head"
+  },
+  "COMPASS_TALISMAN": {
+   "file": "minecraft/item_compass_16.png",
+   "size": 16,
+   "source": "minecraft"
   },
   "CONCENTRATED_STONE": {
    "file": "items/concentrated_stone.png",
@@ -1670,6 +1720,11 @@
    "file": "vanilla/dashing_boots.png",
    "size": 16,
    "source": "minecraft"
+  },
+  "DAVIDS_CLOAK": {
+   "file": "hypixel/davids_cloak.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "DAY_CRYSTAL": {
    "file": "items/day_crystal.png",
@@ -2126,6 +2181,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "EMERALD_TALISMAN": {
+   "file": "hypixel/emerald_talisman.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "EMPEROR_ARTIFACT": {
    "file": "heads/emperor_artifact.png",
    "size": 32,
@@ -2366,6 +2426,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "ETHOLOGIST_ARTIFACT": {
+   "file": "hypixel/ethologist_artifact.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "EVERBURNING_FLAME": {
    "file": "items/everburning_flame.png",
    "size": 16,
@@ -2380,6 +2445,16 @@
    "file": "items/experience_artifact.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "EXPERIENCE_RING": {
+   "file": "hypixel/experience_ring.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "EXPOSED_POCKET_LIGHTNING_ROD": {
+   "file": "hypixel/exposed_pocket_lightning_rod.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "EXTREMELY_MILD_ADHESIVE": {
    "file": "hypixel/extremely_mild_adhesive.png",
@@ -2666,6 +2741,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "FIGSTONE_AXE": {
+   "file": "items/figstone_axe.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "FIG_BOOTS": {
    "file": "items/fig_boots.png",
    "size": 16,
@@ -2795,6 +2875,31 @@
    "file": "items/fire_talisman.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "FISHING_ROD": {
+   "file": "minecraft/item_fishing_rod.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "FISH_AFFINITY_ARTIFACT": {
+   "file": "heads/fish_affinity_artifact.png",
+   "size": 32,
+   "source": "head"
+  },
+  "FISH_AFFINITY_HEIRLOOM": {
+   "file": "heads/fish_affinity_heirloom.png",
+   "size": 32,
+   "source": "head"
+  },
+  "FISH_AFFINITY_RELIC": {
+   "file": "heads/fish_affinity_relic.png",
+   "size": 32,
+   "source": "head"
+  },
+  "FISH_AFFINITY_RING": {
+   "file": "heads/fish_affinity_ring.png",
+   "size": 32,
+   "source": "head"
   },
   "FISH_AFFINITY_TALISMAN": {
    "file": "items/fish_affinity_talisman.png",
@@ -2981,11 +3086,6 @@
    "size": 32,
    "source": "head"
   },
-  "FLINT_SHOVEL": {
-   "file": "items/flint_shovel.png",
-   "size": 16,
-   "source": "furfsky"
-  },
   "FLOWERING_BOUQUET": {
    "file": "items/flowering_bouquet.png",
    "size": 16,
@@ -2995,6 +3095,11 @@
    "file": "heads/four_eyed_fish.png",
    "size": 32,
    "source": "head"
+  },
+  "FOUR_LEAF_CLOVER": {
+   "file": "hypixel/four_leaf_clover.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "FRACTURED_MITHRIL_PICKAXE": {
    "file": "items/fractured_mithril_pickaxe.png",
@@ -3240,6 +3345,11 @@
    "file": "items/ghost_boots.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "GIANT_SLOTH_CLAW": {
+   "file": "hypixel/giant_sloth_claw.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "GIANT_TOOTH": {
    "file": "items/giant_tooth.png",
@@ -3761,6 +3871,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "HASTE_TALISMAN": {
+   "file": "hypixel/haste_talisman.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "HAZMAT_ENDERMAN": {
    "file": "items/hazmat_enderman.png",
    "size": 16,
@@ -3865,6 +3980,16 @@
    "file": "vanilla/helix_armor_leggings.png",
    "size": 16,
    "source": "minecraft"
+  },
+  "HELIX_CHOPPER": {
+   "file": "hypixel/helix_chopper.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "HELLFIRE_ROD": {
+   "file": "items/hellfire_rod.png",
+   "size": 16,
+   "source": "furfsky"
   },
   "HELMET_OF_THE_PACK": {
    "file": "items/helmet_of_the_pack.png",
@@ -4496,6 +4621,11 @@
    "size": 32,
    "source": "head"
   },
+  "LARGE_SLOTH_CLAW": {
+   "file": "hypixel/large_sloth_claw.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "LARGE_WALNUT": {
    "file": "items/large_walnut.png",
    "size": 16,
@@ -4855,6 +4985,11 @@
    "file": "heads/medium_pocket_black_hole.png",
    "size": 32,
    "source": "head"
+  },
+  "MEDIUM_SLOTH_CLAW": {
+   "file": "hypixel/medium_sloth_claw.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "MEGA_LUCK": {
    "file": "heads/mega_luck.png",
@@ -5461,6 +5596,11 @@
    "size": 16,
    "source": "minecraft"
   },
+  "OXIDIZED_POCKET_LIGHTNING_ROD": {
+   "file": "hypixel/oxidized_pocket_lightning_rod.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "PANDORAS_BOX": {
    "file": "heads/pandoras_box.png",
    "size": 32,
@@ -5865,6 +6005,36 @@
    "file": "items/personal_compactor_7000.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "PERSONAL_COMPACTOR_COMBAT_4000": {
+   "file": "minecraft/block_crafter_north.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "PERSONAL_COMPACTOR_FARMING_4000": {
+   "file": "minecraft/block_crafter_north.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "PERSONAL_COMPACTOR_FISHING_4000": {
+   "file": "minecraft/block_crafter_north.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "PERSONAL_COMPACTOR_FORAGING_4000": {
+   "file": "minecraft/block_crafter_north.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "PERSONAL_COMPACTOR_HUSBANDRY_4000": {
+   "file": "minecraft/block_crafter_north.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "PERSONAL_COMPACTOR_MINING_4000": {
+   "file": "minecraft/block_crafter_north.png",
+   "size": 16,
+   "source": "minecraft"
   },
   "PERSONAL_DELETOR_4000": {
    "file": "items/personal_deletor_4000.png",
@@ -6360,6 +6530,11 @@
    "file": "items/pocket_iceberg.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "POCKET_LIGHTNING_ROD": {
+   "file": "hypixel/pocket_lightning_rod.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "POLARVOID_BOOK": {
    "file": "items/polarvoid_book.png",
@@ -6918,6 +7093,11 @@
   },
   "ROCK_GEMSTONE": {
    "file": "items/rock_gemstone.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "ROD_OF_THE_SEA": {
+   "file": "items/rod_of_the_sea.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -7596,6 +7776,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "SLAYENT_RING": {
+   "file": "hypixel/slayent_ring.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "SLIME_HAT": {
    "file": "heads/slime_hat.png",
    "size": 32,
@@ -7615,6 +7800,16 @@
    "file": "heads/small_pocket_black_hole.png",
    "size": 32,
    "source": "head"
+  },
+  "SMALL_SLOTH_CLAW": {
+   "file": "hypixel/small_sloth_claw.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "SMELTING_TALISMAN": {
+   "file": "hypixel/smelting_talisman.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "SMOOTH_CHOCOLATE_BAR": {
    "file": "items/smooth_chocolate_bar.png",
@@ -7995,6 +8190,16 @@
    "file": "items/spiked_atrocity.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "SPIKED_RING": {
+   "file": "hypixel/spiked_ring.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "SPIKED_TALISMAN": {
+   "file": "hypixel/spiked_talisman.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "SPIRIT_DECOY": {
    "file": "items/spirit_decoy.png",
@@ -8956,6 +9161,11 @@
    "size": 32,
    "source": "head"
   },
+  "WEATHERED_POCKET_LIGHTNING_ROD": {
+   "file": "hypixel/weathered_pocket_lightning_rod.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "WEDDING_RING_0": {
    "file": "items/wedding_ring_0.png",
    "size": 16,
@@ -9161,6 +9371,11 @@
    "size": 32,
    "source": "head"
   },
+  "WOLF_ARTIFACT": {
+   "file": "hypixel/wolf_artifact.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "WOLF_PAW": {
    "file": "items/wolf_paw.png",
    "size": 16,
@@ -9362,9 +9577,9 @@
    "source": "furfsky"
   },
   "ZOOM_PICKAXE": {
-   "file": "vanilla/zoom_pickaxe.png",
+   "file": "hypixel/zoom_pickaxe.png",
    "size": 16,
-   "source": "minecraft"
+   "source": "hypixel"
   },
   "ZORROS_CAPE": {
    "file": "items/zorros_cape.png",
@@ -9378,6 +9593,11 @@
   },
   "minecraft:block/cobblestone": {
    "file": "minecraft/block_cobblestone.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "minecraft:block/crafter_north": {
+   "file": "minecraft/block_crafter_north.png",
    "size": 16,
    "source": "minecraft"
   },
@@ -9398,11 +9618,6 @@
   },
   "minecraft:block/gold_block": {
    "file": "minecraft/block_gold_block.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "minecraft:block/gold_ore": {
-   "file": "minecraft/block_gold_ore.png",
    "size": 16,
    "source": "minecraft"
   },
@@ -9431,6 +9646,16 @@
    "size": 16,
    "source": "minecraft"
   },
+  "minecraft:item/compass_16": {
+   "file": "minecraft/item_compass_16.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "minecraft:item/fishing_rod": {
+   "file": "minecraft/item_fishing_rod.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "minecraft:item/flint": {
    "file": "minecraft/item_flint.png",
    "size": 16,
@@ -9438,6 +9663,11 @@
   },
   "minecraft:item/lapis_lazuli": {
    "file": "minecraft/item_lapis_lazuli.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "minecraft:item/tropical_fish": {
+   "file": "minecraft/item_tropical_fish.png",
    "size": 16,
    "source": "minecraft"
   },
@@ -9458,66 +9688,6 @@
   },
   "minecraft:stone_pickaxe": {
    "file": "minecraft/stone_pickaxe.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "FISHING_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "CHALLENGE_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "CHAMP_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "LEGEND_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "ROD_OF_THE_SEA": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "GIANT_FISHING_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "STARTER_LAVA_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "POLISHED_TOPAZ_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "MAGMA_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "INFERNO_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "HELLFIRE_ROD": {
-   "file": "minecraft/item_fishing_rod.png",
-   "size": 16,
-   "source": "minecraft"
-  },
-  "minecraft:item/tropical_fish": {
-   "file": "minecraft/item_tropical_fish.png",
    "size": 16,
    "source": "minecraft"
   }
