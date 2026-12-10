@@ -37,29 +37,6 @@ const misc = await getJson(`${NEU}/constants/misc.json`);
 const upgrades = misc.talisman_upgrades ?? {};
 const ignored = new Set(misc.ignored_talisman ?? []);
 
-// Families: connected groups of talisman_upgrades (Talisman -> Ring -> Artifact -> Relic). Ids the items resource
-// does not list (colour variants of Party Hats) stay in, so an owned variant still maps to its family.
-const parent = new Map();
-const find = (x) => {
-  while (parent.get(x) !== x) x = parent.get(x);
-  return x;
-};
-const union = (a, b) => {
-  for (const x of [a, b]) if (!parent.has(x)) parent.set(x, x);
-  const ra = find(a), rb = find(b);
-  if (ra !== rb) parent.set(rb, ra);
-};
-for (const [base, ups] of Object.entries(upgrades)) for (const u of ups) union(base, u);
-const groups = new Map();
-for (const id of parent.keys()) {
-  const r = find(id);
-  if (!groups.has(r)) groups.set(r, []);
-  groups.get(r).push(id);
-}
-// Order each family from lowest to highest: an item is above every item that lists it as an upgrade.
-const below = (id) => Object.entries(upgrades).filter(([, ups]) => ups.includes(id)).length;
-const families = [...groups.values()].map((g) => g.sort((a, b) => below(a) - below(b) || a.localeCompare(b))).sort((a, b) => a[0].localeCompare(b[0]));
-
 const title = (s) => s.toLowerCase().replace(/_/g, " ").replace(/\b([a-z])/g, (c) => c.toUpperCase());
 /** Hypixel's obtainment markup ({item:ID|s}, {zone:x}, %%colour%%) as plain text. */
 function plain(text, requirement) {
@@ -154,6 +131,49 @@ const items = accessories
     };
   })
   .sort((a, b) => a.name.localeCompare(b.name));
+
+// Families: connected groups of talisman_upgrades (Talisman -> Ring -> Artifact -> Relic), plus accessories crafted
+// from one copy of another accessory: talisman_upgrades misses some chains (Fish Affinity, Haste, Wolf, Crux), and
+// without the link an owned lower tier would not count towards the tier above it. Ids the items resource does not list
+// (colour variants of Party Hats) stay in, so an owned variant still maps to its family.
+const accessoryIds = new Set(items.map((a) => a.id));
+/** id -> the ids directly below it. */
+const lower = new Map();
+const link = (low, high) => {
+  if (!lower.has(high)) lower.set(high, new Set());
+  lower.get(high).add(low);
+};
+for (const [base, ups] of Object.entries(upgrades)) for (const u of ups) link(base, u);
+for (const a of items)
+  for (const r of a.recipes ?? [])
+    if (r.kind === "craft") for (const [part, qty] of Object.entries(r.parts)) if (qty === 1 && part !== a.id && accessoryIds.has(part)) link(part, a.id);
+const parent = new Map();
+const find = (x) => {
+  while (parent.get(x) !== x) x = parent.get(x);
+  return x;
+};
+const union = (a, b) => {
+  for (const x of [a, b]) if (!parent.has(x)) parent.set(x, x);
+  const ra = find(a), rb = find(b);
+  if (ra !== rb) parent.set(rb, ra);
+};
+for (const [high, lows] of lower) for (const low of lows) union(low, high);
+const groups = new Map();
+for (const id of parent.keys()) {
+  const r = find(id);
+  if (!groups.has(r)) groups.set(r, []);
+  groups.get(r).push(id);
+}
+// Order each family from lowest to highest: an item is above every item that lists it as an upgrade, and above the
+// chain of accessories it is crafted from (whichever puts it higher).
+const below = (id) => Object.entries(upgrades).filter(([, ups]) => ups.includes(id)).length;
+const craftedFrom = new Map();
+for (const a of items)
+  for (const r of a.recipes ?? [])
+    if (r.kind === "craft") for (const [part, qty] of Object.entries(r.parts)) if (qty === 1 && part !== a.id && accessoryIds.has(part)) craftedFrom.set(a.id, part);
+const craftDepth = (id, steps = 0) => (craftedFrom.has(id) && steps < 20 ? craftDepth(craftedFrom.get(id), steps + 1) : steps);
+const rank = (id) => Math.max(below(id), craftDepth(id));
+const families = [...groups.values()].map((g) => g.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))).sort((a, b) => a[0].localeCompare(b[0]));
 
 const ingredientNames = {};
 for (const id of [...ingredientIds].sort()) if (id !== "COINS") ingredientNames[id] = names.get(id) ?? title(id);

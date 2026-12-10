@@ -92,3 +92,23 @@ test("sorting and one row per family", () => {
   assert.deepEqual(applyFilters(r.rows, { ...DEFAULT_FILTERS, rarities: ["RARE"] }).map((x) => x.id), ["SPEED_ARTIFACT"]);
   assert.equal(sortEarn(r.earn, DEFAULT_FILTERS).length, 1);
 });
+
+test("the shipped catalog joins upgrade chains missing from NotEnoughUpdates' talisman_upgrades", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const real = new Index(JSON.parse(await readFile(new URL("../data/accessories.json", import.meta.url), "utf8")) as Catalog);
+  const bag = (ids: string[]) => ({ bag: ids.map((id) => ({ id, recombobulated: false, where: "accessory bag" })), elsewhere: [] });
+  for (const [low, high] of [
+    ["FISH_AFFINITY_TALISMAN", "FISH_AFFINITY_HEIRLOOM"],
+    ["HASTE_TALISMAN", "HASTE_ARTIFACT"],
+    ["WOLF_TALISMAN", "WOLF_ARTIFACT"],
+    ["CRUX_TALISMAN_1", "CRUX_TALISMAN_7"],
+  ]) {
+    assert.equal(real.family(low), real.family(high), `${low} and ${high} share a family`);
+    const fam = real.familyMembers.get(real.family(low))!;
+    assert.ok(fam.indexOf(low) < fam.indexOf(high), `${low} is listed below ${high}`);
+  }
+  // Owning the Haste Artifact leaves out the Haste Talisman; owning the Wolf Ring makes the Wolf Artifact worth the difference.
+  const rows = evaluate(real, bag(["HASTE_ARTIFACT", "WOLF_RING"]), {}).rows;
+  assert.equal(rows.find((r) => r.id === "HASTE_TALISMAN"), undefined);
+  assert.equal(rows.find((r) => r.id === "WOLF_ARTIFACT")?.gain, mpOf("WOLF_ARTIFACT", "EPIC") - mpOf("WOLF_RING", "RARE"));
+});
