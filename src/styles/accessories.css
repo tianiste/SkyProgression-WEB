@@ -1,0 +1,230 @@
+/* Accessory planner (/accessories/). Magical Power in aqua like the other stats, coins in gold, accessory names in
+ * their rarity colour. */
+.acc p {
+  margin: 0;
+}
+.acc h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 2rem 0 0.25rem;
+}
+.acc-count {
+  font: 400 var(--step--1) / 1 var(--font-text);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.acc-explain {
+  max-width: var(--measure);
+  margin-bottom: 0.75rem !important;
+}
+.acc-mp {
+  color: var(--stat-aqua);
+  font-variant-numeric: tabular-nums;
+}
+.acc-coin {
+  color: var(--gold);
+}
+.acc-big {
+  font-size: var(--step-2);
+  font-weight: 650;
+}
+.acc-sub {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.acc-r {
+  font-weight: 600;
+}
+.acc-r-common { color: var(--r-common); }
+.acc-r-uncommon { color: var(--r-uncommon); }
+.acc-r-rare { color: var(--r-rare); }
+.acc-r-epic { color: var(--r-epic); }
+.acc-r-legendary { color: var(--r-legendary); }
+.acc-r-mythic,
+.acc-r-divine { color: var(--acc-mythic, #ff55ff); }
+.acc-r-special,
+.acc-r-very_special { color: var(--stat-red); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --acc-mythic: #b0209f; }
+}
+:root[data-theme="light"] { --acc-mythic: #b0209f; }
+
+/* Lookup and summary side by side; stacked on phones. */
+.acc-top {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  align-items: start;
+  margin: 1.5rem 0 1rem;
+}
+.acc-lookup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.acc-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 1.6rem;
+}
+@media (max-width: 760px) {
+  .acc-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .acc-summary {
+    padding-top: 0;
+  }
+}
+
+.acc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.acc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+.acc select,
+.acc-field input {
+  font: inherit;
+  font-weight: 400;
+  min-height: 2.5rem;
+  max-width: 14rem;
+  padding: 0.3rem 0.5rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.acc-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: var(--step--1);
+  min-height: 2.5rem;
+  align-items: center;
+}
+.acc-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+.acc input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--xp);
+}
+.acc .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex-basis: 100%;
+}
+.acc .chips button {
+  font: inherit;
+  font-size: var(--step--1);
+  min-height: 2.25rem;
+  padding: 0.2rem 0.7rem;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.acc .chips button:hover,
+.acc .chips button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.acc .chips button[aria-pressed="true"] {
+  background: var(--surface-2);
+}
+
+.acc-name {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.acc-noicon {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.acc-table td {
+  vertical-align: middle;
+}
+.acc-table td.num {
+  font-variant-numeric: tabular-nums;
+}
+.acc-table details summary {
+  cursor: pointer;
+  white-space: nowrap;
+}
+.acc-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 26rem;
+  padding: 0.4rem 0 0.2rem;
+  font-size: var(--step--1);
+}
+.acc-details ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.acc-more {
+  font: inherit;
+  min-height: 2.5rem;
+  padding: 0.3rem 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.acc-more:hover {
+  border-color: var(--accent);
+}
+
+.acc-earn {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem;
+}
+.acc-earn li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.acc-earn li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.acc-prices {
+  margin-top: 1.5rem !important;
+}
+.acc-foot {
+  margin-top: 1rem;
+  max-width: var(--measure);
+}

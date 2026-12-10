@@ -1,0 +1,6498 @@
+{
+ "generatedAt": "2026-12-10",
+ "sources": [
+  "Hypixel items resource",
+  "NotEnoughUpdates-REPO (families, recipes)"
+ ],
+ "families": [
+  [
+   "ABICASE_BLUE_RED",
+   "ABICASE_BLUE_AQUA",
+   "ABICASE_BLUE_BLUE",
+   "ABICASE_BLUE_GREEN",
+   "ABICASE_BLUE_YELLOW",
+   "ABICASE_REZAR",
+   "ABICASE_SUMSUNG_1",
+   "ABICASE_SUMSUNG_2"
+  ],
+  [
+   "ACCRETION_TALISMAN",
+   "ACCRETION_RING",
+   "ACCRETION_ARTIFACT"
+  ],
+  [
+   "AGARIMOO_TALISMAN",
+   "AGARIMOO_RING",
+   "AGARIMOO_ARTIFACT"
+  ],
+  [
+   "ANGUISH_TALISMAN",
+   "ANGUISH_RING",
+   "ANGUISH_ARTIFACT"
+  ],
+  [
+   "ANITA_TALISMAN",
+   "ANITA_RING",
+   "ANITA_ARTIFACT"
+  ],
+  [
+   "APPLICANT_STATEMENT",
+   "STUDENT_STUDIES",
+   "MASTER_THESIS",
+   "PHD_GRIMOIRE"
+  ],
+  [
+   "BAIT_TALISMAN",
+   "BAIT_RING",
+   "BAIT_ARTIFACT"
+  ],
+  [
+   "BALLOON_HAT_2024_AQUA",
+   "BALLOON_HAT_2024_BLACK",
+   "BALLOON_HAT_2024_GREEN",
+   "BALLOON_HAT_2024_LIME",
+   "BALLOON_HAT_2024_ORANGE",
+   "BALLOON_HAT_2024_PINK",
+   "BALLOON_HAT_2024_PURPLE",
+   "BALLOON_HAT_2024_RED",
+   "BALLOON_HAT_2024_YELLOW",
+   "BALLOON_HAT_2025_AQUA",
+   "BALLOON_HAT_2025_BLACK",
+   "BALLOON_HAT_2025_GREEN",
+   "BALLOON_HAT_2025_LIME",
+   "BALLOON_HAT_2025_ORANGE",
+   "BALLOON_HAT_2025_PINK",
+   "BALLOON_HAT_2025_PURPLE",
+   "BALLOON_HAT_2025_RED",
+   "BALLOON_HAT_2025_YELLOW",
+   "CAKE_HAT_2026_AQUA",
+   "CAKE_HAT_2026_BLACK",
+   "CAKE_HAT_2026_GREEN",
+   "CAKE_HAT_2026_LIME",
+   "CAKE_HAT_2026_ORANGE",
+   "CAKE_HAT_2026_PINK",
+   "CAKE_HAT_2026_PURPLE",
+   "CAKE_HAT_2026_RED",
+   "CAKE_HAT_2026_YELLOW",
+   "PARTY_HAT_CRAB_AQUA",
+   "PARTY_HAT_CRAB_AQUA_ANIMATED",
+   "PARTY_HAT_CRAB_BLACK",
+   "PARTY_HAT_CRAB_BLACK_ANIMATED",
+   "PARTY_HAT_CRAB_GREEN",
+   "PARTY_HAT_CRAB_GREEN_ANIMATED",
+   "PARTY_HAT_CRAB_LIME",
+   "PARTY_HAT_CRAB_LIME_ANIMATED",
+   "PARTY_HAT_CRAB_ORANGE",
+   "PARTY_HAT_CRAB_ORANGE_ANIMATED",
+   "PARTY_HAT_CRAB_PINK",
+   "PARTY_HAT_CRAB_PINK_ANIMATED",
+   "PARTY_HAT_CRAB_PURPLE",
+   "PARTY_HAT_CRAB_PURPLE_ANIMATED",
+   "PARTY_HAT_CRAB_RED",
+   "PARTY_HAT_CRAB_RED_ANIMATED",
+   "PARTY_HAT_CRAB_YELLOW",
+   "PARTY_HAT_CRAB_YELLOW_ANIMATED",
+   "PARTY_HAT_SLOTH_CHEEKY",
+   "PARTY_HAT_SLOTH_COOL",
+   "PARTY_HAT_SLOTH_CUTE",
+   "PARTY_HAT_SLOTH_DERP",
+   "PARTY_HAT_SLOTH_FLUSHED",
+   "PARTY_HAT_SLOTH_GRUMPY",
+   "PARTY_HAT_SLOTH_HAPPY",
+   "PARTY_HAT_SLOTH_REGULAR",
+   "PARTY_HAT_SLOTH_SHOCK",
+   "PARTY_HAT_SLOTH_TEARS"
+  ],
+  [
+   "BAT_PERSON_TALISMAN",
+   "BAT_PERSON_RING",
+   "BAT_PERSON_ARTIFACT"
+  ],
+  [
+   "BAT_TALISMAN",
+   "BAT_RING",
+   "BAT_ARTIFACT"
+  ],
+  [
+   "BEASTMASTER_CREST_COMMON",
+   "BEASTMASTER_CREST_UNCOMMON",
+   "BEASTMASTER_CREST_RARE",
+   "BEASTMASTER_CREST_EPIC",
+   "BEASTMASTER_CREST_LEGENDARY"
+  ],
+  [
+   "BINGO_TALISMAN",
+   "BINGO_RING",
+   "BINGO_ARTIFACT",
+   "BINGO_RELIC"
+  ],
+  [
+   "BIOANALYSIS_TALISMAN",
+   "BIOANALYSIS_RING",
+   "BIOANALYSIS_ARTIFACT"
+  ],
+  [
+   "BLOOD_DONOR_TALISMAN",
+   "BLOOD_DONOR_RING",
+   "BLOOD_DONOR_ARTIFACT"
+  ],
+  [
+   "BLOOD_GOD_CREST",
+   "BLOOD_GOD_SIGIL"
+  ],
+  [
+   "BLUETOOTH_RING",
+   "BLUERTOOTH_RING"
+  ],
+  [
+   "BROKEN_PIGGY_BANK",
+   "CRACKED_PIGGY_BANK",
+   "PIGGY_BANK"
+  ],
+  [
+   "BURNING_KUUDRA_CORE",
+   "FIERY_KUUDRA_CORE",
+   "INFERNAL_KUUDRA_CORE"
+  ],
+  [
+   "BURSTSTOPPER_TALISMAN",
+   "BURSTSTOPPER_ARTIFACT"
+  ],
+  [
+   "CAMPFIRE_TALISMAN_1",
+   "CAMPFIRE_TALISMAN_2",
+   "CAMPFIRE_TALISMAN_3",
+   "CAMPFIRE_TALISMAN_4",
+   "CAMPFIRE_TALISMAN_5",
+   "CAMPFIRE_TALISMAN_6",
+   "CAMPFIRE_TALISMAN_7",
+   "CAMPFIRE_TALISMAN_8",
+   "CAMPFIRE_TALISMAN_9",
+   "CAMPFIRE_TALISMAN_10",
+   "CAMPFIRE_TALISMAN_11",
+   "CAMPFIRE_TALISMAN_12",
+   "CAMPFIRE_TALISMAN_13",
+   "CAMPFIRE_TALISMAN_14",
+   "CAMPFIRE_TALISMAN_15",
+   "CAMPFIRE_TALISMAN_16",
+   "CAMPFIRE_TALISMAN_17",
+   "CAMPFIRE_TALISMAN_18",
+   "CAMPFIRE_TALISMAN_19",
+   "CAMPFIRE_TALISMAN_20",
+   "CAMPFIRE_TALISMAN_21",
+   "CAMPFIRE_TALISMAN_22",
+   "CAMPFIRE_TALISMAN_23",
+   "CAMPFIRE_TALISMAN_24",
+   "CAMPFIRE_TALISMAN_25",
+   "CAMPFIRE_TALISMAN_26",
+   "CAMPFIRE_TALISMAN_27",
+   "CAMPFIRE_TALISMAN_28",
+   "CAMPFIRE_TALISMAN_29"
+  ],
+  [
+   "CANDY_TALISMAN",
+   "CANDY_RING",
+   "CANDY_ARTIFACT",
+   "CANDY_RELIC"
+  ],
+  [
+   "CAT_TALISMAN",
+   "LYNX_TALISMAN",
+   "CHEETAH_TALISMAN"
+  ],
+  [
+   "CENTURY_TALISMAN",
+   "CENTURY_RING",
+   "CENTURY_ARTIFACT"
+  ],
+  [
+   "COIN_TALISMAN",
+   "RING_OF_COINS",
+   "ARTIFACT_OF_COINS",
+   "RELIC_OF_COINS"
+  ],
+  [
+   "COPPER_TALISMAN",
+   "COPPER_RING",
+   "COPPER_ARTIFACT"
+  ],
+  [
+   "CROPIE_TALISMAN",
+   "SQUASH_RING",
+   "FERMENTO_ARTIFACT",
+   "HELIANTHUS_RELIC"
+  ],
+  [
+   "DANTE_RING",
+   "DANTE_TALISMAN"
+  ],
+  [
+   "DAY_CRYSTAL",
+   "SUNSHINE_CRYSTAL"
+  ],
+  [
+   "DRACONIC_TALISMAN",
+   "DRACONIC_RING",
+   "DRACONIC_ARTIFACT"
+  ],
+  [
+   "EMERALD_TALISMAN",
+   "EMERALD_RING",
+   "EMERALD_ARTIFACT"
+  ],
+  [
+   "EMPEROR_TALISMAN",
+   "EMPEROR_RING",
+   "EMPEROR_ARTIFACT"
+  ],
+  [
+   "ENDER_ARTIFACT",
+   "ENDER_RELIC"
+  ],
+  [
+   "EXPERIENCE_RING",
+   "EXPERIENCE_ARTIFACT"
+  ],
+  [
+   "FEATHER_TALISMAN",
+   "FEATHER_RING",
+   "FEATHER_ARTIFACT"
+  ],
+  [
+   "FRESHLY_BAKED_TALISMAN",
+   "FRESHLY_BAKED_RING",
+   "FRESHLY_BAKED_ARTIFACT",
+   "FRESHLY_BAKED_RELIC",
+   "FRESHLY_BAKED_HEIRLOOM"
+  ],
+  [
+   "FROZEN_CHICKEN",
+   "FRIED_FROZEN_CHICKEN"
+  ],
+  [
+   "GLACIAL_TALISMAN",
+   "GLACIAL_RING",
+   "GLACIAL_ARTIFACT"
+  ],
+  [
+   "GRATITUDE_TALISMAN",
+   "GRATITUDE_RING",
+   "GRATITUDE_ARTIFACT"
+  ],
+  [
+   "GREAT_SPOOK_TALISMAN",
+   "GREAT_SPOOK_RING",
+   "GREAT_SPOOK_ARTIFACT"
+  ],
+  [
+   "HASTE_RING",
+   "HASTE_ARTIFACT"
+  ],
+  [
+   "HEALING_TALISMAN",
+   "HEALING_RING"
+  ],
+  [
+   "HONEYCOMB_TALISMAN",
+   "HONEYCOMB_RING",
+   "HONEYCOMB_ARTIFACT"
+  ],
+  [
+   "HOTSPOT_TALISMAN",
+   "HOTSPOT_RING",
+   "HOTSPOT_ARTIFACT"
+  ],
+  [
+   "HUNTER_TALISMAN",
+   "HUNTER_RING",
+   "ETHOLOGIST_ARTIFACT"
+  ],
+  [
+   "INTIMIDATION_TALISMAN",
+   "INTIMIDATION_RING",
+   "INTIMIDATION_ARTIFACT",
+   "INTIMIDATION_RELIC"
+  ],
+  [
+   "IQ_POINT",
+   "TWO_IQ_POINT"
+  ],
+  [
+   "JERRY_TALISMAN_GREEN",
+   "JERRY_TALISMAN_BLUE",
+   "JERRY_TALISMAN_PURPLE",
+   "JERRY_TALISMAN_GOLDEN"
+  ],
+  [
+   "JUNK_TALISMAN",
+   "JUNK_RING",
+   "JUNK_ARTIFACT"
+  ],
+  [
+   "KUUDRA_FOLLOWER_ARTIFACT",
+   "KUUDRA_FOLLOWER_RELIC"
+  ],
+  [
+   "KUUDRAS_KIDNEY",
+   "KUUDRAS_LUNG",
+   "KUUDRAS_HEART"
+  ],
+  [
+   "LUCKY_HOOF",
+   "ETERNAL_HOOF"
+  ],
+  [
+   "LUMBERJACK_TALISMAN",
+   "LUMBERJACK_RING",
+   "LUMBERJACK_ARTIFACT"
+  ],
+  [
+   "LUSH_TALISMAN",
+   "LUSH_RING",
+   "LUSH_ARTIFACT"
+  ],
+  [
+   "MASTER_SKULL_TIER_1",
+   "MASTER_SKULL_TIER_2",
+   "MASTER_SKULL_TIER_3",
+   "MASTER_SKULL_TIER_4",
+   "MASTER_SKULL_TIER_5",
+   "MASTER_SKULL_TIER_6",
+   "MASTER_SKULL_TIER_7"
+  ],
+  [
+   "MINERAL_TALISMAN",
+   "GLOSSY_MINERAL_TALISMAN"
+  ],
+  [
+   "MOONGLADE_TALISMAN",
+   "MOONGLADE_RING",
+   "MOONGLADE_ARTIFACT"
+  ],
+  [
+   "NIBBLE_CHOCOLATE_STICK",
+   "SMOOTH_CHOCOLATE_BAR",
+   "RICH_CHOCOLATE_CHUNK",
+   "GANACHE_CHOCOLATE_SLAB",
+   "PRESTIGE_CHOCOLATE_REALM"
+  ],
+  [
+   "NIGHT_CRYSTAL",
+   "MOONLIGHT_CRYSTAL"
+  ],
+  [
+   "ODGERS_BRONZE_TOOTH",
+   "ODGERS_SILVER_TOOTH",
+   "ODGERS_GOLD_TOOTH",
+   "ODGERS_DIAMOND_TOOTH"
+  ],
+  [
+   "ORGAN_DONOR_TALISMAN",
+   "ORGAN_DONOR_RING",
+   "ORGAN_DONOR_ARTIFACT"
+  ],
+  [
+   "PERSONAL_COMPACTOR_4000",
+   "PERSONAL_COMPACTOR_5000",
+   "PERSONAL_COMPACTOR_6000",
+   "PERSONAL_COMPACTOR_7000"
+  ],
+  [
+   "PERSONAL_DELETOR_4000",
+   "PERSONAL_DELETOR_5000",
+   "PERSONAL_DELETOR_6000",
+   "PERSONAL_DELETOR_7000"
+  ],
+  [
+   "PESTHUNTER_BADGE",
+   "PESTHUNTER_RING",
+   "PESTHUNTER_ARTIFACT",
+   "PESTHUNTER_RELIC"
+  ],
+  [
+   "POCKET_LIGHTNING_ROD",
+   "EXPOSED_POCKET_LIGHTNING_ROD",
+   "WEATHERED_POCKET_LIGHTNING_ROD",
+   "OXIDIZED_POCKET_LIGHTNING_ROD"
+  ],
+  [
+   "POTATO_TALISMAN",
+   "POTATO_RING"
+  ],
+  [
+   "POTION_AFFINITY_TALISMAN",
+   "RING_POTION_AFFINITY",
+   "ARTIFACT_POTION_AFFINITY"
+  ],
+  [
+   "POWDER_OF_ONE",
+   "POWDER_OF_THE_PEOPLE",
+   "POWDER_OF_THE_FEW",
+   "POWDER_OF_THE_MANY"
+  ],
+  [
+   "POWER_TALISMAN",
+   "POWER_RING",
+   "POWER_ARTIFACT",
+   "POWER_RELIC"
+  ],
+  [
+   "PRESSURE_TALISMAN",
+   "PRESSURE_RING",
+   "PRESSURE_ARTIFACT"
+  ],
+  [
+   "RAGGEDY_SHARK_TOOTH_NECKLACE",
+   "DULL_SHARK_TOOTH_NECKLACE",
+   "HONED_SHARK_TOOTH_NECKLACE",
+   "SHARP_SHARK_TOOTH_NECKLACE",
+   "RAZOR_SHARP_SHARK_TOOTH_NECKLACE"
+  ],
+  [
+   "RED_CLAW_TALISMAN",
+   "RED_CLAW_RING",
+   "RED_CLAW_ARTIFACT"
+  ],
+  [
+   "RESPIRATION_TALISMAN",
+   "RESPIRATION_RING",
+   "RESPIRATION_ARTIFACT"
+  ],
+  [
+   "RUNEBLADE_TALISMAN",
+   "RUNEBLADE_RING",
+   "RUNEBLADE_ARTIFACT"
+  ],
+  [
+   "SCARF_STUDIES",
+   "SCARF_THESIS",
+   "SCARF_GRIMOIRE"
+  ],
+  [
+   "SCAVENGER_TALISMAN",
+   "SCAVENGER_RING",
+   "SCAVENGER_ARTIFACT"
+  ],
+  [
+   "SEA_CREATURE_TALISMAN",
+   "SEA_CREATURE_RING",
+   "SEA_CREATURE_ARTIFACT"
+  ],
+  [
+   "SEAL_TALISMAN",
+   "SEAL_RING"
+  ],
+  [
+   "SHADY_RING",
+   "CROOKED_ARTIFACT",
+   "SEAL_OF_THE_FAMILY"
+  ],
+  [
+   "SMALL_FISH_BOWL",
+   "MEDIUM_FISH_BOWL",
+   "LARGE_FISH_BOWL"
+  ],
+  [
+   "SOUL_CAMPFIRE_TALISMAN_1",
+   "SOUL_CAMPFIRE_TALISMAN_2",
+   "SOUL_CAMPFIRE_TALISMAN_3",
+   "SOUL_CAMPFIRE_TALISMAN_4",
+   "SOUL_CAMPFIRE_TALISMAN_5",
+   "SOUL_CAMPFIRE_TALISMAN_6",
+   "SOUL_CAMPFIRE_TALISMAN_7",
+   "SOUL_CAMPFIRE_TALISMAN_8",
+   "SOUL_CAMPFIRE_TALISMAN_9",
+   "SOUL_CAMPFIRE_TALISMAN_10",
+   "SOUL_CAMPFIRE_TALISMAN_11",
+   "SOUL_CAMPFIRE_TALISMAN_12",
+   "SOUL_CAMPFIRE_TALISMAN_13",
+   "SOUL_CAMPFIRE_TALISMAN_14",
+   "SOUL_CAMPFIRE_TALISMAN_15",
+   "SOUL_CAMPFIRE_TALISMAN_16",
+   "SOUL_CAMPFIRE_TALISMAN_17",
+   "SOUL_CAMPFIRE_TALISMAN_18",
+   "SOUL_CAMPFIRE_TALISMAN_19",
+   "SOUL_CAMPFIRE_TALISMAN_20",
+   "SOUL_CAMPFIRE_TALISMAN_21",
+   "SOUL_CAMPFIRE_TALISMAN_22",
+   "SOUL_CAMPFIRE_TALISMAN_23",
+   "SOUL_CAMPFIRE_TALISMAN_24",
+   "SOUL_CAMPFIRE_TALISMAN_25",
+   "SOUL_CAMPFIRE_TALISMAN_26",
+   "SOUL_CAMPFIRE_TALISMAN_27",
+   "SOUL_CAMPFIRE_TALISMAN_28",
+   "SOUL_CAMPFIRE_TALISMAN_29"
+  ],
+  [
+   "SOULFLOW_PILE",
+   "SOULFLOW_BATTERY",
+   "SOULFLOW_SUPERCELL"
+  ],
+  [
+   "SPEED_TALISMAN",
+   "SPEED_RING",
+   "SPEED_ARTIFACT",
+   "SPEED_RELIC"
+  ],
+  [
+   "SPIDER_TALISMAN",
+   "SPIDER_RING",
+   "SPIDER_ARTIFACT"
+  ],
+  [
+   "SPIKED_TALISMAN",
+   "SPIKED_RING",
+   "SPIKED_ATROCITY"
+  ],
+  [
+   "TARANTULA_TALISMAN",
+   "TARANTULA_RING"
+  ],
+  [
+   "TITANIUM_TALISMAN",
+   "TITANIUM_RING",
+   "TITANIUM_ARTIFACT",
+   "TITANIUM_RELIC"
+  ],
+  [
+   "TORRHUS_TALISMAN",
+   "TORRHUS_RING",
+   "TORRHUS_ARTIFACT"
+  ],
+  [
+   "TREASURE_TALISMAN",
+   "TREASURE_RING",
+   "TREASURE_ARTIFACT"
+  ],
+  [
+   "VACCINE_TALISMAN",
+   "VACCINE_RING",
+   "VACCINE_ARTIFACT"
+  ],
+  [
+   "VOTER_BADGE",
+   "VOTER_BADGE_VIP",
+   "VOTER_BADGE_ELITE",
+   "VOTER_BADGE_SUPREME"
+  ],
+  [
+   "WEDDING_RING_0",
+   "WEDDING_RING_1",
+   "WEDDING_RING_2",
+   "WEDDING_RING_3",
+   "WEDDING_RING_4",
+   "WEDDING_RING_5",
+   "WEDDING_RING_6",
+   "WEDDING_RING_7",
+   "WEDDING_RING_8",
+   "WEDDING_RING_9"
+  ],
+  [
+   "WHITE_GIFT_TALISMAN",
+   "GREEN_GIFT_TALISMAN",
+   "BLUE_GIFT_TALISMAN",
+   "PURPLE_GIFT_TALISMAN",
+   "GOLD_GIFT_TALISMAN"
+  ],
+  [
+   "WITCH_TALISMAN",
+   "WITCH_RING",
+   "WITCH_ARTIFACT"
+  ],
+  [
+   "WITHER_ARTIFACT",
+   "WITHER_RELIC"
+  ],
+  [
+   "WOLF_TALISMAN",
+   "WOLF_RING"
+  ],
+  [
+   "ZOMBIE_TALISMAN",
+   "ZOMBIE_RING",
+   "ZOMBIE_ARTIFACT"
+  ]
+ ],
+ "items": [
+  {
+   "id": "WEDDING_RING_0",
+   "name": "§eShiny Yellow Rock",
+   "rarity": "COMMON",
+   "soulbound": "coop",
+   "obtain": "Earned by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shiny_Yellow_Rock"
+  },
+  {
+   "id": "WEDDING_RING_1",
+   "name": "§eYellow Rock of Love",
+   "rarity": "COMMON",
+   "soulbound": "coop",
+   "obtain": "Upgraded by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Yellow_Rock_of_Love"
+  },
+  {
+   "id": "ABICASE",
+   "name": "Abicase",
+   "rarity": "RARE",
+   "obtain": "Purchased from the Bits Shop."
+  },
+  {
+   "id": "ACCRETION_ARTIFACT",
+   "name": "Accretion Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Ruby Veilshroom VII.",
+   "requirement": "Ruby Veilshroom VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "HELIXIS": 16,
+      "VEILSHROOM_BUNCH": 2,
+      "ACCRETION_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accretion_Artifact"
+  },
+  {
+   "id": "ACCRETION_RING",
+   "name": "Accretion Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Ruby Veilshroom V.",
+   "requirement": "Ruby Veilshroom V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_HELIX_LOG": 16,
+      "ENCHANTED_RUBY_VEILSHROOM": 16,
+      "ACCRETION_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accretion_Ring"
+  },
+  {
+   "id": "ACCRETION_TALISMAN",
+   "name": "Accretion Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Ruby Veilshroom III.",
+   "requirement": "Ruby Veilshroom III",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_HELIX_LOG": 2,
+      "ENCHANTED_RUBY_VEILSHROOM": 2
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accretion_Talisman"
+  },
+  {
+   "id": "AGARIMOO_ARTIFACT",
+   "name": "Agarimoo Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Agarimoo Tongues.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "AGARIMOO_TONGUE": 512,
+      "AGARIMOO_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agarimoo_Artifact"
+  },
+  {
+   "id": "AGARIMOO_RING",
+   "name": "Agarimoo Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Agarimoo Tongues.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "AGARIMOO_TONGUE": 96,
+      "AGARIMOO_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agarimoo_Ring"
+  },
+  {
+   "id": "AGARIMOO_TALISMAN",
+   "name": "Agarimoo Talisman",
+   "rarity": "COMMON",
+   "obtain": "Crafted using Agarimoo Tongues.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "AGARIMOO_TONGUE": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agarimoo_Talisman"
+  },
+  {
+   "id": "ANGUISH_ARTIFACT",
+   "name": "Anguish Artifact",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using Plasma and Sorrow dropped from Ghosts in the Deeper Caverns.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SORROW": 64,
+      "PLASMA": 64,
+      "ANGUISH_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anguish_Artifact"
+  },
+  {
+   "id": "ANGUISH_RING",
+   "name": "Anguish Ring",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Plasma and Sorrow dropped from Ghosts in the Deeper Caverns.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SORROW": 32,
+      "PLASMA": 32,
+      "ANGUISH_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anguish_Ring"
+  },
+  {
+   "id": "ANGUISH_TALISMAN",
+   "name": "Anguish Talisman",
+   "rarity": "RARE",
+   "obtain": "Crafted using Plasma and Sorrow dropped from Ghosts in the Deeper Caverns.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SORROW": 16,
+      "PLASMA": 16
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anguish_Talisman"
+  },
+  {
+   "id": "ANITA_ARTIFACT",
+   "name": "Anita's Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Anita in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anita%27s_Artifact"
+  },
+  {
+   "id": "ANITA_RING",
+   "name": "Anita's Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from Anita in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anita%27s_Ring"
+  },
+  {
+   "id": "ANITA_TALISMAN",
+   "name": "Anita's Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from Anita in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anita%27s_Talisman"
+  },
+  {
+   "id": "APPLICANT_STATEMENT",
+   "name": "Applicant's Statement",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned through Trophy Fishing on the Lotus Atoll.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Applicant%27s_Statement"
+  },
+  {
+   "id": "ARCHAEOLOGIST_COMPASS",
+   "name": "Archaeologist's Compass",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned by talking to the Archaeologist on the Spiders Den.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Archaeologist%27s_Compass"
+  },
+  {
+   "id": "ARGOFAY_TRINKET",
+   "name": "Argofay Trinket",
+   "rarity": "EPIC",
+   "rift": true,
+   "obtain": ""
+  },
+  {
+   "id": "ARTIFACT_OF_COINS",
+   "name": "Artifact of Coins",
+   "rarity": "RARE",
+   "obtain": "Upgraded using items purchased from Liz at the Trade Center!",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FRESHLY_MINTED_COINS": 16,
+      "RING_OF_COINS": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Artifact_of_Coins"
+  },
+  {
+   "id": "ARTIFACT_OF_CONTROL",
+   "name": "Artifact of Control",
+   "rarity": "LEGENDARY",
+   "obtain": "Purchased from Shen Auction.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Artifact_of_Control"
+  },
+  {
+   "id": "POWER_ARTIFACT",
+   "name": "Artifact of Power",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Gemstone X.",
+   "requirement": "Gemstone X",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GEMSTONE_MIXTURE": 32,
+      "POWER_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Artifact_of_Power"
+  },
+  {
+   "id": "ARTIFACT_OF_SPACE",
+   "name": "Artifact of Space",
+   "rarity": "EPIC",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "CENTURY_ARTIFACT",
+   "name": "Artifact of the Century",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Tokens of the Century obtained from eating Slices of Cake with other players.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "TOKEN_OF_THE_CENTURY": 16,
+      "CENTURY_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Artifact_of_the_Century"
+  },
+  {
+   "id": "ATMOSPHERIC_FILTER",
+   "name": "Atmospheric Filter",
+   "rarity": "RARE",
+   "obtain": "Dropped rarely from Mites in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Atmospheric_Filter"
+  },
+  {
+   "id": "AUTO_RECOMBOBULATOR",
+   "name": "Auto Recombobulator 3000",
+   "rarity": "LEGENDARY",
+   "obtain": "Dropped rarely from the Bedrock Chest in The Catacombs - Floor VII.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Auto_Recombobulator"
+  },
+  {
+   "id": "AUTOSTEP_TALISMAN",
+   "name": "Autostep Talisman",
+   "rarity": "COMMON",
+   "rift": true,
+   "obtain": "Recipe unlocked from Copper Ingot IV.",
+   "requirement": "Copper Ingot IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COPPER_INGOT": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Autostep_Talisman"
+  },
+  {
+   "id": "BAIT_ARTIFACT",
+   "name": "Bait Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Raw Cod IX.",
+   "requirement": "Raw Cod IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COOKED_FISH": 2,
+      "BAIT_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bait_Artifact"
+  },
+  {
+   "id": "BAIT_RING",
+   "name": "Bait Ring",
+   "rarity": "RARE",
+   "obtain": "Recipe unlocked from Raw Cod VII.",
+   "requirement": "Raw Cod VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RAW_FISH": 128,
+      "BAIT_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bait_Ring"
+  },
+  {
+   "id": "BAIT_TALISMAN",
+   "name": "Bait Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Raw Cod VI.",
+   "requirement": "Raw Cod VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RAW_FISH": 72
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bait_Talisman"
+  },
+  {
+   "id": "BAT_ARTIFACT",
+   "name": "Bat Artifact",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade purchased from Fear Mongerer during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bat_Artifact"
+  },
+  {
+   "id": "BAT_PERSON_ARTIFACT",
+   "name": "Bat Person Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using items obtained during Spooky Festivals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SPOOKY_SHARD": 16,
+      "ECTOPLASM": 128,
+      "BAT_PERSON_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bat_Person_Artifact"
+  },
+  {
+   "id": "BAT_PERSON_RING",
+   "name": "Bat Person Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using items obtained during Spooky Festivals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SPOOKY_SHARD": 4,
+      "ECTOPLASM": 32,
+      "BAT_PERSON_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bat_Person_Ring"
+  },
+  {
+   "id": "BAT_PERSON_TALISMAN",
+   "name": "Bat Person Talisman",
+   "rarity": "COMMON",
+   "obtain": "Dropped rarely from Trick or Treat Chests during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bat_Person_Talisman"
+  },
+  {
+   "id": "BAT_RING",
+   "name": "Bat Ring",
+   "rarity": "EPIC",
+   "obtain": "Upgrade purchased from Fear Mongerer during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bat_Ring"
+  },
+  {
+   "id": "BAT_TALISMAN",
+   "name": "Bat Talisman",
+   "rarity": "RARE",
+   "obtain": "Dropped rarely from Bats spawned from the Roofed Forest Island unlocked from a collection or skill milestone.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bat_Talisman"
+  },
+  {
+   "id": "BEASTMASTER_CREST_COMMON",
+   "name": "Beastmaster Crest",
+   "rarity": "COMMON",
+   "obtain": "Crafted using items obtained during Mythological Rituals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GRIFFIN_FEATHER": 4,
+      "ANCIENT_CLAW": 40,
+      "MILK_BUCKET": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Beastmaster_Crest"
+  },
+  {
+   "id": "BEASTSLAYERS_CODEX",
+   "name": "Beastslayer's Codex",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned upon reaching Bestiary Milestone L and talking to Bramass Beastslayer.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Beastslayer%27s_Codex"
+  },
+  {
+   "id": "BIG_BRAIN_TALISMAN",
+   "name": "Big Brain Talisman",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "rift": true,
+   "obtain": "Found in Rift.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Big_Brain_Talisman"
+  },
+  {
+   "id": "BINGO_ARTIFACT",
+   "name": "Bingo Artifact",
+   "rarity": "RARE",
+   "museum": true,
+   "obtain": "Upgrade purchased from the Bingo Shop during the first week of each month.",
+   "requirement": "Bingo Rank III",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bingo_Artifact"
+  },
+  {
+   "id": "BINGO_HEIRLOOM",
+   "name": "Bingo Heirloom",
+   "rarity": "LEGENDARY",
+   "noMp": true,
+   "museum": true,
+   "obtain": ""
+  },
+  {
+   "id": "BINGO_RELIC",
+   "name": "Bingo Relic",
+   "rarity": "EPIC",
+   "museum": true,
+   "obtain": "Upgrade purchased from the Bingo Shop during the first week of each month.",
+   "requirement": "Bingo Rank IV",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bingo_Relic"
+  },
+  {
+   "id": "BINGO_RING",
+   "name": "Bingo Ring",
+   "rarity": "UNCOMMON",
+   "museum": true,
+   "obtain": "Upgrade purchased from the Bingo Shop during the first week of each month.",
+   "requirement": "Bingo Rank II",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bingo_Ring"
+  },
+  {
+   "id": "BINGO_TALISMAN",
+   "name": "Bingo Talisman",
+   "rarity": "COMMON",
+   "museum": true,
+   "obtain": "Purchased from the Bingo Shop during the first week of each month.",
+   "requirement": "Bingo Rank I",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bingo_Talisman"
+  },
+  {
+   "id": "BIOANALYSIS_ARTIFACT",
+   "name": "Bioanalysis Artifact",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned upon reaching Mutation Milestone VI.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bioanalysis_Artifact"
+  },
+  {
+   "id": "BIOANALYSIS_RING",
+   "name": "Bioanalysis Ring",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned upon reaching Mutation Milestone IV.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bioanalysis_Ring"
+  },
+  {
+   "id": "BIOANALYSIS_TALISMAN",
+   "name": "Bioanalysis Talisman",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned upon reaching Mutation Milestone I.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bioanalysis_Talisman"
+  },
+  {
+   "id": "BITS_TALISMAN",
+   "name": "Bits Talisman",
+   "rarity": "RARE",
+   "obtain": "Purchased from the Bits Shop.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bits_Talisman"
+  },
+  {
+   "id": "BLAZE_TALISMAN",
+   "name": "Blaze Talisman",
+   "rarity": "RARE",
+   "obtain": "Crafted using items obtained from the Millennia-Aged Blaze found on the Crimson Isle.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "MILLENIA_OLD_BLAZE_ASHES": 8,
+      "ENCHANTED_BLAZE_ROD": 8
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blaze_Talisman"
+  },
+  {
+   "id": "BEASTMASTER_CREST_UNCOMMON",
+   "name": "Blessed Beastmaster Crest",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using items obtained during Mythological Rituals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GRIFFIN_FEATHER": 8,
+      "ANCIENT_CLAW": 80,
+      "BEASTMASTER_CREST_COMMON": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blessed_Beastmaster_Crest"
+  },
+  {
+   "id": "BLOOD_DONOR_ARTIFACT",
+   "name": "Blood Donor Artifact",
+   "rarity": "RARE",
+   "rift": true,
+   "obtain": "Upgrade unlocked from Hemovibe IX.",
+   "requirement": "Hemovibe IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "HEMOBOMB": 32,
+      "BLOOD_DONOR_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blood_Donor_Artifact"
+  },
+  {
+   "id": "BLOOD_DONOR_RING",
+   "name": "Blood Donor Ring",
+   "rarity": "UNCOMMON",
+   "rift": true,
+   "obtain": "Upgrade unlocked from Hemovibe VI.",
+   "requirement": "Hemovibe VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "HEMOGLASS": 96,
+      "BLOOD_DONOR_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blood_Donor_Ring"
+  },
+  {
+   "id": "BLOOD_DONOR_TALISMAN",
+   "name": "Blood Donor Talisman",
+   "rarity": "COMMON",
+   "rift": true,
+   "obtain": "Recipe unlocked from Hemovibe II.",
+   "requirement": "Hemovibe II",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "HEMOVIBE": 108
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blood_Donor_Talisman"
+  },
+  {
+   "id": "BLOOD_GOD_CREST",
+   "name": "Blood God Crest",
+   "rarity": "COMMON",
+   "obtain": "Dropped rarely from Shiny Pigs during the Year Of Pig.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "EMERALD": 100
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blood_God_Crest"
+  },
+  {
+   "id": "BLOOD_GOD_SIGIL",
+   "name": "Blood God Sigil",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Enchanted Baked Potatoes and Enchanted Cooked Porkchops.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_GRILLED_PORK": 32,
+      "ENCHANTED_BAKED_POTATO": 64,
+      "BLOOD_GOD_CREST": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blood_God_Sigil"
+  },
+  {
+   "id": "BLUE_GIFT_TALISMAN",
+   "name": "Blue Gift Talisman",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Einary on Winter Island during December.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blue_Gift_Talisman"
+  },
+  {
+   "id": "JERRY_TALISMAN_BLUE",
+   "name": "Blue Jerry Talisman",
+   "rarity": "RARE",
+   "obtain": "Upgraded using more Green Jerry Talismans.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "JERRY_TALISMAN_GREEN": 5
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blue_Jerry_Talisman"
+  },
+  {
+   "id": "BLUERTOOTH_RING",
+   "name": "Bluertooth Ring",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using various blue items.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "BLUE_RING": 128,
+      "GOBLIN_EGG_BLUE": 2,
+      "BLUE_SHARK_TOOTH": 16,
+      "BLUETOOTH_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bluertooth_Ring"
+  },
+  {
+   "id": "BLUETOOTH_RING",
+   "name": "Bluetooth Ring",
+   "rarity": "RARE",
+   "rift": true,
+   "obtain": "Recipe unlocked from Living Metal Heart IV.",
+   "requirement": "Living Metal Heart IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "METAL_HEART": 32
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bluetooth_Ring"
+  },
+  {
+   "id": "BOOK_OF_PROGRESSION",
+   "name": "Book of Progression",
+   "rarity": "COMMON",
+   "obtain": "Earned upon reaching SkyBlock Level 25.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Book_of_Progression"
+  },
+  {
+   "id": "COPPER_ARTIFACT",
+   "name": "Brass Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from SkyMart.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Copper_Artifact"
+  },
+  {
+   "id": "COPPER_RING",
+   "name": "Brass Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from SkyMart.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Copper_Ring"
+  },
+  {
+   "id": "COPPER_TALISMAN",
+   "name": "Brass Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from SkyMart.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Copper_Talisman"
+  },
+  {
+   "id": "BROKEN_PIGGY_BANK",
+   "name": "Broken Piggy Bank",
+   "rarity": "UNCOMMON",
+   "obtain": "Can be fixed using Enchanted Raw Porkchops.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Broken_Piggy_Bank"
+  },
+  {
+   "id": "BUCKET_OF_DYE",
+   "name": "Bucket of Dye",
+   "rarity": "RARE",
+   "obtain": "Earned by donating a Dye to Vincent.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bucket_of_Dye"
+  },
+  {
+   "id": "BURNING_KUUDRA_CORE",
+   "name": "Burning Kuudra Core",
+   "rarity": "RARE",
+   "obtain": "Dropped rarely from Kuudra - Burning Tier or higher.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burning_Kuudra_Core"
+  },
+  {
+   "id": "BURSTSTOPPER_ARTIFACT",
+   "name": "Burststopper Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Blaze Slayer 7.",
+   "requirement": "Blaze Slayer 7",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "MOLTEN_POWDER": 128,
+      "WHIPPED_MAGMA_CREAM": 80,
+      "BURSTSTOPPER_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burststopper_Artifact"
+  },
+  {
+   "id": "BURSTSTOPPER_TALISMAN",
+   "name": "Burststopper Talisman",
+   "rarity": "RARE",
+   "obtain": "Recipe unlocked from Blaze Slayer 3.",
+   "requirement": "Blaze Slayer 3",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "WHIPPED_MAGMA_CREAM": 4,
+      "MOLTEN_POWDER": 128,
+      "REFINED_TITANIUM": 6
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burststopper_Talisman"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_4",
+   "name": "Campfire Adept Badge I",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Adept_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_5",
+   "name": "Campfire Adept Badge II",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Adept_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_6",
+   "name": "Campfire Adept Badge III",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Adept_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_7",
+   "name": "Campfire Adept Badge IV",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Adept_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_8",
+   "name": "Campfire Cultist Badge I",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Cultist_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_9",
+   "name": "Campfire Cultist Badge II",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Cultist_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_10",
+   "name": "Campfire Cultist Badge III",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Cultist_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_11",
+   "name": "Campfire Cultist Badge IV",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Cultist_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_12",
+   "name": "Campfire Cultist Badge V",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Cultist_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_21",
+   "name": "Campfire God Badge I",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_God_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_22",
+   "name": "Campfire God Badge II",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_God_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_23",
+   "name": "Campfire God Badge III",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_God_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_24",
+   "name": "Campfire God Badge IV",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_God_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_29",
+   "name": "Campfire God Badge IX",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_God_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_25",
+   "name": "Campfire God Badge V",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_God_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_26",
+   "name": "Campfire God Badge VI",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_God_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_27",
+   "name": "Campfire God Badge VII",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_God_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_28",
+   "name": "Campfire God Badge VIII",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_God_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_1",
+   "name": "Campfire Initiate Badge I",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned upon completing Trial of Fire I.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Initiate_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_2",
+   "name": "Campfire Initiate Badge II",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Initiate_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_3",
+   "name": "Campfire Initiate Badge III",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Initiate_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_13",
+   "name": "Campfire Scion Badge I",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Scion_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_14",
+   "name": "Campfire Scion Badge II",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Scion_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_15",
+   "name": "Campfire Scion Badge III",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Scion_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_16",
+   "name": "Campfire Scion Badge IV",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Scion_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_17",
+   "name": "Campfire Scion Badge V",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Scion_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_18",
+   "name": "Campfire Scion Badge VI",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Scion_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_19",
+   "name": "Campfire Scion Badge VII",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Scion_Badge"
+  },
+  {
+   "id": "CAMPFIRE_TALISMAN_20",
+   "name": "Campfire Scion Badge VIII",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Fire.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Campfire_Scion_Badge"
+  },
+  {
+   "id": "CANDY_ARTIFACT",
+   "name": "Candy Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade purchased from Fear Mongerer during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Candy_Artifact"
+  },
+  {
+   "id": "CANDY_RELIC",
+   "name": "Candy Relic",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade purchased from Fear Mongerer during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Candy_Relic"
+  },
+  {
+   "id": "CANDY_RING",
+   "name": "Candy Ring",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Fear Mongerer during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Candy_Ring"
+  },
+  {
+   "id": "CANDY_TALISMAN",
+   "name": "Candy Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Purchased from Fear Mongerer during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Candy_Talisman"
+  },
+  {
+   "id": "CARNIVAL_MASK_BAG",
+   "name": "Carnival Mask Bag",
+   "rarity": "COMMON",
+   "obtain": "Purchased from the Mask Shop during Carnivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carnival_Mask_Bag"
+  },
+  {
+   "id": "CAT_TALISMAN",
+   "name": "Cat Talisman",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Earned by completing all objectives in one of the Dungeon Hub races.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "EMERALD": 100
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cat_Talisman"
+  },
+  {
+   "id": "CATACOMBS_EXPERT_RING",
+   "name": "Catacombs Expert Ring",
+   "rarity": "EPIC",
+   "obtain": "Crafted using Wither Catalysts found from Dungeon Chests in The Catacombs - Floor VII.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "WITHER_CATALYST": 24
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs_Expert_Ring"
+  },
+  {
+   "id": "CATACOMBS_GOBBLER",
+   "name": "Catacombs Gobbler",
+   "rarity": "EPIC",
+   "obtain": "Crafted using Wither Catalysts and a Devourer.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "WITHER_CATALYST": 14,
+      "DEVOURER": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs_Gobbler"
+  },
+  {
+   "id": "CRUX_TALISMAN_7",
+   "name": "Celestial Starstone",
+   "rarity": "DIVINE",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "PUFF_CRUX": 128,
+      "CRUX_TALISMAN_6": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Starstone"
+  },
+  {
+   "id": "CHEETAH_TALISMAN",
+   "name": "Cheetah Talisman",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned by completing all objectives in three of the Dungeon Hub races.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "ENCHANTED_EMERALD": 32
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cheetah_Talisman"
+  },
+  {
+   "id": "CHUMMING_TALISMAN",
+   "name": "Chumming Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Purchased from Moby in the Mushroom Desert.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Chumming_Talisman"
+  },
+  {
+   "id": "WEDDING_RING_6",
+   "name": "Classy Ring of Love",
+   "rarity": "RARE",
+   "soulbound": "coop",
+   "obtain": "Upgraded by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Classy_Ring_of_Love"
+  },
+  {
+   "id": "COMBO_MANIA_TALISMAN",
+   "name": "Combo Mania",
+   "rarity": "UNCOMMON",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combo_Mania"
+  },
+  {
+   "id": "COMPASS_TALISMAN",
+   "name": "Compass Talisman",
+   "rarity": "COMMON",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "CRACKED_PIGGY_BANK",
+   "name": "Cracked Piggy Bank",
+   "rarity": "UNCOMMON",
+   "obtain": "Can be fixed using Enchanted Raw Porkchops.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cracked_Piggy_Bank"
+  },
+  {
+   "id": "CROOKED_ARTIFACT",
+   "name": "Crooked Artifact",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned by purchasing even more items at the Dark Auction.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "ENCHANTED_EMERALD": 38
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crooked_Artifact"
+  },
+  {
+   "id": "CROPIE_TALISMAN",
+   "name": "Cropie Talisman",
+   "rarity": "COMMON",
+   "obtain": "Crafted using Cropies found from farming while wearing Tater Armor.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "CROPIE": 256
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cropie_Talisman"
+  },
+  {
+   "id": "CRUX_TALISMAN_3",
+   "name": "Crux Artifact",
+   "rarity": "RARE",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "VOLT_CRUX": 16,
+      "CRUX_TALISMAN_2": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crux_Artifact"
+  },
+  {
+   "id": "CRUX_TALISMAN_6",
+   "name": "Crux Chronomicon",
+   "rarity": "MYTHIC",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SPLATTER_CRUX": 32,
+      "CRUX_TALISMAN_5": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crux_Chronomicon"
+  },
+  {
+   "id": "CRUX_TALISMAN_5",
+   "name": "Crux Heirloom",
+   "rarity": "LEGENDARY",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FROSTY_CRUX": 24,
+      "CRUX_TALISMAN_4": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crux_Heirloom"
+  },
+  {
+   "id": "CRUX_TALISMAN_4",
+   "name": "Crux Relic",
+   "rarity": "EPIC",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SCRIBE_CRUX": 16,
+      "CRUX_TALISMAN_3": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crux_Relic"
+  },
+  {
+   "id": "CRUX_TALISMAN_2",
+   "name": "Crux Ring",
+   "rarity": "UNCOMMON",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SHADOW_CRUX": 16,
+      "CRUX_TALISMAN_1": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crux_Ring"
+  },
+  {
+   "id": "CRUX_TALISMAN_1",
+   "name": "Crux Talisman",
+   "rarity": "COMMON",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SHAME_CRUX": 8
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crux_Talisman"
+  },
+  {
+   "id": "DANTE_RING",
+   "name": "Dante's Ring",
+   "rarity": "COMMON",
+   "museum": true,
+   "obtain": "Purchased from the Pig Shop during the Year Of Pig.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dante%27s_Ring"
+  },
+  {
+   "id": "DANTE_TALISMAN",
+   "name": "Dante's Talisman",
+   "rarity": "COMMON",
+   "museum": true,
+   "obtain": "Purchased during the Year Of Pig.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "ENCHANTED_EMERALD": 35
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dante%27s_Talisman"
+  },
+  {
+   "id": "DAY_CRYSTAL",
+   "name": "Day Crystal",
+   "rarity": "RARE",
+   "obtain": "Recipe unlocked from Nether Quartz VIII.",
+   "requirement": "Nether Quartz VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_QUARTZ": 4,
+      "ENCHANTED_QUARTZ_BLOCK": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Day_Crystal"
+  },
+  {
+   "id": "DEFECTIVE_MONITOR",
+   "name": "Defective Monitor",
+   "rarity": "EPIC",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Defective_Monitor"
+  },
+  {
+   "id": "DEVOUR_RING",
+   "name": "Devour Ring",
+   "rarity": "RARE",
+   "obtain": "Recipe unlocked from Zombie Slayer 5.",
+   "requirement": "Zombie Slayer 5",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RAW_CHICKEN": 2,
+      "ENCHANTED_RAW_SALMON": 8,
+      "REVENANT_VISCERA": 39
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Devour_Ring"
+  },
+  {
+   "id": "DRACONIC_ARTIFACT",
+   "name": "Draconic Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using various items from The End.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "RITUAL_RESIDUE": 12,
+      "TESSELLATED_ENDER_PEARL": 2,
+      "MITE_GEL": 128,
+      "DRACONIC_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Draconic_Artifact"
+  },
+  {
+   "id": "DRACONIC_RING",
+   "name": "Draconic Ring",
+   "rarity": "RARE",
+   "obtain": "Upgraded using various items from The End.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "RITUAL_RESIDUE": 4,
+      "MITE_GEL": 96,
+      "DRACONIC_TALISMAN": 1,
+      "TESSELLATED_ENDER_PEARL": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Draconic_Ring"
+  },
+  {
+   "id": "DRACONIC_TALISMAN",
+   "name": "Draconic Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Crafted using various items from The End.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "RITUAL_RESIDUE": 2,
+      "MITE_GEL": 96,
+      "ABSOLUTE_ENDER_PEARL": 32
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Draconic_Talisman"
+  },
+  {
+   "id": "DWARVEN_METAL",
+   "name": "Dwarven Metal Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Found in Forge at Heart of the Mountain Tier 8.",
+   "requirement": "HotM 8",
+   "recipes": [
+    {
+     "kind": "forge",
+     "parts": {
+      "REFINED_TUNGSTEN": 4,
+      "REFINED_UMBER": 4,
+      "GLACITE_AMALGAMATION": 4
+     },
+     "hours": 24
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dwarven_Metal_Talisman"
+  },
+  {
+   "id": "VOTER_BADGE_ELITE",
+   "name": "Elite Voter's Badge",
+   "rarity": "RARE",
+   "soulbound": "coop",
+   "obtain": "Upgrade earned by accepting more offers from Mayor Visitors in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Elite_Voter%27s_Badge"
+  },
+  {
+   "id": "EMERALD_ARTIFACT",
+   "name": "Emerald Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Enchanted Emerald Blocks and an Avaricious Chalice purchased from Liz at the Trade Center!",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_EMERALD_BLOCK": 36,
+      "EMERALD_RING": 1,
+      "AVARICIOUS_CHALICE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emerald_Artifact"
+  },
+  {
+   "id": "EMERALD_RING",
+   "name": "Emerald Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Emerald VII.",
+   "requirement": "Emerald VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_EMERALD": 64,
+      "EMERALD_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emerald_Ring"
+  },
+  {
+   "id": "EMERALD_TALISMAN",
+   "name": "Emerald Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Emerald V.",
+   "requirement": "Emerald V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_EMERALD": 18
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emerald_Talisman"
+  },
+  {
+   "id": "EMPEROR_ARTIFACT",
+   "name": "Emperor's Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using more Emperor's Rings.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "EMPEROR_RING": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emperor%27s_Artifact"
+  },
+  {
+   "id": "EMPEROR_RING",
+   "name": "Emperor's Ring",
+   "rarity": "RARE",
+   "obtain": "Upgraded using more Emperor's Talismans.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "EMPEROR_TALISMAN": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emperor%27s_Ring"
+  },
+  {
+   "id": "EMPEROR_TALISMAN",
+   "name": "Emperor's Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Crafted using Emperor's Skulls dropped rarely from killing The Loch Emperor on the Moonglade Marsh.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "DIVER_FRAGMENT": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emperor%27s_Talisman"
+  },
+  {
+   "id": "ENDER_ARTIFACT",
+   "name": "Ender Artifact",
+   "rarity": "EPIC",
+   "obtain": "Purchased at the Dark Auction.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "ENCHANTED_EMERALD": 312
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ender_Artifact"
+  },
+  {
+   "id": "ENDER_RELIC",
+   "name": "Ender Relic",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade unlocked from Enderman Slayer 7.",
+   "requirement": "Enderman Slayer 7",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_OBSIDIAN": 128,
+      "ENCHANTED_EYE_OF_ENDER": 96,
+      "ENDER_ARTIFACT": 1,
+      "EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ender_Relic"
+  },
+  {
+   "id": "ETERNAL_CRYSTAL",
+   "name": "Eternal Crystal",
+   "rarity": "EPIC",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "ETERNAL_HOOF",
+   "name": "Eternal Hoof",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Soul Fragments dropped when killing Grim Reapers during Spooky Festivals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SOUL_FRAGMENT": 8,
+      "LUCKY_HOOF": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Eternal_Hoof"
+  },
+  {
+   "id": "ETHOLOGIST_ARTIFACT",
+   "name": "Ethologist Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Wolf Slayer 8.",
+   "requirement": "Wolf Slayer 8",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GOLDEN_TOOTH": 448,
+      "EVER_REGENERATING_HEART": 1,
+      "HUNTER_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ethologist_Artifact"
+  },
+  {
+   "id": "HUNTER_RING",
+   "name": "Ethologist Ring",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Wolf Slayer 7.",
+   "requirement": "Wolf Slayer 7",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GOLDEN_TOOTH": 224,
+      "GRIZZLY_BAIT": 1,
+      "HUNTER_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hunter_Ring"
+  },
+  {
+   "id": "HUNTER_TALISMAN",
+   "name": "Ethologist Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Wolf Slayer 6.",
+   "requirement": "Wolf Slayer 6",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GOLDEN_TOOTH": 64,
+      "ENCHANTED_ROTTEN_FLESH": 32
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hunter_Talisman"
+  },
+  {
+   "id": "BEASTMASTER_CREST_LEGENDARY",
+   "name": "Exalted Beastmaster Crest",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using items obtained during Mythological Rituals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GRIFFIN_FEATHER": 256,
+      "ENCHANTED_ANCIENT_CLAW": 32,
+      "BEASTMASTER_CREST_EPIC": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Exalted_Beastmaster_Crest"
+  },
+  {
+   "id": "EXPERIENCE_ARTIFACT",
+   "name": "Experience Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Lapis Lazuli VII.",
+   "requirement": "Lapis Lazuli VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_LAPIS_LAZULI_BLOCK": 8,
+      "EXPERIENCE_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Experience_Artifact"
+  },
+  {
+   "id": "EXPERIENCE_RING",
+   "name": "Experience Ring",
+   "rarity": "RARE",
+   "obtain": "Recipe unlocked from Lapis Lazuli V.",
+   "requirement": "Lapis Lazuli V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_LAPIS_LAZULI": 72
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Experience_Ring"
+  },
+  {
+   "id": "EXPOSED_POCKET_LIGHTNING_ROD",
+   "name": "Exposed Pocket Lightning Rod",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Copper Ingot VII.",
+   "requirement": "Copper Ingot VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COPPER_BLOCK": 4,
+      "POCKET_LIGHTNING_ROD": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Exposed_Pocket_Lightning_Rod"
+  },
+  {
+   "id": "WEDDING_RING_7",
+   "name": "Exquisite Ring of Love",
+   "rarity": "EPIC",
+   "soulbound": "coop",
+   "obtain": "Upgraded by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Exquisite_Ring_of_Love"
+  },
+  {
+   "id": "FARMER_ORB",
+   "name": "Farmer Orb",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Pumpkin II.",
+   "requirement": "Pumpkin II",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "PUMPKIN": 96
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farmer_Orb"
+  },
+  {
+   "id": "FARMING_TALISMAN",
+   "name": "Farming Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Wheat VII.",
+   "requirement": "Wheat VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_WHEAT": 80,
+      "ENCHANTED_SEEDS": 16
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming_Talisman"
+  },
+  {
+   "id": "FEATHER_ARTIFACT",
+   "name": "Feather Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Feather IX.",
+   "requirement": "Feather IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_FEATHER": 128,
+      "FEATHER_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Feather_Artifact"
+  },
+  {
+   "id": "FEATHER_RING",
+   "name": "Feather Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Feather VII.",
+   "requirement": "Feather VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_FEATHER": 7,
+      "FEATHER_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Feather_Ring"
+  },
+  {
+   "id": "FEATHER_TALISMAN",
+   "name": "Feather Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Feather IV.",
+   "requirement": "Feather IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FEATHER": 108
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Feather_Talisman"
+  },
+  {
+   "id": "FERMENTO_ARTIFACT",
+   "name": "Fermento Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Fermento found from farming while wearing Squash Armor.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "CONDENSED_FERMENTO": 8,
+      "SQUASH_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fermento_Artifact"
+  },
+  {
+   "id": "FIERY_KUUDRA_CORE",
+   "name": "Fiery Kuudra Core",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using more Burning Kuudra Cores.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "BURNING_KUUDRA_CORE": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fiery_Kuudra_Core"
+  },
+  {
+   "id": "FIRE_TALISMAN",
+   "name": "Fire Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Blaze Rod IV.",
+   "requirement": "Blaze Rod IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_BLAZE_POWDER": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fire_Talisman"
+  },
+  {
+   "id": "FISH_AFFINITY_ARTIFACT",
+   "name": "Fish Affinity Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Leech Suckers dropped from killing Sea Leeches in the Hub.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RAW_FISH": 16,
+      "LEECH_SUCKER": 8,
+      "FISH_AFFINITY_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fish_Affinity_Artifact"
+  },
+  {
+   "id": "FISH_AFFINITY_HEIRLOOM",
+   "name": "Fish Affinity Heirloom",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using Glistening Scales dropped from killing Hub Guardians in the Hub.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RAW_FISH": 64,
+      "GLISTENING_SCALE": 32,
+      "FISH_AFFINITY_RELIC": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fish_Affinity_Heirloom"
+  },
+  {
+   "id": "FISH_AFFINITY_RELIC",
+   "name": "Fish Affinity Relic",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Wilted Roses dropped from killing Outpost Protectors in the Hub.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RAW_FISH": 32,
+      "ENDSTONE_ROSE": 16,
+      "FISH_AFFINITY_ARTIFACT": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fish_Affinity_Relic"
+  },
+  {
+   "id": "FISH_AFFINITY_RING",
+   "name": "Fish Affinity Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Soggy Skulls dropped rarely from killing Sea Archers in the Hub.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RAW_FISH": 8,
+      "SOGGY_SKULL": 4,
+      "FISH_AFFINITY_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fish_Affinity_Ring"
+  },
+  {
+   "id": "FISH_AFFINITY_TALISMAN",
+   "name": "Fish Affinity Talisman",
+   "rarity": "COMMON",
+   "obtain": "Crafted using Walker Scute dropped rarely from killing Sea Walkers in the Hub.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RAW_FISH": 4,
+      "WALKER_SCUTE": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fish_Affinity_Talisman"
+  },
+  {
+   "id": "FOUR_LEAF_CLOVER",
+   "name": "Four-leaf Clover",
+   "rarity": "LEGENDARY",
+   "obtain": "Purchased from Shen Auction.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Four-leaf_Clover"
+  },
+  {
+   "id": "FRESHLY_BAKED_ARTIFACT",
+   "name": "Freshly Baked Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from the Grand Bakery during the Grand Feast.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Freshly_Baked_Artifact"
+  },
+  {
+   "id": "FRESHLY_BAKED_HEIRLOOM",
+   "name": "Freshly Baked Heirloom",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade purchased from the Grand Bakery during the Grand Feast.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Freshly_Baked_Heirloom"
+  },
+  {
+   "id": "FRESHLY_BAKED_RELIC",
+   "name": "Freshly Baked Relic",
+   "rarity": "EPIC",
+   "obtain": "Upgrade purchased from the Grand Bakery during the Grand Feast.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Freshly_Baked_Relic"
+  },
+  {
+   "id": "FRESHLY_BAKED_RING",
+   "name": "Freshly Baked Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from the Grand Bakery during the Grand Feast.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Freshly_Baked_Ring"
+  },
+  {
+   "id": "FRESHLY_BAKED_TALISMAN",
+   "name": "Freshly Baked Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from the Grand Bakery during the Grand Feast.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Freshly_Baked_Talisman"
+  },
+  {
+   "id": "FRIED_FROZEN_CHICKEN",
+   "name": "Fried Frozen Chicken",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded using items that will both fry and freeze this chicken.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_GLACITE": 128,
+      "FRIED_FEATHER": 256,
+      "ENCHANTED_BLAZE_POWDER": 128,
+      "FROZEN_CHICKEN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fried_Frozen_Chicken"
+  },
+  {
+   "id": "FROZEN_CHICKEN",
+   "name": "Frozen Chicken",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Earned by reaching Cluckpoint 3 in the Chicken Race on Winter Island.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "ENCHANTED_EMERALD": 8
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frozen_Chicken"
+  },
+  {
+   "id": "FUTURE_CALORIES",
+   "name": "Future Calories Talisman",
+   "rarity": "COMMON",
+   "rift": true,
+   "obtain": "Crafted using a Pre-Digestion Fish obtained by feeding Tasty Cat Food to two hungry Siamese Lynxes.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RAW_FISH": 384,
+      "MAGMA_FISH_SILVER": 48,
+      "PRE_DIGESTION_FISH": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Future_Calories_Talisman"
+  },
+  {
+   "id": "GANACHE_CHOCOLATE_SLAB",
+   "name": "Ganache Chocolate Slab",
+   "rarity": "EPIC",
+   "obtain": "Upgrade purchased from the Chocolate Shop for 3,000,000,000 Chocolate.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ganache_Chocolate_Slab"
+  },
+  {
+   "id": "GENERAL_MEDALLION",
+   "name": "General's Medallion",
+   "rarity": "RARE",
+   "obtain": "Purchased from Zodd, who can be found rarely in The Catacombs - Floor V or above.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/General%27s_Medallion"
+  },
+  {
+   "id": "GLACIAL_ARTIFACT",
+   "name": "Glacial Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Glacial Fragments found from FROZEN TREASURE in the Glacial Cave on Winter Island.",
+   "requirement": "Ice VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GLACIAL_FRAGMENT": 40,
+      "ENCHANTED_PACKED_ICE": 8,
+      "GLACIAL_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Glacial_Artifact"
+  },
+  {
+   "id": "GLACIAL_RING",
+   "name": "Glacial Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Glacial Fragments found from FROZEN TREASURE in the Glacial Cave on Winter Island.",
+   "requirement": "Ice VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GLACIAL_FRAGMENT": 20,
+      "ENCHANTED_ICE": 128,
+      "GLACIAL_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Glacial_Ring"
+  },
+  {
+   "id": "GLACIAL_TALISMAN",
+   "name": "Glacial Talisman",
+   "rarity": "COMMON",
+   "obtain": "Obtained rarely from FROZEN TREASURE in the Glacial Cave on Winter Island.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Glacial_Talisman"
+  },
+  {
+   "id": "GLOSSY_MINERAL_TALISMAN",
+   "name": "Glossy Mineral Talisman",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Glossy Gemstones found rarely when mining Gemstones when Mayor Cole's Mining Fiesta perk is active.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GLOSSY_GEMSTONE": 16,
+      "MINERAL_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Glossy_Mineral_Talisman"
+  },
+  {
+   "id": "GOLD_GIFT_TALISMAN",
+   "name": "Gold Gift Talisman",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade purchased from Einary on Winter Island during December.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gold_Gift_Talisman"
+  },
+  {
+   "id": "JERRY_TALISMAN_GOLDEN",
+   "name": "Golden Jerry Artifact",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using more Purple Jerry Talismans.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "JERRY_TALISMAN_PURPLE": 5
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Golden_Jerry_Artifact"
+  },
+  {
+   "id": "GRATITUDE_ARTIFACT",
+   "name": "Gratitude Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Visitor's Gratitude obtained by accepting an offer from a Visitor charmed by a Carrot-Colored Vinyl Set.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "VISITORS_GRATITUDE": 16,
+      "GRATITUDE_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gratitude_Artifact"
+  },
+  {
+   "id": "GRATITUDE_RING",
+   "name": "Gratitude Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Visitor's Gratitude obtained by accepting an offer from a Visitor charmed by a Carrot-Colored Vinyl Set.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "VISITORS_GRATITUDE": 8,
+      "GRATITUDE_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gratitude_Ring"
+  },
+  {
+   "id": "GRATITUDE_TALISMAN",
+   "name": "Gratitude Talisman",
+   "rarity": "COMMON",
+   "obtain": "Crafted using Visitor's Gratitude obtained by accepting an offer from a Visitor charmed by a Carrot-Colored Vinyl Set.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "VISITORS_GRATITUDE": 5
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gratitude_Talisman"
+  },
+  {
+   "id": "GRAVITY_TALISMAN",
+   "name": "Gravity Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Obsidian III.",
+   "requirement": "Obsidian III",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "OBSIDIAN": 144
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gravity_Talisman"
+  },
+  {
+   "id": "GREAT_SPOOK_ARTIFACT",
+   "name": "Great Spook Artifact",
+   "rarity": "RARE",
+   "museum": true,
+   "obtain": "Upgrade purchased from the Tyashoi during Great Spook in late October.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Great_Spook_Artifact"
+  },
+  {
+   "id": "GREAT_SPOOK_RING",
+   "name": "Great Spook Ring",
+   "rarity": "UNCOMMON",
+   "museum": true,
+   "obtain": "Upgrade purchased from the Tyashoi during Great Spook in late October.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Great_Spook_Ring"
+  },
+  {
+   "id": "GREAT_SPOOK_TALISMAN",
+   "name": "Great Spook Talisman",
+   "rarity": "COMMON",
+   "museum": true,
+   "obtain": "Purchased from the Tyashoi during Great Spook in late October.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Great_Spook_Talisman"
+  },
+  {
+   "id": "GREEN_GIFT_TALISMAN",
+   "name": "Green Gift Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from Einary on Winter Island during December.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Green_Gift_Talisman"
+  },
+  {
+   "id": "JERRY_TALISMAN_GREEN",
+   "name": "Green Jerry Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Found rarely in Green Jerry Boxes, Blue Jerry Boxes, and Purple Jerry Boxes.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Green_Jerry_Talisman"
+  },
+  {
+   "id": "GRIZZLY_PAW",
+   "name": "Grizzly Paw",
+   "rarity": "RARE",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "HANDY_BLOOD_CHALICE",
+   "name": "Handy Blood Chalice",
+   "rarity": "COMMON",
+   "obtain": "Dropped from the Voidgloom Seraph Tier IV.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Handy_Blood_Chalice"
+  },
+  {
+   "id": "HARMONIOUS_SURGERY_TOOLKIT",
+   "name": "Harmonious Surgery Toolkit",
+   "rarity": "UNCOMMON",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Harmonious_Surgery_Toolkit"
+  },
+  {
+   "id": "HASTE_ARTIFACT",
+   "name": "Haste Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Cobblestone VIII.",
+   "requirement": "Cobblestone VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COBBLESTONE": 256,
+      "HASTE_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Haste_Artifact"
+  },
+  {
+   "id": "HASTE_RING",
+   "name": "Haste Ring",
+   "rarity": "RARE",
+   "obtain": "Recipe unlocked from Cobblestone VI.",
+   "requirement": "Cobblestone VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COBBLESTONE": 128,
+      "HASTE_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Haste_Ring"
+  },
+  {
+   "id": "HASTE_TALISMAN",
+   "name": "Haste Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "",
+   "requirement": "Cobblestone IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COBBLESTONE": 8
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Haste_Talisman"
+  },
+  {
+   "id": "HEALING_RING",
+   "name": "Healing Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Zombie Slayer 6.",
+   "requirement": "Zombie Slayer 6",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "REVENANT_CATALYST": 2,
+      "REVENANT_VISCERA": 8,
+      "HEALING_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Healing_Ring"
+  },
+  {
+   "id": "HEALING_TALISMAN",
+   "name": "Healing Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Zombie Slayer 3.",
+   "requirement": "Zombie Slayer 3",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "REVENANT_VISCERA": 4,
+      "UNDEAD_CATALYST": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Healing_Talisman"
+  },
+  {
+   "id": "HEGEMONY_ARTIFACT",
+   "name": "Hegemony Artifact",
+   "rarity": "LEGENDARY",
+   "obtain": "Purchased at the Dark Auction.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hegemony_Artifact"
+  },
+  {
+   "id": "HELIANTHUS_RELIC",
+   "name": "Helianthus Relic",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Helianthus found from farming while wearing Fermento Armor.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "CONDENSED_HELIANTHUS": 8,
+      "FERMENTO_ARTIFACT": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helianthus_Relic"
+  },
+  {
+   "id": "HOCUS_POCUS_CIPHER",
+   "name": "Hocus-Pocus Cipher",
+   "rarity": "EPIC",
+   "rift": true,
+   "obtain": "Purchased at the Dark Auction.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hocus-Pocus_Cipher"
+  },
+  {
+   "id": "HONEYCOMB_ARTIFACT",
+   "name": "Honeycomb Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Honeycomb V.",
+   "requirement": "Honeycomb V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_HONEYCOMB": 32,
+      "HONEYCOMB_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Honeycomb_Artifact"
+  },
+  {
+   "id": "HONEYCOMB_RING",
+   "name": "Honeycomb Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Honeycomb III.",
+   "requirement": "Honeycomb III",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_HONEYCOMB": 4,
+      "HONEYCOMB_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Honeycomb_Ring"
+  },
+  {
+   "id": "HONEYCOMB_TALISMAN",
+   "name": "Honeycomb Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Honeycomb I.",
+   "requirement": "Honeycomb I",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "HONEYCOMB": 64
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Honeycomb_Talisman"
+  },
+  {
+   "id": "HOTSPOT_ARTIFACT",
+   "name": "Hotspot Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Clay Ball IX.",
+   "requirement": "Clay Ball IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "HOTSPOT_WATER_ORB": 1,
+      "HOTSPOT_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Artifact"
+  },
+  {
+   "id": "HOTSPOT_RING",
+   "name": "Hotspot Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Clay Ball VII.",
+   "requirement": "Clay Ball VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_CLAY_BALL": 32,
+      "BUSTED_BELT_BUCKLE": 4,
+      "HOTSPOT_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Ring"
+  },
+  {
+   "id": "HOTSPOT_TALISMAN",
+   "name": "Hotspot Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Clay Ball V.",
+   "requirement": "Clay Ball V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_CLAY_BALL": 4,
+      "RUSTY_COIN": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Talisman"
+  },
+  {
+   "id": "INFERNAL_KUUDRA_CORE",
+   "name": "Infernal Kuudra Core",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using more Fiery Kuudra Cores.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FIERY_KUUDRA_CORE": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Infernal_Kuudra_Core"
+  },
+  {
+   "id": "INFINIPOT",
+   "name": "InfiniPot™",
+   "rarity": "RARE",
+   "obtain": "Purchased from Malik for Wither Essence.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/InfiniPot%E2%84%A2"
+  },
+  {
+   "id": "INTIMIDATION_ARTIFACT",
+   "name": "Intimidation Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Fear Mongerer during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Intimidation_Artifact"
+  },
+  {
+   "id": "INTIMIDATION_RELIC",
+   "name": "Intimidation Relic",
+   "rarity": "EPIC",
+   "obtain": "Upgrade purchased from Vargul during Great Spook.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SCARE_FRAGMENT": 8,
+      "INTIMIDATION_ARTIFACT": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Intimidation_Relic"
+  },
+  {
+   "id": "INTIMIDATION_RING",
+   "name": "Intimidation Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from Fear Mongerer during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Intimidation_Ring"
+  },
+  {
+   "id": "INTIMIDATION_TALISMAN",
+   "name": "Intimidation Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from the Adventurer.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "EMERALD": 100
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Intimidation_Talisman"
+  },
+  {
+   "id": "WEDDING_RING_8",
+   "name": "Invaluable Ring of Love",
+   "rarity": "EPIC",
+   "soulbound": "coop",
+   "obtain": "Upgraded by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Invaluable_Ring_of_Love"
+  },
+  {
+   "id": "IQ_POINT",
+   "name": "IQ Point",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "rift": true,
+   "obtain": "Found in Rift.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/IQ_Point"
+  },
+  {
+   "id": "JACOBUS_REGISTER",
+   "name": "Jacobus Register",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Earned by increasing the size of your Accessory Bag at Jacobus enough.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jacobus_Register"
+  },
+  {
+   "id": "JAKE_PLUSHIE",
+   "name": "Jake's Plushie",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Earned by confronting Jake.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jake%27s_Plushie"
+  },
+  {
+   "id": "JUNGLE_AMULET",
+   "name": "Jungle Amulet",
+   "rarity": "UNCOMMON",
+   "obtain": "Purchased from Odawa in the Greater Mines.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jungle_Amulet"
+  },
+  {
+   "id": "JUNK_ARTIFACT",
+   "name": "Junk Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Junker Joel in the Backwater Bayou.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Junk_Artifact"
+  },
+  {
+   "id": "JUNK_RING",
+   "name": "Junk Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from Junker Joel in the Backwater Bayou.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Junk_Ring"
+  },
+  {
+   "id": "JUNK_TALISMAN",
+   "name": "Junk Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from Junker Joel in the Backwater Bayou.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Junk_Talisman"
+  },
+  {
+   "id": "KING_TALISMAN",
+   "name": "King Talisman",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned by speaking to all 7 Dwarven Kings in the Dwarven Mines.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/King_Talisman"
+  },
+  {
+   "id": "KUUDRA_FOLLOWER_ARTIFACT",
+   "name": "Kuudra Follower Artifact",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Purchased from Drakuu in the Crimson Isle.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Follower_Artifact"
+  },
+  {
+   "id": "KUUDRA_FOLLOWER_RELIC",
+   "name": "Kuudra Follower Relic",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Purchased from Kuudra Gatekeeper in the Crimson Isle.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Follower_Relic"
+  },
+  {
+   "id": "KUUDRAS_HEART",
+   "name": "Kuudra's Heart",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using Kuudra Tentacles obtained from Paid Chests in Kuudra.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "KUUDRA_TENTACLE": 32,
+      "KUUDRAS_LUNG": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra%27s_Heart"
+  },
+  {
+   "id": "KUUDRAS_KIDNEY",
+   "name": "Kuudra's Kidney",
+   "rarity": "RARE",
+   "obtain": "Crafted using Kuudra Tentacles obtained from Paid Chests in Kuudra.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "KUUDRA_TENTACLE": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra%27s_Kidney"
+  },
+  {
+   "id": "KUUDRAS_LUNG",
+   "name": "Kuudra's Lung",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Kuudra Tentacles obtained from Paid Chests in Kuudra.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "KUUDRA_TENTACLE": 16,
+      "KUUDRAS_KIDNEY": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra%27s_Lung"
+  },
+  {
+   "id": "LARGE_FISH_BOWL",
+   "name": "Large Fish Bowl",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Tender Wood VI.",
+   "requirement": "Tender Wood VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FIGSTONE": 16,
+      "ENCHANTED_TENDER_WOOD": 4,
+      "MEDIUM_FISH_BOWL": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Large_Fish_Bowl"
+  },
+  {
+   "id": "LAVA_TALISMAN",
+   "name": "Lava Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Magma Cream VI.",
+   "requirement": "Magma Cream VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_MAGMA_CREAM": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lava_Talisman"
+  },
+  {
+   "id": "WEDDING_RING_9",
+   "name": "Legendary Ring of Love",
+   "rarity": "LEGENDARY",
+   "soulbound": "coop",
+   "obtain": "Upgraded by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Legendary_Ring_of_Love"
+  },
+  {
+   "id": "LUCK_TALISMAN",
+   "name": "Luck Talisman",
+   "rarity": "UNCOMMON",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "LUCKY_HOOF",
+   "name": "Lucky Hoof",
+   "rarity": "UNCOMMON",
+   "obtain": "Dropped rarely from Nightmares during Spooky Festivals.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lucky_Hoof"
+  },
+  {
+   "id": "LUMBERJACK_ARTIFACT",
+   "name": "Lumberjack Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Helix Log VIII.",
+   "requirement": "Helix Log VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "VINESAP": 128,
+      "HELIXIS": 4,
+      "LUMBERJACK_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lumberjack_Artifact"
+  },
+  {
+   "id": "LUMBERJACK_RING",
+   "name": "Lumberjack Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Helix Log V.",
+   "requirement": "Helix Log V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "TENDER_WOOD": 64,
+      "ENCHANTED_HELIX_LOG": 64,
+      "LUMBERJACK_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lumberjack_Ring"
+  },
+  {
+   "id": "LUMBERJACK_TALISMAN",
+   "name": "Lumberjack Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Helix Log III.",
+   "requirement": "Helix Log III",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_HELIX_LOG": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lumberjack_Talisman"
+  },
+  {
+   "id": "LUSH_ARTIFACT",
+   "name": "Lush Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Lush Berberis obtained from Farming Minions using a Berberis Fuel Injector upgrade.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_LUSH_BERBERIS": 512,
+      "LUSH_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lush_Artifact"
+  },
+  {
+   "id": "LUSH_RING",
+   "name": "Lush Ring",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Lush Berberis obtained from Farming Minions using a Berberis Fuel Injector upgrade.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_LUSH_BERBERIS": 64,
+      "LUSH_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lush_Ring"
+  },
+  {
+   "id": "LUSH_TALISMAN",
+   "name": "Lush Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Crafted using Lush Berberis obtained from Farming Minions using a Berberis Fuel Injector upgrade.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "LUSH_BERBERIS": 576
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lush_Talisman"
+  },
+  {
+   "id": "LYNX_TALISMAN",
+   "name": "Lynx Talisman",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned by completing all objectives in two of the Dungeon Hub races.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "ENCHANTED_EMERALD": 6
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lynx_Talisman"
+  },
+  {
+   "id": "MAGIC_8_BALL",
+   "name": "Magic 8 Ball",
+   "rarity": "EPIC",
+   "obtain": "Purchased at the Dark Auction.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magic_8_Ball"
+  },
+  {
+   "id": "MAGNETIC_TALISMAN",
+   "name": "Magnetic Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Redstone Dust VIII.",
+   "requirement": "Redstone Dust VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_REDSTONE_BLOCK": 4,
+      "ENCHANTED_LAPIS_LAZULI_BLOCK": 3
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magnetic_Talisman"
+  },
+  {
+   "id": "MASTER_SKULL_TIER_1",
+   "name": "Master Skull - Tier 1",
+   "rarity": "COMMON",
+   "obtain": "Dropped rarely from MM The Catacombs - Floor I.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Master_Skull_-_Tier_1"
+  },
+  {
+   "id": "MASTER_SKULL_TIER_10",
+   "name": "Master Skull - Tier 10",
+   "rarity": "LEGENDARY",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "MASTER_SKULL_TIER_2",
+   "name": "Master Skull - Tier 2",
+   "rarity": "COMMON",
+   "obtain": "Dropped rarely from MM The Catacombs - Floor II. Can also be upgraded using Master Skull - Tier 1s.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "MASTER_SKULL_TIER_1": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Master_Skull_-_Tier_2"
+  },
+  {
+   "id": "MASTER_SKULL_TIER_3",
+   "name": "Master Skull - Tier 3",
+   "rarity": "UNCOMMON",
+   "obtain": "Dropped rarely from MM The Catacombs - Floor III, IV, and V. Can also be upgraded using Master Skull - Tier 2s.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "MASTER_SKULL_TIER_2": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Master_Skull_-_Tier_3"
+  },
+  {
+   "id": "MASTER_SKULL_TIER_4",
+   "name": "Master Skull - Tier 4",
+   "rarity": "UNCOMMON",
+   "obtain": "Dropped rarely from MM The Catacombs - Floor V, VI, and VII. Can also be upgraded using Master Skull - Tier 3s.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "MASTER_SKULL_TIER_3": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Master_Skull_-_Tier_4"
+  },
+  {
+   "id": "MASTER_SKULL_TIER_5",
+   "name": "Master Skull - Tier 5",
+   "rarity": "RARE",
+   "obtain": "Dropped rarely from MM The Catacombs - Floor VII. Can also be upgraded using Master Skull - Tier 4s.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "MASTER_SKULL_TIER_4": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Master_Skull_-_Tier_5"
+  },
+  {
+   "id": "MASTER_SKULL_TIER_6",
+   "name": "Master Skull - Tier 6",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Master Skull - Tier 5s.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "MASTER_SKULL_TIER_5": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Master_Skull_-_Tier_6"
+  },
+  {
+   "id": "MASTER_SKULL_TIER_7",
+   "name": "Master Skull - Tier 7",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using Master Skull - Tier 6s.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "MASTER_SKULL_TIER_6": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Master_Skull_-_Tier_7"
+  },
+  {
+   "id": "MASTER_SKULL_TIER_8",
+   "name": "Master Skull - Tier 8",
+   "rarity": "EPIC",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "MASTER_SKULL_TIER_9",
+   "name": "Master Skull - Tier 9",
+   "rarity": "LEGENDARY",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "MASTER_THESIS",
+   "name": "Master's Thesis",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned through Trophy Fishing on the Lotus Atoll.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Master%27s_Thesis"
+  },
+  {
+   "id": "WEDDING_RING_2",
+   "name": "Mediocre Ring of Love",
+   "rarity": "UNCOMMON",
+   "soulbound": "coop",
+   "obtain": "Upgraded by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mediocre_Ring_of_Love"
+  },
+  {
+   "id": "MEDIUM_FISH_BOWL",
+   "name": "Medium Fish Bowl",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Tender Wood IV.",
+   "requirement": "Tender Wood IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FIGSTONE": 4,
+      "TENDER_WOOD": 128,
+      "SMALL_FISH_BOWL": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Medium_Fish_Bowl"
+  },
+  {
+   "id": "MELODY_HAIR",
+   "name": "Melody's Hair",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Earned by reaching 90% or higher on Melody's first 11 songs.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Melody%27s_Hair"
+  },
+  {
+   "id": "MINE_TALISMAN",
+   "name": "Mine Affinity Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Coal III.",
+   "requirement": "Coal III",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COAL": 4,
+      "ENCHANTED_COBBLESTONE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mine_Affinity_Talisman"
+  },
+  {
+   "id": "MINERAL_TALISMAN",
+   "name": "Mineral Talisman",
+   "rarity": "RARE",
+   "obtain": "Crafted using Refined Minerals found rarely when mining Ores when Mayor Cole's Mining Fiesta perk is active.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "REFINED_MINERAL": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mineral_Talisman"
+  },
+  {
+   "id": "MINIATURIZED_TUBULATOR",
+   "name": "Miniaturized Tubulator",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "rift": true,
+   "obtain": "Found in Rift.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Miniaturized_Tubulator"
+  },
+  {
+   "id": "WEDDING_RING_4",
+   "name": "Modest Ring of Love",
+   "rarity": "RARE",
+   "soulbound": "coop",
+   "obtain": "Upgraded by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Modest_Ring_of_Love"
+  },
+  {
+   "id": "MOONGLADE_ARTIFACT",
+   "name": "Moonglade Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Agatha on the Moonglade Marsh.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moonglade_Artifact"
+  },
+  {
+   "id": "MOONGLADE_RING",
+   "name": "Moonglade Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from Agatha on the Moonglade Marsh.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moonglade_Ring"
+  },
+  {
+   "id": "MOONGLADE_TALISMAN",
+   "name": "Moonglade Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from Agatha on the Moonglade Marsh.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moonglade_Talisman"
+  },
+  {
+   "id": "MOONLIGHT_CRYSTAL",
+   "name": "Moonlight Crystal",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Moonflower VIII.",
+   "requirement": "Moonflower VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "COMPACTED_MOONFLOWER": 32,
+      "NIGHT_CRYSTAL": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moonlight_Crystal"
+  },
+  {
+   "id": "NETHER_ARTIFACT",
+   "name": "Nether Artifact",
+   "rarity": "EPIC",
+   "obtain": "Purchased at the Dark Auction.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Nether_Artifact"
+  },
+  {
+   "id": "NETHERRACK_LOOKING_SUNSHADE",
+   "name": "Netherrack-Looking Sunshade",
+   "rarity": "COMMON",
+   "obtain": "Dropped rarely from Blazes in the Smoldering Tomb.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Netherrack-Looking_Sunshade"
+  },
+  {
+   "id": "NEW_YEAR_CAKE_BAG",
+   "name": "New Year Cake Bag",
+   "rarity": "UNCOMMON",
+   "obtain": "Purchased from the Baker during the New Year Celebration.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/New_Year_Cake_Bag"
+  },
+  {
+   "id": "NIBBLE_CHOCOLATE_STICK",
+   "name": "Nibble Chocolate Stick",
+   "rarity": "COMMON",
+   "obtain": "Purchased from the Chocolate Shop for 250,000,000 Chocolate.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Nibble_Chocolate_Stick"
+  },
+  {
+   "id": "NIGHT_CRYSTAL",
+   "name": "Night Crystal",
+   "rarity": "RARE",
+   "obtain": "Recipe unlocked from Nether Quartz VII.",
+   "requirement": "Nether Quartz VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_QUARTZ": 4,
+      "ENCHANTED_QUARTZ_BLOCK": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Night_Crystal"
+  },
+  {
+   "id": "NIGHT_VISION_CHARM",
+   "name": "Night Vision Charm",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Mushroom VII.",
+   "requirement": "Mushroom VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_RED_MUSHROOM": 4,
+      "ENCHANTED_BROWN_MUSHROOM": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Night_Vision_Charm"
+  },
+  {
+   "id": "ODGERS_BRONZE_TOOTH",
+   "name": "Odger's Bronze Tooth",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned through Trophy Fishing on the Crimson Isle.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Bronze_Tooth"
+  },
+  {
+   "id": "ODGERS_DIAMOND_TOOTH",
+   "name": "Odger's Diamond Tooth",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned through Trophy Fishing on the Crimson Isle.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Diamond_Tooth"
+  },
+  {
+   "id": "ODGERS_GOLD_TOOTH",
+   "name": "Odger's Gold Tooth",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned through Trophy Fishing on the Crimson Isle.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Gold_Tooth"
+  },
+  {
+   "id": "ODGERS_SILVER_TOOTH",
+   "name": "Odger's Silver Tooth",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned through Trophy Fishing on the Crimson Isle.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Silver_Tooth"
+  },
+  {
+   "id": "OLD_BOOT",
+   "name": "Old Boot",
+   "rarity": "RARE",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "ORGAN_DONOR_ARTIFACT",
+   "name": "Organ Donor Artifact",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Earned by reaching Frozen Corpse Milestone VII.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Organ_Donor_Artifact"
+  },
+  {
+   "id": "ORGAN_DONOR_RING",
+   "name": "Organ Donor Ring",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Earned by reaching Frozen Corpse Milestone IV.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Organ_Donor_Ring"
+  },
+  {
+   "id": "ORGAN_DONOR_TALISMAN",
+   "name": "Organ Donor Talisman",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned by reaching Frozen Corpse Milestone I.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Organ_Donor_Talisman"
+  },
+  {
+   "id": "OXIDIZED_POCKET_LIGHTNING_ROD",
+   "name": "Oxidized Pocket Lightning Rod",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Copper Ingot IX.",
+   "requirement": "Copper Ingot IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COPPER_BLOCK": 64,
+      "WEATHERED_POCKET_LIGHTNING_ROD": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Oxidized_Pocket_Lightning_Rod"
+  },
+  {
+   "id": "PANDORAS_BOX",
+   "name": "Pandora's Box",
+   "rarity": "COMMON",
+   "obtain": "Purchased from Shen Auction.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pandora%27s_Box"
+  },
+  {
+   "id": "GARLIC_FLAVORED_GUMMY_BEAR",
+   "name": "Perma-Jelled Garlic-Flavored Re-Heated Gummy Polar Bear",
+   "rarity": "EPIC",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "requirement": "Vampire Slayer 3",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "NEARLY_WHOLE_CARROT": 16,
+      "BACTE_FRAGMENT": 16,
+      "BLOODBADGE": 8,
+      "REHEATED_GUMMY_POLAR_BEAR": 16
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Perma-Jelled_Garlic-Flavored_Re-Heated_Gummy_Polar_Bear"
+  },
+  {
+   "id": "PERSONAL_COMPACTOR_COMBAT_4000",
+   "name": "Personal Combat Compactor 4000",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Spider Eye IV.",
+   "requirement": "Spider Eye IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_SPIDER_EYE": 6
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Combat_Compactor_4000"
+  },
+  {
+   "id": "PERSONAL_DELETOR_4000",
+   "name": "Personal Deletor 4000",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Iron Ingot III.",
+   "requirement": "Iron Ingot III",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COBBLESTONE": 7,
+      "LAVA_BUCKET": 1,
+      "ENCHANTED_IRON": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Deletor_4000"
+  },
+  {
+   "id": "PERSONAL_DELETOR_5000",
+   "name": "Personal Deletor 5000",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Iron Ingot V.",
+   "requirement": "Iron Ingot V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_IRON": 16,
+      "PERSONAL_DELETOR_4000": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Deletor_5000"
+  },
+  {
+   "id": "PERSONAL_DELETOR_6000",
+   "name": "Personal Deletor 6000",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Iron Ingot VIII.",
+   "requirement": "Iron Ingot VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_IRON": 64,
+      "PERSONAL_DELETOR_5000": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Deletor_6000"
+  },
+  {
+   "id": "PERSONAL_DELETOR_7000",
+   "name": "Personal Deletor 7000",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade unlocked from Iron Ingot IX.",
+   "requirement": "Iron Ingot IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_IRON": 256,
+      "PERSONAL_DELETOR_6000": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Deletor_7000"
+  },
+  {
+   "id": "PERSONAL_COMPACTOR_FARMING_4000",
+   "name": "Personal Farming Compactor 4000",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Carrot IV.",
+   "requirement": "Carrot IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_CARROT": 6
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Farming_Compactor_4000"
+  },
+  {
+   "id": "PERSONAL_COMPACTOR_FISHING_4000",
+   "name": "Personal Fishing Compactor 4000",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Clay Ball IV.",
+   "requirement": "Clay Ball IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_CLAY_BALL": 6
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Fishing_Compactor_4000"
+  },
+  {
+   "id": "PERSONAL_COMPACTOR_FORAGING_4000",
+   "name": "Personal Foraging Compactor 4000",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Spruce Log IV.",
+   "requirement": "Spruce Log IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_SPRUCE_LOG": 6
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Foraging_Compactor_4000"
+  },
+  {
+   "id": "PERSONAL_COMPACTOR_HUSBANDRY_4000",
+   "name": "Personal Husbandry Compactor 4000",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Leather IV.",
+   "requirement": "Leather IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_LEATHER": 6
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Husbandry_Compactor_4000"
+  },
+  {
+   "id": "PERSONAL_COMPACTOR_MINING_4000",
+   "name": "Personal Mining Compactor 4000",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Redstone Dust II.",
+   "requirement": "Redstone Dust II",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_REDSTONE": 6
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Personal_Mining_Compactor_4000"
+  },
+  {
+   "id": "PESTHUNTER_ARTIFACT",
+   "name": "Pesthunter Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade purchased from Pesthunter Phillip in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Artifact"
+  },
+  {
+   "id": "PESTHUNTER_BADGE",
+   "name": "Pesthunter Badge",
+   "rarity": "UNCOMMON",
+   "obtain": "Purchased from Pesthunter Phillip in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Badge"
+  },
+  {
+   "id": "PESTHUNTER_RELIC",
+   "name": "Pesthunter Relic",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade purchased from Pesthunter Phillip in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Relic"
+  },
+  {
+   "id": "PESTHUNTER_RING",
+   "name": "Pesthunter Ring",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Pesthunter Phillip in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Ring"
+  },
+  {
+   "id": "PHD_GRIMOIRE",
+   "name": "PhD's Grimoire",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned through Trophy Fishing on the Lotus Atoll.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/PhD%27s_Grimoire"
+  },
+  {
+   "id": "PIGS_FOOT",
+   "name": "Pig's Foot",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Earned by completing Enderman Sanctuary race in 48s or less.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "EMERALD": 100
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pig%27s_Foot"
+  },
+  {
+   "id": "PIGGY_BANK",
+   "name": "Piggy Bank",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Raw Porkchop V.",
+   "requirement": "Raw Porkchop V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_PORK": 8,
+      "BROKEN_PIGGY_BANK": 1
+     }
+    },
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_PORK": 8,
+      "CRACKED_PIGGY_BANK": 1
+     }
+    },
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_PORK": 40,
+      "CHEST": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Piggy_Bank"
+  },
+  {
+   "id": "POCKET_ESPRESSO_MACHINE",
+   "name": "Pocket Espresso Machine",
+   "rarity": "COMMON",
+   "obtain": "Dropped from the Voidgloom Seraph Tier IV.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pocket_Espresso_Machine"
+  },
+  {
+   "id": "POCKET_LIGHTNING_ROD",
+   "name": "Pocket Lightning Rod",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Copper Ingot VI.",
+   "requirement": "Copper Ingot VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COPPER_INGOT": 48
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pocket_Lightning_Rod"
+  },
+  {
+   "id": "POTATO_RING",
+   "name": "Potato Ring",
+   "rarity": "UNCOMMON",
+   "museum": true,
+   "obtain": "Upgraded using Enchanted Baked Potatoes.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_BAKED_POTATO": 64,
+      "POTATO_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potato_Ring"
+  },
+  {
+   "id": "POTATO_TALISMAN",
+   "name": "Potato Talisman",
+   "rarity": "COMMON",
+   "museum": true,
+   "obtain": "Dropped rarely from Shiny Pigs during the Year Of Pig.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "EMERALD": 200
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potato_Talisman"
+  },
+  {
+   "id": "ARTIFACT_POTION_AFFINITY",
+   "name": "Potion Affinity Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Nether Wart IX.",
+   "requirement": "Nether Wart IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_NETHER_STALK": 256,
+      "RING_POTION_AFFINITY": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potion_Affinity_Artifact"
+  },
+  {
+   "id": "RING_POTION_AFFINITY",
+   "name": "Potion Affinity Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Nether Wart VII.",
+   "requirement": "Nether Wart VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_NETHER_STALK": 8,
+      "POTION_AFFINITY_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potion_Affinity_Ring"
+  },
+  {
+   "id": "POTION_AFFINITY_TALISMAN",
+   "name": "Potion Affinity Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Nether Wart III.",
+   "requirement": "Nether Wart III",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "NETHER_STALK": 144
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potion_Affinity_Talisman"
+  },
+  {
+   "id": "POWDER_OF_ONE",
+   "name": "Powder of One",
+   "rarity": "COMMON",
+   "obtain": "Found in Forge at Heart of the Mountain Tier II.",
+   "requirement": "HotM 2",
+   "recipes": [
+    {
+     "kind": "forge",
+     "parts": {
+      "REFINED_MITHRIL": 1,
+      "REFINED_TITANIUM": 1
+     },
+     "hours": 1
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Powder_of_One"
+  },
+  {
+   "id": "POWDER_OF_THE_FEW",
+   "name": "Powder of the Few",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade found in Forge at Heart of the Mountain Tier V.",
+   "requirement": "HotM 5",
+   "recipes": [
+    {
+     "kind": "forge",
+     "parts": {
+      "POWDER_OF_ONE": 1,
+      "GEMSTONE_MIXTURE": 4,
+      "REFINED_MINERAL": 32
+     },
+     "hours": 1
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Powder_of_the_Few"
+  },
+  {
+   "id": "POWDER_OF_THE_MANY",
+   "name": "Powder of the Many",
+   "rarity": "RARE",
+   "obtain": "Upgrade found in Forge at Heart of the Mountain Tier VIII.",
+   "requirement": "HotM 8",
+   "recipes": [
+    {
+     "kind": "forge",
+     "parts": {
+      "POWDER_OF_THE_FEW": 1,
+      "GLACITE_AMALGAMATION": 4,
+      "GLOSSY_GEMSTONE": 32
+     },
+     "hours": 6
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Powder_of_the_Many"
+  },
+  {
+   "id": "POWDER_OF_THE_PEOPLE",
+   "name": "Powder of the People",
+   "rarity": "EPIC",
+   "obtain": "Upgraded by applying Divan's Powder Coating to this item.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Powder_of_the_People"
+  },
+  {
+   "id": "PRESSURE_ARTIFACT",
+   "name": "Pressure Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Sea Lumies IX.",
+   "requirement": "Sea Lumies IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "DEEP_ROOT": 64,
+      "ENCHANTED_SEA_LUMIES": 32,
+      "PRESSURE_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pressure_Artifact"
+  },
+  {
+   "id": "PRESSURE_RING",
+   "name": "Pressure Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Sea Lumies VII.",
+   "requirement": "Sea Lumies VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "DEEP_ROOT": 16,
+      "ENCHANTED_SEA_LUMIES": 16,
+      "PRESSURE_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pressure_Ring"
+  },
+  {
+   "id": "PRESSURE_TALISMAN",
+   "name": "Pressure Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Sea Lumies V.",
+   "requirement": "Sea Lumies V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_SEA_LUMIES": 8,
+      "DEEP_ROOT": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pressure_Talisman"
+  },
+  {
+   "id": "PRESTIGE_CHOCOLATE_REALM",
+   "name": "Prestige Chocolate Realm",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade purchased from the Chocolate Shop for 4,500,000,000 Chocolate.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Prestige_Chocolate_Realm"
+  },
+  {
+   "id": "PULSE_RING",
+   "name": "Pulse Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Crafted using Orbs of Energy obtained from killing Fire Eels in the Crimson Isle.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ORB_OF_ENERGY": 256
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pulse_Ring"
+  },
+  {
+   "id": "PUNCHCARD_ARTIFACT",
+   "name": "Punchcard Artifact",
+   "rarity": "EPIC",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Punchcard_Artifact"
+  },
+  {
+   "id": "PURPLE_GIFT_TALISMAN",
+   "name": "Purple Gift Talisman",
+   "rarity": "EPIC",
+   "obtain": "Upgrade purchased from Einary on Winter Island during December.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Purple_Gift_Talisman"
+  },
+  {
+   "id": "JERRY_TALISMAN_PURPLE",
+   "name": "Purple Jerry Talisman",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using more Blue Jerry Talismans.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "JERRY_TALISMAN_BLUE": 5
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Purple_Jerry_Talisman"
+  },
+  {
+   "id": "REAPER_ORB",
+   "name": "Reaper Orb",
+   "rarity": "LEGENDARY",
+   "obtain": "Recipe unlocked from Zombie Slayer 8.",
+   "requirement": "Zombie Slayer 8",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SCYTHE_BLADE": 8
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reaper_Orb"
+  },
+  {
+   "id": "RED_CLAW_ARTIFACT",
+   "name": "Red Claw Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Wolf Slayer 5.",
+   "requirement": "Wolf Slayer 5",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_LEATHER": 256,
+      "GOLDEN_TOOTH": 54,
+      "RED_CLAW_RING": 1,
+      "RED_CLAW_EGG": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Red_Claw_Artifact"
+  },
+  {
+   "id": "RED_CLAW_RING",
+   "name": "Red Claw Ring",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Wolf Slayer 4.",
+   "requirement": "Wolf Slayer 4",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_LEATHER": 96,
+      "GOLDEN_TOOTH": 8,
+      "RED_CLAW_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Red_Claw_Ring"
+  },
+  {
+   "id": "RED_CLAW_TALISMAN",
+   "name": "Red Claw Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Wolf Slayer 1.",
+   "requirement": "Wolf Slayer 1",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "WOLF_TOOTH": 8,
+      "ENCHANTED_BONE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Red_Claw_Talisman"
+  },
+  {
+   "id": "WEDDING_RING_5",
+   "name": "Refined Ring of Love",
+   "rarity": "RARE",
+   "soulbound": "coop",
+   "obtain": "Upgraded by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Refined_Ring_of_Love"
+  },
+  {
+   "id": "RELIC_OF_COINS",
+   "name": "Relic of Coins",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using items purchased from Liz at the Trade Center!",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FRESHLY_MINTED_COINS": 64,
+      "ARTIFACT_OF_COINS": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Relic_of_Coins"
+  },
+  {
+   "id": "POWER_RELIC",
+   "name": "Relic of Power",
+   "rarity": "EPIC",
+   "obtain": "Upgrade found in Forge at Heart of the Mountain Tier 10.",
+   "requirement": "HotM 10",
+   "recipes": [
+    {
+     "kind": "forge",
+     "parts": {
+      "POWER_ARTIFACT": 1,
+      "PERFECT_PLATE": 1,
+      "GLACITE_AMALGAMATION": 32
+     },
+     "hours": 8
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Relic_of_Power"
+  },
+  {
+   "id": "RESPIRATION_ARTIFACT",
+   "name": "Respiration Artifact",
+   "rarity": "RARE",
+   "rift": true,
+   "obtain": "Upgrade found in Rift.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "PUFF_CRUX": 128,
+      "RESPIRATION_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Respiration_Artifact"
+  },
+  {
+   "id": "RESPIRATION_RING",
+   "name": "Respiration Ring",
+   "rarity": "UNCOMMON",
+   "rift": true,
+   "obtain": "Upgrade found in Rift.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "PUFF_CRUX": 28,
+      "RESPIRATION_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Respiration_Ring"
+  },
+  {
+   "id": "RESPIRATION_TALISMAN",
+   "name": "Respiration Talisman",
+   "rarity": "COMMON",
+   "rift": true,
+   "obtain": "Found in Rift.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "PUFF_CRUX": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Respiration_Talisman"
+  },
+  {
+   "id": "RICH_CHOCOLATE_CHUNK",
+   "name": "Rich Chocolate Chunk",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from the Chocolate Shop for 2,000,000,000 Chocolate.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rich_Chocolate_Chunk"
+  },
+  {
+   "id": "RIFT_PRISM",
+   "name": "Rift Prism",
+   "rarity": "RARE",
+   "rift": true,
+   "obtain": "Found in Rift.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rift_Prism"
+  },
+  {
+   "id": "RING_OF_BROKEN_LOVE",
+   "name": "Ring of Broken Love",
+   "rarity": "LEGENDARY",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ring_of_Broken_Love"
+  },
+  {
+   "id": "RING_OF_COINS",
+   "name": "Ring of Coins",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using items purchased from Liz at the Trade Center!",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FRESHLY_MINTED_COINS": 4,
+      "COIN_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ring_of_Coins"
+  },
+  {
+   "id": "RING_OF_ETERNAL_LOVE",
+   "name": "Ring of Eternal Love",
+   "rarity": "LEGENDARY",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ring_of_Eternal_Love"
+  },
+  {
+   "id": "POWER_RING",
+   "name": "Ring of Power",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Gemstone VI.",
+   "requirement": "Gemstone VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FINE_RUBY_GEM": 7,
+      "GEMSTONE_MIXTURE": 1,
+      "POWER_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ring_of_Power"
+  },
+  {
+   "id": "RING_OF_SPACE",
+   "name": "Ring of Space",
+   "rarity": "RARE",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "CENTURY_RING",
+   "name": "Ring of the Century",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Tokens of the Century obtained from eating Slices of Cake with other players.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "TOKEN_OF_THE_CENTURY": 8,
+      "CENTURY_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ring_of_the_Century"
+  },
+  {
+   "id": "WEDDING_RING_3",
+   "name": "Rubbish Ring of Love",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded by progressing through Romero's quest in The Park.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rubbish_Ring_of_Love"
+  },
+  {
+   "id": "RUNEBLADE_ARTIFACT",
+   "name": "Runeblade Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Runeblade Rings.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "RUNEBLADE_RING": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runeblade_Artifact"
+  },
+  {
+   "id": "RUNEBLADE_RING",
+   "name": "Runeblade Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Runeblade Talismans.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "RUNEBLADE_TALISMAN": 8
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runeblade_Ring"
+  },
+  {
+   "id": "RUNEBLADE_TALISMAN",
+   "name": "Runeblade Talisman",
+   "rarity": "COMMON",
+   "obtain": "Dropped rarely by killing Chillblades and Chillshots on the Moonglade Marsh.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runeblade_Talisman"
+  },
+  {
+   "id": "RUNEBOOK",
+   "name": "Runebook",
+   "rarity": "COMMON",
+   "obtain": "Dropped rarely from Runic mobs.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runebook"
+  },
+  {
+   "id": "SAFETY_BADGE",
+   "name": "Safety Badge",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned by completing the quest in the Security Hall Main within the Community Center.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Safety_Badge"
+  },
+  {
+   "id": "SATELITE",
+   "name": "Satelite",
+   "rarity": "LEGENDARY",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "requirement": "Timite V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "YOUNGITE": 64,
+      "TIMITE": 32,
+      "OBSOLITE": 32,
+      "HIGHLITE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Satelite"
+  },
+  {
+   "id": "SCARF_GRIMOIRE",
+   "name": "Scarf's Grimoire",
+   "rarity": "LEGENDARY",
+   "rift": true,
+   "obtain": "Upgraded using Scarf's Theses.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SCARF_THESIS": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scarf%27s_Grimoire"
+  },
+  {
+   "id": "SCARF_STUDIES",
+   "name": "Scarf's Studies",
+   "rarity": "RARE",
+   "rift": true,
+   "obtain": "Dropped rarely from The Catacombs - Floor II.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scarf%27s_Studies"
+  },
+  {
+   "id": "SCARF_THESIS",
+   "name": "Scarf's Thesis",
+   "rarity": "EPIC",
+   "rift": true,
+   "obtain": "Upgraded using Scarf's Studies.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SCARF_STUDIES": 4
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scarf%27s_Thesis"
+  },
+  {
+   "id": "SCAVENGER_ARTIFACT",
+   "name": "Scavenger Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using items purchased from Liz at the Trade Center!",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "BLOOD_SOAKED_COINS": 4,
+      "FRESHLY_MINTED_COINS": 16,
+      "SCAVENGER_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scavenger_Artifact"
+  },
+  {
+   "id": "SCAVENGER_RING",
+   "name": "Scavenger Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using items purchased from Liz at the Trade Center!",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "BLOOD_STAINED_COINS": 4,
+      "FRESHLY_MINTED_COINS": 8,
+      "SCAVENGER_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scavenger_Ring"
+  },
+  {
+   "id": "SCAVENGER_TALISMAN",
+   "name": "Scavenger Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from the Adventurer.",
+   "requirement": "Gold Ingot V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_GOLD": 16,
+      "GOLD_SWORD": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scavenger_Talisman"
+  },
+  {
+   "id": "SEA_CREATURE_ARTIFACT",
+   "name": "Sea Creature Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Sponge VIII.",
+   "requirement": "Sponge VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_SPONGE": 64,
+      "SEA_CREATURE_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Artifact"
+  },
+  {
+   "id": "SEA_CREATURE_RING",
+   "name": "Sea Creature Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Sponge VI.",
+   "requirement": "Sponge VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SPONGE": 6,
+      "ENCHANTED_SPONGE": 2,
+      "SEA_CREATURE_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Ring"
+  },
+  {
+   "id": "SEA_CREATURE_TALISMAN",
+   "name": "Sea Creature Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Sponge IV.",
+   "requirement": "Sponge IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SPONGE": 18
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Talisman"
+  },
+  {
+   "id": "SEAL_OF_THE_FAMILY",
+   "name": "Seal of the Family",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned by purchasing even more items at Dark Auctions.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seal_of_the_Family"
+  },
+  {
+   "id": "SEAL_RING",
+   "name": "Seal Ring",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Lucas The Aquarist during the Year Of Seal.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seal_Ring"
+  },
+  {
+   "id": "SEAL_TALISMAN",
+   "name": "Seal Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Purchased from Lucas The Aquarist during the Year Of Seal.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seal_Talisman"
+  },
+  {
+   "id": "SHADY_RING",
+   "name": "Shady Ring",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Earned by purchasing enough items at Dark Auctions.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shady_Ring"
+  },
+  {
+   "id": "HONED_SHARK_TOOTH_NECKLACE",
+   "name": "Shark Tooth Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Blue Shark Teeth obtained during Fishing Festivals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "BLUE_SHARK_TOOTH": 4,
+      "DULL_SHARK_TOOTH_NECKLACE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shark_Tooth_Artifact"
+  },
+  {
+   "id": "RAZOR_SHARP_SHARK_TOOTH_NECKLACE",
+   "name": "Shark Tooth Heirloom",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using Great White Shark Teeth obtained during Fishing Festivals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GREAT_WHITE_SHARK_TOOTH": 4,
+      "SHARP_SHARK_TOOTH_NECKLACE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shark_Tooth_Heirloom"
+  },
+  {
+   "id": "SHARP_SHARK_TOOTH_NECKLACE",
+   "name": "Shark Tooth Relic",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Tiger Shark Teeth obtained during Fishing Festivals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "TIGER_SHARK_TOOTH": 4,
+      "HONED_SHARK_TOOTH_NECKLACE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shark_Tooth_Relic"
+  },
+  {
+   "id": "DULL_SHARK_TOOTH_NECKLACE",
+   "name": "Shark Tooth Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Nurse Shark Teeth obtained during Fishing Festivals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "NURSE_SHARK_TOOTH": 4,
+      "RAGGEDY_SHARK_TOOTH_NECKLACE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shark_Tooth_Ring"
+  },
+  {
+   "id": "RAGGEDY_SHARK_TOOTH_NECKLACE",
+   "name": "Shark Tooth Talisman",
+   "rarity": "COMMON",
+   "obtain": "Crafted using Shark Fins obtained during Fishing Festivals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SHARK_FIN": 8,
+      "NURSE_SHARK_TOOTH": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shark_Tooth_Talisman"
+  },
+  {
+   "id": "SHENS_REGALIA",
+   "name": "Shen's Regalia",
+   "rarity": "LEGENDARY",
+   "obtain": "Purchased from Shen Auction.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shen%27s_Regalia"
+  },
+  {
+   "id": "SKELETON_TALISMAN",
+   "name": "Skeleton Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from the Adventurer.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "EMERALD": 10
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Skeleton_Talisman"
+  },
+  {
+   "id": "SLAYENT_RING",
+   "name": "Slayen't Ring",
+   "rarity": "EPIC",
+   "rift": true,
+   "obtain": "Dropped from the Sven Packmaster Tier III and higher.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Slayen%27t_Ring"
+  },
+  {
+   "id": "SMALL_FISH_BOWL",
+   "name": "Small Fish Bowl",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Tender Wood II.",
+   "requirement": "Tender Wood II",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_FIG_LOG": 4,
+      "TENDER_WOOD": 4,
+      "ENCHANTED_RAW_FISH": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Small_Fish_Bowl"
+  },
+  {
+   "id": "SMELTING_TALISMAN",
+   "name": "Smelting Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Coal I.",
+   "requirement": "Coal I",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "COAL": 32
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Smelting_Talisman"
+  },
+  {
+   "id": "SMOOTH_CHOCOLATE_BAR",
+   "name": "Smooth Chocolate Bar",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from the Chocolate Shop for 1,000,000,000 Chocolate.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Smooth_Chocolate_Bar"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_4",
+   "name": "Soul Campfire Adept Badge I",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_5",
+   "name": "Soul Campfire Adept Badge II",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_6",
+   "name": "Soul Campfire Adept Badge III",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_7",
+   "name": "Soul Campfire Adept Badge IV",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_8",
+   "name": "Soul Campfire Cultist Badge I",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_9",
+   "name": "Soul Campfire Cultist Badge II",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_10",
+   "name": "Soul Campfire Cultist Badge III",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_11",
+   "name": "Soul Campfire Cultist Badge IV",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_12",
+   "name": "Soul Campfire Cultist Badge V",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_21",
+   "name": "Soul Campfire God Badge I",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_22",
+   "name": "Soul Campfire God Badge II",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_23",
+   "name": "Soul Campfire God Badge III",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_24",
+   "name": "Soul Campfire God Badge IV",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_29",
+   "name": "Soul Campfire God Badge IX",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_25",
+   "name": "Soul Campfire God Badge V",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_26",
+   "name": "Soul Campfire God Badge VI",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_27",
+   "name": "Soul Campfire God Badge VII",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_28",
+   "name": "Soul Campfire God Badge VIII",
+   "rarity": "LEGENDARY",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_1",
+   "name": "Soul Campfire Initiate Badge I",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Earned upon completing Trial of Blue Flames I.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_2",
+   "name": "Soul Campfire Initiate Badge II",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_3",
+   "name": "Soul Campfire Initiate Badge III",
+   "rarity": "COMMON",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_13",
+   "name": "Soul Campfire Scion Badge I",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_14",
+   "name": "Soul Campfire Scion Badge II",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_15",
+   "name": "Soul Campfire Scion Badge III",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_16",
+   "name": "Soul Campfire Scion Badge IV",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_17",
+   "name": "Soul Campfire Scion Badge V",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_18",
+   "name": "Soul Campfire Scion Badge VI",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_19",
+   "name": "Soul Campfire Scion Badge VII",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOUL_CAMPFIRE_TALISMAN_20",
+   "name": "Soul Campfire Scion Badge VIII",
+   "rarity": "EPIC",
+   "soulbound": "solo",
+   "obtain": "Upgraded by reaching higher tiers of the Trial of Blue Flames.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Campfire_Badge"
+  },
+  {
+   "id": "SOULFLOW_BATTERY",
+   "name": "Soulflow Battery",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Enderman Slayer 5.",
+   "requirement": "Enderman Slayer 5",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "NULL_OVOID": 8,
+      "SOULFLOW_PILE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soulflow_Battery"
+  },
+  {
+   "id": "SOULFLOW_PILE",
+   "name": "Soulflow Pile",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Enderman Slayer 2.",
+   "requirement": "Enderman Slayer 2",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "NULL_SPHERE": 90
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soulflow_Pile"
+  },
+  {
+   "id": "SOULFLOW_SUPERCELL",
+   "name": "Soulflow Supercell",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Enderman Slayer 7.",
+   "requirement": "Enderman Slayer 7",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "NULL_OVOID": 192,
+      "NULL_ATOM": 2,
+      "SOULFLOW_BATTERY": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soulflow_Supercell"
+  },
+  {
+   "id": "SPEED_ARTIFACT",
+   "name": "Speed Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Sugar Cane IX.",
+   "requirement": "Sugar Cane IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_SUGAR_CANE": 48,
+      "SPEED_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Artifact"
+  },
+  {
+   "id": "SPEED_RELIC",
+   "name": "Speed Relic",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Cane Knots farmed during the Harvest Feast event.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_SUGAR_CANE": 256,
+      "CANE_KNOT": 64,
+      "SPEED_ARTIFACT": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Relic"
+  },
+  {
+   "id": "SPEED_RING",
+   "name": "Speed Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Sugar Cane V.",
+   "requirement": "Sugar Cane V",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_SUGAR": 96,
+      "SPEED_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Ring"
+  },
+  {
+   "id": "SPEED_TALISMAN",
+   "name": "Speed Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Sugar Cane II.",
+   "requirement": "Sugar Cane II",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SUGAR_CANE": 108
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Talisman"
+  },
+  {
+   "id": "SPIDER_ARTIFACT",
+   "name": "Spider Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Spider Slayer 6.",
+   "requirement": "Spider Slayer 6",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_EMERALD": 32,
+      "TARANTULA_SILK": 32,
+      "SPIDER_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Artifact"
+  },
+  {
+   "id": "SPIDER_RING",
+   "name": "Spider Ring",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Spider Slayer 1.",
+   "requirement": "Spider Slayer 1",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "TARANTULA_WEB": 64,
+      "SPIDER_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Ring"
+  },
+  {
+   "id": "SPIDER_TALISMAN",
+   "name": "Spider Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Dropped rarely by the Broodmother at the peak of the Spiders Den.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Talisman"
+  },
+  {
+   "id": "SPIKED_ATROCITY",
+   "name": "Spiked Atrocity",
+   "rarity": "EPIC",
+   "obtain": "Recipe unlocked from Pufferfish IX.",
+   "requirement": "Pufferfish IX",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COOKED_PUFFERFISH": 4,
+      "SPIKED_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spiked_Atrocity"
+  },
+  {
+   "id": "SPIKED_RING",
+   "name": "Spiked Ring",
+   "rarity": "RARE",
+   "obtain": "Recipe unlocked from Pufferfish VI.",
+   "requirement": "Pufferfish VI",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_PUFFERFISH": 32,
+      "SPIKED_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spiked_Ring"
+  },
+  {
+   "id": "SPIKED_TALISMAN",
+   "name": "Spiked Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Pufferfish IV.",
+   "requirement": "Pufferfish IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_PUFFERFISH": 8
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spiked_Talisman"
+  },
+  {
+   "id": "SQUASH_RING",
+   "name": "Squash Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Squash found from farming while wearing Cropie Armor.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "SQUASH": 128,
+      "CROPIE_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Squash_Ring"
+  },
+  {
+   "id": "BEASTMASTER_CREST_RARE",
+   "name": "Stalwart Beastmaster Crest",
+   "rarity": "RARE",
+   "obtain": "Upgraded using items obtained during Mythological Rituals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GRIFFIN_FEATHER": 32,
+      "ANCIENT_CLAW": 256,
+      "BEASTMASTER_CREST_UNCOMMON": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Stalwart_Beastmaster_Crest"
+  },
+  {
+   "id": "STUDENT_STUDIES",
+   "name": "Student's Studies",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Upgrade earned through Trophy Fishing on the Lotus Atoll.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Student%27s_Studies"
+  },
+  {
+   "id": "SUNSHINE_CRYSTAL",
+   "name": "Sunshine Crystal",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked from Sunflower VIII.",
+   "requirement": "Sunflower VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "COMPACTED_SUNFLOWER": 32,
+      "DAY_CRYSTAL": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sunshine_Crystal"
+  },
+  {
+   "id": "VOTER_BADGE_SUPREME",
+   "name": "Supreme Voter's Badge",
+   "rarity": "EPIC",
+   "soulbound": "coop",
+   "obtain": "Upgrade earned by accepting more offers from Mayor Visitors in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Supreme_Voter%27s_Badge"
+  },
+  {
+   "id": "SURVIVOR_CUBE",
+   "name": "Survivor Cube",
+   "rarity": "RARE",
+   "soulbound": "solo",
+   "obtain": "Earned upon reaching Spider Slayer VII.",
+   "requirement": "Spider Slayer 7",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Survivor_Cube"
+  },
+  {
+   "id": "COIN_TALISMAN",
+   "name": "Talisman of Coins",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Emerald II.",
+   "requirement": "Emerald II",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "EMERALD": 128
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Talisman_of_Coins"
+  },
+  {
+   "id": "POWER_TALISMAN",
+   "name": "Talisman of Power",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Gemstone IV.",
+   "requirement": "Gemstone IV",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "FLAWED_RUBY_GEM": 45
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Talisman_of_Power"
+  },
+  {
+   "id": "TALISMAN_OF_SPACE",
+   "name": "Talisman of Space",
+   "rarity": "UNCOMMON",
+   "noMp": true,
+   "obtain": ""
+  },
+  {
+   "id": "CENTURY_TALISMAN",
+   "name": "Talisman of the Century",
+   "rarity": "COMMON",
+   "obtain": "Earned upon reaching Raffle Milestone IV during the Raffle of the Century.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Talisman_of_the_Century"
+  },
+  {
+   "id": "TARANTULA_RING",
+   "name": "Tarantula Ring",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade unlocked from Spider Slayer 7.",
+   "requirement": "Spider Slayer 7",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "TARANTULA_SILK": 64,
+      "TARANTULA_CATALYST": 1,
+      "SOUL_STRING": 64,
+      "TARANTULA_TALISMAN": 1,
+      "DIGESTED_MOSQUITO": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Ring"
+  },
+  {
+   "id": "TARANTULA_TALISMAN",
+   "name": "Tarantula Talisman",
+   "rarity": "EPIC",
+   "obtain": "Dropped from the Tarantula Broodfather Tier III.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Talisman"
+  },
+  {
+   "id": "TINY_DANCER",
+   "name": "Tiny Dancer",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "rift": true,
+   "obtain": "Found in Rift.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiny_Dancer"
+  },
+  {
+   "id": "TITANIUM_ARTIFACT",
+   "name": "Titanium Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgrade unlocked in The Forge at Heart of the Mountain Tier IV.",
+   "requirement": "HotM 4",
+   "recipes": [
+    {
+     "kind": "forge",
+     "parts": {
+      "REFINED_TITANIUM": 12,
+      "TITANIUM_RING": 1
+     },
+     "hours": 36
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Titanium_Artifact"
+  },
+  {
+   "id": "TITANIUM_RELIC",
+   "name": "Titanium Relic",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgrade unlocked in The Forge at Heart of the Mountain Tier V.",
+   "requirement": "HotM 5",
+   "recipes": [
+    {
+     "kind": "forge",
+     "parts": {
+      "TITANIUM_ARTIFACT": 1,
+      "REFINED_TITANIUM": 20
+     },
+     "hours": 72
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Titanium_Relic"
+  },
+  {
+   "id": "TITANIUM_RING",
+   "name": "Titanium Ring",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked in The Forge at Heart of the Mountain Tier III.",
+   "requirement": "HotM 3",
+   "recipes": [
+    {
+     "kind": "forge",
+     "parts": {
+      "TITANIUM_TALISMAN": 1,
+      "REFINED_TITANIUM": 6
+     },
+     "hours": 20
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Titanium_Ring"
+  },
+  {
+   "id": "TITANIUM_TALISMAN",
+   "name": "Titanium Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked in The Forge at Heart of the Mountain Tier II.",
+   "requirement": "HotM 2",
+   "recipes": [
+    {
+     "kind": "forge",
+     "parts": {
+      "REFINED_TITANIUM": 2
+     },
+     "hours": 14
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Titanium_Talisman"
+  },
+  {
+   "id": "TORRHUS_ARTIFACT",
+   "name": "Torrhus Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Miria on the Torrhus Canyon.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Torrhus_Artifact"
+  },
+  {
+   "id": "TORRHUS_RING",
+   "name": "Torrhus Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from Miria on the Torrhus Canyon.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Torrhus_Ring"
+  },
+  {
+   "id": "TORRHUS_TALISMAN",
+   "name": "Torrhus Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from Miria on the Torrhus Canyon.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Torrhus_Talisman"
+  },
+  {
+   "id": "TRAPPER_CREST",
+   "name": "Trapper Crest",
+   "rarity": "COMMON",
+   "obtain": "Purchased from Talbot in the Mushroom Desert.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Trapper_Crest"
+  },
+  {
+   "id": "TREASURE_ARTIFACT",
+   "name": "Treasure Artifact",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using Treasure Rings.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "TREASURE_RING": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Treasure_Artifact"
+  },
+  {
+   "id": "TREASURE_RING",
+   "name": "Treasure Ring",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using Treasure Talismans.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "TREASURE_TALISMAN": 8
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Treasure_Ring"
+  },
+  {
+   "id": "TREASURE_TALISMAN",
+   "name": "Treasure Talisman",
+   "rarity": "RARE",
+   "obtain": "Found rarely from Secrets in The Catacombs - Floor IV or above.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Treasure_Talisman"
+  },
+  {
+   "id": "TWO_IQ_POINT",
+   "name": "Two IQ Points",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "rift": true,
+   "obtain": "Found in Rift.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "IQ_POINT": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Two_IQ_Points"
+  },
+  {
+   "id": "VACCINE_ARTIFACT",
+   "name": "Vaccine Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgraded using Poison Samples which drop rarely from Toxic Rain Slimes in the Spiders Den.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "POISON_SAMPLE": 8,
+      "VACCINE_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vaccine_Artifact"
+  },
+  {
+   "id": "VACCINE_RING",
+   "name": "Vaccine Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgraded using Arachne's Fangs which drop rarely from the Arachne Boss in the Spiders Den.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ARACHNE_FANG": 8,
+      "VACCINE_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vaccine_Ring"
+  },
+  {
+   "id": "VACCINE_TALISMAN",
+   "name": "Vaccine Talisman",
+   "rarity": "COMMON",
+   "obtain": "Recipe unlocked from Potato III.",
+   "requirement": "Potato III",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "POISONOUS_POTATO": 9
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vaccine_Talisman"
+  },
+  {
+   "id": "VAMPIRE_DENTIST_RELIC",
+   "name": "Vampire Dentist Relic",
+   "rarity": "LEGENDARY",
+   "rift": true,
+   "obtain": "Recipe unlocked from Vampire Slayer 5.",
+   "requirement": "Vampire Slayer 5",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "BLOODBADGE": 8,
+      "UNFANGED_VAMPIRE_PART": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vampire_Dentist_Relic"
+  },
+  {
+   "id": "BEASTMASTER_CREST_EPIC",
+   "name": "Venerable Beastmaster Crest",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using items obtained during Mythological Rituals.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "GRIFFIN_FEATHER": 128,
+      "ENCHANTED_ANCIENT_CLAW": 4,
+      "BEASTMASTER_CREST_RARE": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Venerable_Beastmaster_Crest"
+  },
+  {
+   "id": "VILLAGE_TALISMAN",
+   "name": "Village Affinity Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from the Adventurer.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Village_Affinity_Talisman"
+  },
+  {
+   "id": "VOTER_BADGE_VIP",
+   "name": "VIP Voter's Badge",
+   "rarity": "UNCOMMON",
+   "soulbound": "coop",
+   "obtain": "Upgrade earned by accepting more offers from Mayor Visitors in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/VIP_Voter%27s_Badge"
+  },
+  {
+   "id": "VOTER_BADGE",
+   "name": "Voter's Badge",
+   "rarity": "COMMON",
+   "soulbound": "coop",
+   "obtain": "Earned by accepting an offer from a Mayor Visitor in Garden.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Voter%27s_Badge"
+  },
+  {
+   "id": "WARDING_TRINKET",
+   "name": "Warding Trinket",
+   "rarity": "EPIC",
+   "noMp": true,
+   "rift": true,
+   "obtain": "",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Warding_Trinket"
+  },
+  {
+   "id": "WEATHERED_POCKET_LIGHTNING_ROD",
+   "name": "Weathered Pocket Lightning Rod",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Copper Ingot VIII.",
+   "requirement": "Copper Ingot VIII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_COPPER_BLOCK": 16,
+      "EXPOSED_POCKET_LIGHTNING_ROD": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Weathered_Pocket_Lightning_Rod"
+  },
+  {
+   "id": "WHITE_GIFT_TALISMAN",
+   "name": "White Gift Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from Einary on Winter Island during December.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/White_Gift_Talisman"
+  },
+  {
+   "id": "WITCH_ARTIFACT",
+   "name": "Witch's Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade purchased from Agnes Shop during the Year Of Witch.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Witch%27s_Artifact"
+  },
+  {
+   "id": "WITCH_RING",
+   "name": "Witch's Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade purchased from Agnes Shop during the Year Of Witch.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Witch%27s_Ring"
+  },
+  {
+   "id": "WITCH_TALISMAN",
+   "name": "Witch's Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from Agnes Shop during the Year Of Witch.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Witch%27s_Talisman"
+  },
+  {
+   "id": "WITHER_ARTIFACT",
+   "name": "Wither Artifact",
+   "rarity": "EPIC",
+   "obtain": "Purchased at the Dark Auction.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "ENCHANTED_EMERALD": 312
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wither_Artifact"
+  },
+  {
+   "id": "WITHER_RELIC",
+   "name": "Wither Relic",
+   "rarity": "LEGENDARY",
+   "obtain": "Upgraded using Wither Catalysts found from Dungeon Chests in The Catacombs - Floor VII.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "WITHER_CATALYST": 8,
+      "WITHER_ARTIFACT": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wither_Relic"
+  },
+  {
+   "id": "WOLF_ARTIFACT",
+   "name": "Wolf Artifact",
+   "rarity": "EPIC",
+   "obtain": "Upgraded using a Strong Wolf Catalyst which drops rarely from Poochtergeists in the Moonglade Marsh.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_BONE_BLOCK": 4,
+      "STRONG_WOLF_CATALYST": 1,
+      "MANGCORE": 3,
+      "WOLF_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Artifact"
+  },
+  {
+   "id": "WOLF_PAW",
+   "name": "Wolf Paw",
+   "rarity": "UNCOMMON",
+   "soulbound": "solo",
+   "obtain": "Earned by completing the Woods Race in The Park in 32s or less.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "EMERALD": 100
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Paw"
+  },
+  {
+   "id": "WOLF_RING",
+   "name": "Wolf Ring",
+   "rarity": "RARE",
+   "obtain": "Upgraded using a Weak Wolf Catalyst which drops rarely from Soul of the Alphas in The Park.",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_BONE": 14,
+      "WOLF_TALISMAN": 1,
+      "WEAK_WOLF_CATALYST": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Ring"
+  },
+  {
+   "id": "WOLF_TALISMAN",
+   "name": "Wolf Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Dropped rarely from Old Wolves in the Hub.",
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Talisman"
+  },
+  {
+   "id": "WOOD_TALISMAN",
+   "name": "Wood Affinity Talisman",
+   "rarity": "UNCOMMON",
+   "obtain": "Recipe unlocked from Oak Log VII.",
+   "requirement": "Oak Log VII",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "LEAVES": 8,
+      "ENCHANTED_OAK_LOG": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wood_Affinity_Talisman"
+  },
+  {
+   "id": "ZOMBIE_ARTIFACT",
+   "name": "Zombie Artifact",
+   "rarity": "RARE",
+   "obtain": "Upgrade unlocked from Zombie Slayer 7.",
+   "requirement": "Zombie Slayer 7",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "ENCHANTED_IRON": 32,
+      "ENCHANTED_DIAMOND": 16,
+      "REVENANT_VISCERA": 48,
+      "ZOMBIE_RING": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Artifact"
+  },
+  {
+   "id": "ZOMBIE_RING",
+   "name": "Zombie Ring",
+   "rarity": "UNCOMMON",
+   "obtain": "Upgrade unlocked from Zombie Slayer 2.",
+   "requirement": "Zombie Slayer 2",
+   "recipes": [
+    {
+     "kind": "craft",
+     "parts": {
+      "REVENANT_FLESH": 64,
+      "ZOMBIE_TALISMAN": 1
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Ring"
+  },
+  {
+   "id": "ZOMBIE_TALISMAN",
+   "name": "Zombie Talisman",
+   "rarity": "COMMON",
+   "obtain": "Purchased from the Adventurer.",
+   "recipes": [
+    {
+     "kind": "trade",
+     "parts": {
+      "EMERALD": 10
+     }
+    }
+   ],
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Talisman"
+  }
+ ],
+ "ingredientNames": {
+  "ABSOLUTE_ENDER_PEARL": "Absolute Ender Pearl",
+  "ACCRETION_RING": "Accretion Ring",
+  "ACCRETION_TALISMAN": "Accretion Talisman",
+  "AGARIMOO_RING": "Agarimoo Ring",
+  "AGARIMOO_TALISMAN": "Agarimoo Talisman",
+  "AGARIMOO_TONGUE": "Agarimoo Tongue",
+  "ANCIENT_CLAW": "Ancient Claw",
+  "ANGUISH_RING": "Anguish Ring",
+  "ANGUISH_TALISMAN": "Anguish Talisman",
+  "ARACHNE_FANG": "Arachne's Fang",
+  "ARTIFACT_OF_COINS": "Artifact of Coins",
+  "AVARICIOUS_CHALICE": "Avaricious Chalice",
+  "BACTE_FRAGMENT": "Bacte Fragment",
+  "BAIT_RING": "Bait Ring",
+  "BAIT_TALISMAN": "Bait Talisman",
+  "BAT_PERSON_RING": "Bat Person Ring",
+  "BAT_PERSON_TALISMAN": "Bat Person Talisman",
+  "BEASTMASTER_CREST_COMMON": "Beastmaster Crest",
+  "BEASTMASTER_CREST_EPIC": "Venerable Beastmaster Crest",
+  "BEASTMASTER_CREST_RARE": "Stalwart Beastmaster Crest",
+  "BEASTMASTER_CREST_UNCOMMON": "Blessed Beastmaster Crest",
+  "BLOODBADGE": "Bloodbadge",
+  "BLOOD_DONOR_RING": "Blood Donor Ring",
+  "BLOOD_DONOR_TALISMAN": "Blood Donor Talisman",
+  "BLOOD_GOD_CREST": "Blood God Crest",
+  "BLOOD_SOAKED_COINS": "Blood-Soaked Coins",
+  "BLOOD_STAINED_COINS": "Blood-Stained Coins",
+  "BLUETOOTH_RING": "Bluetooth Ring",
+  "BLUE_RING": "Blue Ring",
+  "BLUE_SHARK_TOOTH": "Blue Shark Tooth",
+  "BROKEN_PIGGY_BANK": "Broken Piggy Bank",
+  "BURNING_KUUDRA_CORE": "Burning Kuudra Core",
+  "BURSTSTOPPER_TALISMAN": "Burststopper Talisman",
+  "BUSTED_BELT_BUCKLE": "Busted Belt Buckle",
+  "CANE_KNOT": "Cane Knot",
+  "CENTURY_RING": "Ring of the Century",
+  "CENTURY_TALISMAN": "Talisman of the Century",
+  "CHEST": "Chest",
+  "COAL": "Coal",
+  "COIN_TALISMAN": "Talisman of Coins",
+  "COMPACTED_MOONFLOWER": "Compacted Moonflower",
+  "COMPACTED_SUNFLOWER": "Compacted Sunflower",
+  "CONDENSED_FERMENTO": "Condensed Fermento",
+  "CONDENSED_HELIANTHUS": "Condensed Helianthus",
+  "CRACKED_PIGGY_BANK": "Cracked Piggy Bank",
+  "CROPIE": "Cropie",
+  "CROPIE_TALISMAN": "Cropie Talisman",
+  "CRUX_TALISMAN_1": "Crux Talisman",
+  "CRUX_TALISMAN_2": "Crux Ring",
+  "CRUX_TALISMAN_3": "Crux Artifact",
+  "CRUX_TALISMAN_4": "Crux Relic",
+  "CRUX_TALISMAN_5": "Crux Heirloom",
+  "CRUX_TALISMAN_6": "Crux Chronomicon",
+  "DAY_CRYSTAL": "Day Crystal",
+  "DEEP_ROOT": "Deep Root",
+  "DEVOURER": "Devourer",
+  "DIGESTED_MOSQUITO": "Digested Mosquito",
+  "DIVER_FRAGMENT": "Emperor's Skull",
+  "DRACONIC_RING": "Draconic Ring",
+  "DRACONIC_TALISMAN": "Draconic Talisman",
+  "DULL_SHARK_TOOTH_NECKLACE": "Shark Tooth Ring",
+  "ECTOPLASM": "Ectoplasm",
+  "EMERALD": "Emerald",
+  "EMERALD_RING": "Emerald Ring",
+  "EMERALD_TALISMAN": "Emerald Talisman",
+  "EMPEROR_RING": "Emperor's Ring",
+  "EMPEROR_TALISMAN": "Emperor's Talisman",
+  "ENCHANTED_ANCIENT_CLAW": "Enchanted Ancient Claw",
+  "ENCHANTED_BAKED_POTATO": "Enchanted Baked Potato",
+  "ENCHANTED_BLAZE_POWDER": "Enchanted Blaze Powder",
+  "ENCHANTED_BLAZE_ROD": "Enchanted Blaze Rod",
+  "ENCHANTED_BONE": "Enchanted Bone",
+  "ENCHANTED_BONE_BLOCK": "Enchanted Bone Block",
+  "ENCHANTED_BROWN_MUSHROOM": "Enchanted Brown Mushroom",
+  "ENCHANTED_CARROT": "Enchanted Carrot",
+  "ENCHANTED_CLAY_BALL": "Enchanted Clay Ball",
+  "ENCHANTED_COAL": "Enchanted Coal",
+  "ENCHANTED_COBBLESTONE": "Enchanted Cobblestone",
+  "ENCHANTED_COOKED_FISH": "Enchanted Cooked Cod",
+  "ENCHANTED_COOKED_PUFFERFISH": "Enchanted Cooked Pufferfish",
+  "ENCHANTED_COPPER_BLOCK": "Enchanted Copper Block",
+  "ENCHANTED_COPPER_INGOT": "Enchanted Copper Ingot",
+  "ENCHANTED_DIAMOND": "Enchanted Diamond",
+  "ENCHANTED_EMERALD": "Enchanted Emerald",
+  "ENCHANTED_EMERALD_BLOCK": "Enchanted Emerald Block",
+  "ENCHANTED_EYE_OF_ENDER": "Enchanted Eye of Ender",
+  "ENCHANTED_FEATHER": "Enchanted Feather",
+  "ENCHANTED_FIG_LOG": "Enchanted Fig Log",
+  "ENCHANTED_GLACITE": "Enchanted Glacite",
+  "ENCHANTED_GOLD": "Enchanted Gold Ingot",
+  "ENCHANTED_GRILLED_PORK": "Enchanted Cooked Porkchop",
+  "ENCHANTED_HELIX_LOG": "Enchanted Helix Log",
+  "ENCHANTED_HONEYCOMB": "Enchanted Honeycomb",
+  "ENCHANTED_ICE": "Enchanted Ice",
+  "ENCHANTED_IRON": "Enchanted Iron Ingot",
+  "ENCHANTED_LAPIS_LAZULI": "Enchanted Lapis Lazuli",
+  "ENCHANTED_LAPIS_LAZULI_BLOCK": "Enchanted Lapis Lazuli Block",
+  "ENCHANTED_LEATHER": "Enchanted Leather",
+  "ENCHANTED_LUSH_BERBERIS": "Enchanted Lush Berberis",
+  "ENCHANTED_MAGMA_CREAM": "Enchanted Magma Cream",
+  "ENCHANTED_NETHER_STALK": "Enchanted Nether Wart",
+  "ENCHANTED_OAK_LOG": "Enchanted Oak Log",
+  "ENCHANTED_OBSIDIAN": "Enchanted Obsidian",
+  "ENCHANTED_PACKED_ICE": "Enchanted Packed Ice",
+  "ENCHANTED_PORK": "Enchanted Raw Porkchop",
+  "ENCHANTED_PUFFERFISH": "Enchanted Pufferfish",
+  "ENCHANTED_QUARTZ": "Enchanted Nether Quartz",
+  "ENCHANTED_QUARTZ_BLOCK": "Enchanted Quartz Block",
+  "ENCHANTED_RAW_CHICKEN": "Enchanted Raw Chicken",
+  "ENCHANTED_RAW_FISH": "Enchanted Raw Cod",
+  "ENCHANTED_RAW_SALMON": "Enchanted Raw Salmon",
+  "ENCHANTED_REDSTONE": "Enchanted Redstone Dust",
+  "ENCHANTED_REDSTONE_BLOCK": "Enchanted Redstone Block",
+  "ENCHANTED_RED_MUSHROOM": "Enchanted Red Mushroom",
+  "ENCHANTED_ROTTEN_FLESH": "Enchanted Rotten Flesh",
+  "ENCHANTED_RUBY_VEILSHROOM": "Enchanted Ruby Veilshroom",
+  "ENCHANTED_SEA_LUMIES": "Enchanted Sea Lumies",
+  "ENCHANTED_SEEDS": "Enchanted Seeds",
+  "ENCHANTED_SPIDER_EYE": "Enchanted Spider Eye",
+  "ENCHANTED_SPONGE": "Enchanted Sponge",
+  "ENCHANTED_SPRUCE_LOG": "Enchanted Spruce Log",
+  "ENCHANTED_SUGAR": "Enchanted Sugar",
+  "ENCHANTED_SUGAR_CANE": "Enchanted Sugar Cane",
+  "ENCHANTED_TENDER_WOOD": "Enchanted Tender Wood",
+  "ENCHANTED_WHEAT": "Enchanted Wheat",
+  "ENDER_ARTIFACT": "Ender Artifact",
+  "ENDSTONE_ROSE": "Wilted Rose",
+  "EVER_REGENERATING_HEART": "Ever Regenerating Heart",
+  "EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER": "Exceedingly Rare Ender Artifact Upgrade",
+  "EXPERIENCE_RING": "Experience Ring",
+  "EXPOSED_POCKET_LIGHTNING_ROD": "Exposed Pocket Lightning Rod",
+  "FEATHER": "Feather",
+  "FEATHER_RING": "Feather Ring",
+  "FEATHER_TALISMAN": "Feather Talisman",
+  "FERMENTO_ARTIFACT": "Fermento Artifact",
+  "FIERY_KUUDRA_CORE": "Fiery Kuudra Core",
+  "FIGSTONE": "Figstone",
+  "FINE_RUBY_GEM": "Fine Ruby Gemstone",
+  "FISH_AFFINITY_ARTIFACT": "Fish Affinity Artifact",
+  "FISH_AFFINITY_RELIC": "Fish Affinity Relic",
+  "FISH_AFFINITY_RING": "Fish Affinity Ring",
+  "FISH_AFFINITY_TALISMAN": "Fish Affinity Talisman",
+  "FLAWED_RUBY_GEM": "Flawed Ruby Gemstone",
+  "FRESHLY_MINTED_COINS": "Freshly-Minted Coins",
+  "FRIED_FEATHER": "Fried Feather",
+  "FROSTY_CRUX": "Frosty Crux",
+  "FROZEN_CHICKEN": "Frozen Chicken",
+  "GEMSTONE_MIXTURE": "Gemstone Mixture",
+  "GLACIAL_FRAGMENT": "Glacial Fragment",
+  "GLACIAL_RING": "Glacial Ring",
+  "GLACIAL_TALISMAN": "Glacial Talisman",
+  "GLACITE_AMALGAMATION": "Glacite Amalgamation",
+  "GLISTENING_SCALE": "Glistening Scale",
+  "GLOSSY_GEMSTONE": "Glossy Gemstone",
+  "GOBLIN_EGG_BLUE": "Blue Goblin Egg",
+  "GOLDEN_TOOTH": "Golden Tooth",
+  "GOLD_SWORD": "Golden Sword",
+  "GRATITUDE_RING": "Gratitude Ring",
+  "GRATITUDE_TALISMAN": "Gratitude Talisman",
+  "GREAT_WHITE_SHARK_TOOTH": "Great White Shark Tooth",
+  "GRIFFIN_FEATHER": "Griffin Feather",
+  "GRIZZLY_BAIT": "Grizzly Salmon",
+  "HASTE_RING": "Haste Ring",
+  "HASTE_TALISMAN": "Haste Talisman",
+  "HEALING_TALISMAN": "Healing Talisman",
+  "HELIXIS": "Helixis",
+  "HEMOBOMB": "Hemobomb",
+  "HEMOGLASS": "Hemoglass",
+  "HEMOVIBE": "Hemovibe",
+  "HIGHLITE": "Highlite",
+  "HONED_SHARK_TOOTH_NECKLACE": "Shark Tooth Artifact",
+  "HONEYCOMB": "Honeycomb",
+  "HONEYCOMB_RING": "Honeycomb Ring",
+  "HONEYCOMB_TALISMAN": "Honeycomb Talisman",
+  "HOTSPOT_RING": "Hotspot Ring",
+  "HOTSPOT_TALISMAN": "Hotspot Talisman",
+  "HOTSPOT_WATER_ORB": "Hotspot Water Orb",
+  "HUNTER_RING": "Ethologist Ring",
+  "HUNTER_TALISMAN": "Ethologist Talisman",
+  "INTIMIDATION_ARTIFACT": "Intimidation Artifact",
+  "IQ_POINT": "IQ Point",
+  "JERRY_TALISMAN_BLUE": "Blue Jerry Talisman",
+  "JERRY_TALISMAN_GREEN": "Green Jerry Talisman",
+  "JERRY_TALISMAN_PURPLE": "Purple Jerry Talisman",
+  "KUUDRAS_KIDNEY": "Kuudra's Kidney",
+  "KUUDRAS_LUNG": "Kuudra's Lung",
+  "KUUDRA_TENTACLE": "Kuudra Tentacle",
+  "LAVA_BUCKET": "Lava Bucket",
+  "LEAVES": "Oak Leaves",
+  "LEECH_SUCKER": "Leech Sucker",
+  "LUCKY_HOOF": "Lucky Hoof",
+  "LUMBERJACK_RING": "Lumberjack Ring",
+  "LUMBERJACK_TALISMAN": "Lumberjack Talisman",
+  "LUSH_BERBERIS": "Lush Berberis",
+  "LUSH_RING": "Lush Ring",
+  "LUSH_TALISMAN": "Lush Talisman",
+  "MAGMA_FISH_SILVER": "Silver Magmafish",
+  "MANGCORE": "Mangcore",
+  "MASTER_SKULL_TIER_1": "Master Skull - Tier 1",
+  "MASTER_SKULL_TIER_2": "Master Skull - Tier 2",
+  "MASTER_SKULL_TIER_3": "Master Skull - Tier 3",
+  "MASTER_SKULL_TIER_4": "Master Skull - Tier 4",
+  "MASTER_SKULL_TIER_5": "Master Skull - Tier 5",
+  "MASTER_SKULL_TIER_6": "Master Skull - Tier 6",
+  "MEDIUM_FISH_BOWL": "Medium Fish Bowl",
+  "METAL_HEART": "Living Metal Heart",
+  "MILK_BUCKET": "Milk Bucket",
+  "MILLENIA_OLD_BLAZE_ASHES": "Millennia-Old Blaze Ashes",
+  "MINERAL_TALISMAN": "Mineral Talisman",
+  "MITE_GEL": "Mite Gel",
+  "MOLTEN_POWDER": "Molten Powder",
+  "NEARLY_WHOLE_CARROT": "Nearly-Whole Carrot",
+  "NETHER_STALK": "Nether Wart",
+  "NIGHT_CRYSTAL": "Night Crystal",
+  "NULL_ATOM": "Null Atom",
+  "NULL_OVOID": "Null Ovoid",
+  "NULL_SPHERE": "Null Sphere",
+  "NURSE_SHARK_TOOTH": "Nurse Shark Tooth",
+  "OBSIDIAN": "Obsidian",
+  "OBSOLITE": "Obsolite",
+  "ORB_OF_ENERGY": "Orb of Energy",
+  "PERFECT_PLATE": "Perfect Plate",
+  "PERSONAL_DELETOR_4000": "Personal Deletor 4000",
+  "PERSONAL_DELETOR_5000": "Personal Deletor 5000",
+  "PERSONAL_DELETOR_6000": "Personal Deletor 6000",
+  "PLASMA": "Plasma",
+  "POCKET_LIGHTNING_ROD": "Pocket Lightning Rod",
+  "POISONOUS_POTATO": "Poisonous Potato",
+  "POISON_SAMPLE": "Poison Sample",
+  "POTATO_TALISMAN": "Potato Talisman",
+  "POTION_AFFINITY_TALISMAN": "Potion Affinity Talisman",
+  "POWDER_OF_ONE": "Powder of One",
+  "POWDER_OF_THE_FEW": "Powder of the Few",
+  "POWER_ARTIFACT": "Artifact of Power",
+  "POWER_RING": "Ring of Power",
+  "POWER_TALISMAN": "Talisman of Power",
+  "PRESSURE_RING": "Pressure Ring",
+  "PRESSURE_TALISMAN": "Pressure Talisman",
+  "PRE_DIGESTION_FISH": "Pre-Digestion Fish",
+  "PUFF_CRUX": "Puff Crux",
+  "PUMPKIN": "Pumpkin",
+  "RAGGEDY_SHARK_TOOTH_NECKLACE": "Shark Tooth Talisman",
+  "RED_CLAW_EGG": "Red Claw Egg",
+  "RED_CLAW_RING": "Red Claw Ring",
+  "RED_CLAW_TALISMAN": "Red Claw Talisman",
+  "REFINED_MINERAL": "Refined Mineral",
+  "REFINED_MITHRIL": "Refined Mithril",
+  "REFINED_TITANIUM": "Refined Titanium",
+  "REFINED_TUNGSTEN": "Refined Tungsten",
+  "REFINED_UMBER": "Refined Umber",
+  "REHEATED_GUMMY_POLAR_BEAR": "Re-heated Gummy Polar Bear",
+  "RESPIRATION_RING": "Respiration Ring",
+  "RESPIRATION_TALISMAN": "Respiration Talisman",
+  "REVENANT_CATALYST": "Revenant Catalyst",
+  "REVENANT_FLESH": "Revenant Flesh",
+  "REVENANT_VISCERA": "Revenant Viscera",
+  "RING_OF_COINS": "Ring of Coins",
+  "RING_POTION_AFFINITY": "Potion Affinity Ring",
+  "RITUAL_RESIDUE": "Ritual Residue",
+  "RUNEBLADE_RING": "Runeblade Ring",
+  "RUNEBLADE_TALISMAN": "Runeblade Talisman",
+  "RUSTY_COIN": "Rusty Coin",
+  "SCARE_FRAGMENT": "Scare Fragment",
+  "SCARF_STUDIES": "Scarf's Studies",
+  "SCARF_THESIS": "Scarf's Thesis",
+  "SCAVENGER_RING": "Scavenger Ring",
+  "SCAVENGER_TALISMAN": "Scavenger Talisman",
+  "SCRIBE_CRUX": "Scribe Crux",
+  "SCYTHE_BLADE": "Scythe Blade",
+  "SEA_CREATURE_RING": "Sea Creature Ring",
+  "SEA_CREATURE_TALISMAN": "Sea Creature Talisman",
+  "SHADOW_CRUX": "Shadow Crux",
+  "SHAME_CRUX": "Shy Crux",
+  "SHARK_FIN": "Shark Fin",
+  "SHARP_SHARK_TOOTH_NECKLACE": "Shark Tooth Relic",
+  "SMALL_FISH_BOWL": "Small Fish Bowl",
+  "SOGGY_SKULL": "Soggy Skull",
+  "SORROW": "Sorrow",
+  "SOULFLOW_BATTERY": "Soulflow Battery",
+  "SOULFLOW_PILE": "Soulflow Pile",
+  "SOUL_FRAGMENT": "Soul Fragment",
+  "SOUL_STRING": "Soul String",
+  "SPEED_ARTIFACT": "Speed Artifact",
+  "SPEED_RING": "Speed Ring",
+  "SPEED_TALISMAN": "Speed Talisman",
+  "SPIDER_RING": "Spider Ring",
+  "SPIDER_TALISMAN": "Spider Talisman",
+  "SPIKED_RING": "Spiked Ring",
+  "SPIKED_TALISMAN": "Spiked Talisman",
+  "SPLATTER_CRUX": "Splatter Crux",
+  "SPONGE": "Sponge",
+  "SPOOKY_SHARD": "Spooky Fragment",
+  "SQUASH": "Squash",
+  "SQUASH_RING": "Squash Ring",
+  "STRONG_WOLF_CATALYST": "Strong Wolf Catalyst",
+  "SUGAR_CANE": "Sugar Cane",
+  "TARANTULA_CATALYST": "Tarantula Catalyst",
+  "TARANTULA_SILK": "Tarantula Silk",
+  "TARANTULA_TALISMAN": "Tarantula Talisman",
+  "TARANTULA_WEB": "Tarantula Web",
+  "TENDER_WOOD": "Tender Wood",
+  "TESSELLATED_ENDER_PEARL": "Tessellated Ender Pearl",
+  "TIGER_SHARK_TOOTH": "Tiger Shark Tooth",
+  "TIMITE": "Timite",
+  "TITANIUM_ARTIFACT": "Titanium Artifact",
+  "TITANIUM_RING": "Titanium Ring",
+  "TITANIUM_TALISMAN": "Titanium Talisman",
+  "TOKEN_OF_THE_CENTURY": "Token of the Century",
+  "TREASURE_RING": "Treasure Ring",
+  "TREASURE_TALISMAN": "Treasure Talisman",
+  "UNDEAD_CATALYST": "Undead Catalyst",
+  "UNFANGED_VAMPIRE_PART": "Unfanged Vampire Part",
+  "VACCINE_RING": "Vaccine Ring",
+  "VACCINE_TALISMAN": "Vaccine Talisman",
+  "VEILSHROOM_BUNCH": "Veilshroom Bunch",
+  "VINESAP": "Vinesap",
+  "VISITORS_GRATITUDE": "Visitors' Gratitude",
+  "VOLT_CRUX": "Volt Crux",
+  "WALKER_SCUTE": "Walker Scute",
+  "WEAK_WOLF_CATALYST": "Weak Wolf Catalyst",
+  "WEATHERED_POCKET_LIGHTNING_ROD": "Weathered Pocket Lightning Rod",
+  "WHIPPED_MAGMA_CREAM": "Whipped Magma Cream",
+  "WITHER_ARTIFACT": "Wither Artifact",
+  "WITHER_CATALYST": "Wither Catalyst",
+  "WOLF_RING": "Wolf Ring",
+  "WOLF_TALISMAN": "Wolf Talisman",
+  "WOLF_TOOTH": "Wolf Tooth",
+  "YOUNGITE": "Youngite",
+  "ZOMBIE_RING": "Zombie Ring",
+  "ZOMBIE_TALISMAN": "Zombie Talisman"
+ }
+}

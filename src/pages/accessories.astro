@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import AccessoryPlanner from "../components/islands/AccessoryPlanner";
+import { accessoryIcons } from "../accessories/icons";
+import type { Catalog } from "../accessories/calc";
+import data from "../data/accessories.json";
+import "../styles/accessories.css";
+
+const catalog = data as Catalog;
+---
+
+<Base
+  title="Accessories: cheapest Magical Power"
+  description="Every Hypixel SkyBlock accessory ranked by coins per Magical Power, with live Bazaar and Auction House prices, crafting costs and how to earn the quest-only ones."
+  lookups
+>
+  <h1>Accessories</h1>
+  <p class="lead">Cheapest Magical Power first. Load your profile to leave out what you already have.</p>
+  <AccessoryPlanner client:only="preact" icons={accessoryIcons(catalog)} />
+  <noscript><p>Needs JavaScript.</p></noscript>
+  <p class="muted small acc-foot">
+    {catalog.items.length} accessories from Hypixel's item list, families and recipes from NotEnoughUpdates-REPO, updated {catalog.generatedAt}.
+    MP per rarity: Common 3, Uncommon 5, Rare 8, Epic 12, Legendary 16, Mythic 22; the Hegemony Artifact counts twice. Only the best accessory of a family counts.
+  </p>
+</Base>
