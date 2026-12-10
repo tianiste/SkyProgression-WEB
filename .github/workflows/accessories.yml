@@ -2,7 +2,9 @@ name: Accessory list
 
 # Once a week, rebuild src/data/accessories.json from Hypixel's item list and NotEnoughUpdates-REPO, so new accessories
 # appear on /accessories/ without anyone editing the site. Prices are live on the page and need no job. When the list
-# changed and the site still builds, the new list is committed to main (which deploys it).
+# changed and an accessory has no icon yet, the icons are imported again (scripts/fetch-icon-sources.mjs, then
+# scripts/import-icons.mjs) so new accessories do not show an empty slot; accessories no source has an icon for are
+# warnings in the run. When the site still builds, the new list and icons are committed to main (which deploys them).
 on:
   schedule:
     - cron: "17 5 * * 1"
@@ -21,17 +23,43 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: node scripts/import-accessories.mjs
-      - name: Commit if the list changed
+      - name: Check whether the list changed
+        id: list
         run: |
-          # The date line changes every run; only commit when an accessory, family or recipe changed.
+          # The date line changes every run; only go on when an accessory, family or recipe changed.
           if git diff --quiet -I '"generatedAt"' -- src/data/accessories.json; then
             echo "No accessory changes."
-            exit 0
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-          npm ci
+      - if: steps.list.outputs.changed == 'true'
+        run: npm ci
+      - name: Check whether an accessory needs an icon
+        id: icons
+        if: steps.list.outputs.changed == 'true'
+        run: |
+          if node scripts/check-accessory-icons.mjs --strict; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Import icons
+        if: steps.icons.outputs.missing == 'true'
+        run: |
+          src="$RUNNER_TEMP/icon-sources"
+          node scripts/fetch-icon-sources.mjs "$src"
+          unzip -q "$src/furfsky.zip" -d "$src/furfsky"
+          unzip -q "$src/hypixel.zip" -d "$src/hypixel"
+          unzip -q "$src/client.jar" 'assets/minecraft/textures/*' -d "$src/minecraft"
+          node scripts/import-icons.mjs "$src/furfsky" "$src/hypixel" "$src/minecraft" "$src/mod-icons.json"
+          node scripts/check-accessory-icons.mjs
+      - name: Build and commit
+        if: steps.list.outputs.changed == 'true'
+        run: |
           npm run build
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/accessories.json
+          git add src/data/accessories.json src/data/icons.generated.json public/icons
           git commit -m "Accessory list: update from Hypixel and NotEnoughUpdates-REPO"
           git push
