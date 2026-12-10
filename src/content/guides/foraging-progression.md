@@ -11,7 +11,8 @@ updated: 2026-12-07
 where: Galatea for Fig and Mangrove, then Torrhus Canyon for Helix.
 blocks:
   - "Early money: Fig on a normal profile, Mangrove as an alternative"
-  - "Sweep first (to about 300), fortune after"
+  - text: "Sweep first (to about 300), fortune after"
+    callout: { label: May predate 0.27, note: "Patch 0.27 (4 Aug 2026) raised Fig toughness from 7 to 10. The 300 Sweep target may be from before that, so you might need more." }
   - "Jade Dragon as early as it is affordable"
   - "Foraging Wisdom raises pet XP, a large share of foraging profit"
 rates: []

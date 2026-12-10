@@ -68,6 +68,10 @@ const toc: { id: string; label: string }[] = [
   g.videos.length ? { id: "videos", label: "Videos" } : null,
   { id: "credits", label: "Credits and sources" },
 ].filter((t) => t !== null);
+// Callouts are numbered in reading order (rates sit above the key facts), so each badge can point at its note.
+const blocks = g.blocks.map((b) => (typeof b === "string" ? { text: b, callout: undefined } : b));
+const callouts = [...g.rates, ...blocks].flatMap((x) => (x.callout ? [x.callout] : []));
+const noteNumber = (c: (typeof callouts)[number]) => callouts.indexOf(c) + 1;
 const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
 ---
 
@@ -124,7 +128,14 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
               <div class="blocks">
                 <dt>{mining ? "Key blocks" : "Key facts"}</dt>
                 <dd>
-                  <ul>{g.blocks.map((b) => <li>{b}</li>)}</ul>
+                  <ul>
+                    {blocks.map((b) => (
+                      <li>
+                        {b.text}
+                        {b.callout && <a class="callout" href={`#note-${noteNumber(b.callout)}`}>{b.callout.label} · note {noteNumber(b.callout)}</a>}
+                      </li>
+                    ))}
+                  </ul>
                 </dd>
               </div>
             )
@@ -138,6 +149,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
                     {g.rates.map((r) => (
                       <li>
                         <span class="rate-label">{r.label}</span> <strong class="rate-value">{r.value}</strong>
+                        {r.callout && <a class="callout" href={`#note-${noteNumber(r.callout)}`}>{r.callout.label} · note {noteNumber(r.callout)}</a>}
                         {r.note && <span class="rate-note muted small">{r.note}</span>}
                       </li>
                     ))}
@@ -148,6 +160,11 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
             )
           }
         </dl>
+        {callouts.length > 0 && (
+          <ol class="callout-notes" aria-label="Notes">
+            {callouts.map((c, i) => <li id={`note-${i + 1}`}>{c.note}</li>)}
+          </ol>
+        )}
       </section>
 
       {g.stages.length > 0 && <UpgradePath stages={g.stages} requirements={reqs} />}
@@ -625,6 +642,35 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
   }
   .glance .rates li + li {
     margin-top: 0.5rem;
+  }
+  .callout {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0 0.4rem;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .callout:hover {
+    background: var(--surface-2);
+  }
+  .callout-notes {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .callout-notes li {
+    scroll-margin-top: 4rem;
+  }
+  .callout-notes li:target {
+    color: var(--text);
+    background: var(--surface-2);
   }
   /* HOTM sits beside the gear on wide screens and above it on narrow ones. */
   .gear-hotm {

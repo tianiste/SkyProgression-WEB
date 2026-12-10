@@ -16,7 +16,7 @@ blocks:
   - "Contest points: 6 per 100 Mangrove logs, 10 per Tree Gift (Agatha)"
   - "NPC price 15 coins since 0.27 (Fig: 7)"
 rates:
-  - { label: Top setups, value: "50m to 55m coins per hour", note: community estimate }
+  - { label: Top setups, value: "50m to 55m coins per hour", note: community estimate, callout: { label: Rankings disagree, note: "The Foraging Quick Reference ranks Mangrove above Fig for profit, but the Fig page's top estimate (about 100m coins per hour) is about double this one. Neither has been measured." } }
   - { label: Starting setups, value: "about 20m coins per hour", note: community estimate }
   - { label: Collection, value: "600k to 1.1m per hour", note: "depends on setup, ping and how many players share the trees" }
 ratesMeasured: Community estimates, not measured by SkyProgression. Ping above about 150 lowers rates noticeably.
