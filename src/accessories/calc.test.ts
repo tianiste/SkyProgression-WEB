@@ -49,11 +49,14 @@ test("crafting beats buying when the ingredients are cheaper, crafting the lower
   assert.equal(artifact.perMp, 3300 / 8);
 });
 
-test("owned family members lower the gain and are free ingredients", () => {
+test("owned family members lower the gain but still cost their market price as an ingredient", () => {
   const r = evaluate(ix, { bag: [{ id: "SPEED_TALISMAN", recombobulated: false, where: "accessory bag" }], elsewhere: [] }, quotes);
   const ring = r.rows.find((x) => x.id === "SPEED_RING")!;
   assert.equal(ring.gain, 5 - 3);
-  assert.equal(ring.cost, 1000);
+  assert.equal(ring.cost, 300 + 1000);
+  const talisman = ring.lines.find((l) => l.id === "SPEED_TALISMAN")!;
+  assert.equal(talisman.coins, 300);
+  assert.equal(talisman.yours, true);
   assert.equal(ring.replaces, "Speed Talisman");
   assert.equal(r.bagMp, 3);
   assert.ok(!r.rows.some((x) => x.id === "SPEED_TALISMAN"));

@@ -88,7 +88,10 @@ export interface CostLine {
   qty: number;
   /** Total for the line; 0 for an item the player already has. */
   coins: number;
+  /** "owned": the player has it but it has no market price, so it is counted as 0. */
   how: "bazaar" | "ah" | "craft" | "owned" | "coins";
+  /** The player already has this ingredient; it still costs what it would sell for. */
+  yours?: boolean;
 }
 
 export interface Row {
@@ -182,8 +185,9 @@ interface Priced {
 
 /**
  * Cheapest way to have one accessory: owned elsewhere, buy it, or make it with the cheapest recipe (ingredients bought,
- * or crafted in turn, up to four levels: Relic -> Artifact -> Ring -> Talisman). Ingredients the player already owns
- * (the lower tier being upgraded) are free.
+ * or crafted in turn, up to four levels: Relic -> Artifact -> Ring -> Talisman). Every ingredient costs its market price,
+ * also one the player already owns (the lower tier being upgraded): using it gives up what it would sell for. Only an
+ * owned ingredient with no price and no recipe counts as 0.
  */
 export function cheapest(ix: Index, id: string, quotes: Quotes, have: Set<string>, depth = 0): Priced | null {
   const a = ix.byId.get(id);
@@ -201,20 +205,21 @@ export function cheapest(ix: Index, id: string, quotes: Quotes, have: Set<string
           lines.push({ id: part, name: "Coins", qty, coins: qty, how: "coins" });
           continue;
         }
-        if (have.has(part)) {
-          lines.push({ id: part, name: ix.name(part), qty, coins: 0, how: "owned" });
-          continue;
-        }
         const pq = unit(quotes, part);
         const sub = ix.byId.has(part) ? cheapest(ix, part, quotes, have, depth + 1) : null;
         const buyCost = pq ? pq.buy * qty : Infinity;
         const subCost = sub ? sub.coins * qty : Infinity;
+        const yours = have.has(part) || undefined;
         if (!Number.isFinite(buyCost) && !Number.isFinite(subCost)) {
+          if (yours) {
+            lines.push({ id: part, name: ix.name(part), qty, coins: 0, how: "owned", yours });
+            continue;
+          }
           ok = false;
           break;
         }
-        if (buyCost <= subCost) lines.push({ id: part, name: ix.name(part), qty, coins: buyCost, how: pq!.market });
-        else lines.push({ id: part, name: ix.name(part), qty, coins: subCost, how: "craft" });
+        if (buyCost <= subCost) lines.push({ id: part, name: ix.name(part), qty, coins: buyCost, how: pq!.market, yours });
+        else lines.push({ id: part, name: ix.name(part), qty, coins: subCost, how: "craft", yours });
         total += Math.min(buyCost, subCost);
       }
       if (ok) options.push({ coins: total, method: r.kind, lines });
@@ -268,8 +273,7 @@ export function evaluate(ix: Index, owned: Owned, quotes: Quotes): Result {
       earn.push({ ...base, method: "earn" });
       continue;
     }
-    // The family's lower tiers the player owns are free ingredients; the item's own family members are not "have"
-    // when they are higher (gain > 0 already rules that out).
+    // Owned ingredients (the family's lower tier) are marked as yours but still priced at market value.
     const priced = cheapest(ix, a.id, quotes, have);
     const q = unit(quotes, a.id);
     rows.push(
