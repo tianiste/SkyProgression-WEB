@@ -2,10 +2,26 @@
 import Base from "../layouts/Base.astro";
 import LookupBox from "../components/LookupBox.astro";
 import GuideList from "../components/GuideList.astro";
-import Cards from "../components/Cards.astro";
+import Icon from "../components/Icon.astro";
+import { itemIcon } from "../lib/icons";
 import { TOOLS } from "../lib/tools";
 import { SITE } from "../config";
 import ModrinthButton from "../components/ModrinthButton.astro";
+
+/** The site's pages as items in a chest menu. `lore` is the text of the item's tooltip. */
+const ICONS: Record<string, string> = {
+  "/magic-find/": "PET_ITEM_LUCKY_CLOVER",
+  "/accessories/": "HEGEMONY_ARTIFACT",
+  "/bestiary/": "ROGUE_SWORD",
+  "/gear/": "SORROW_HELMET",
+};
+const menu = [
+  { href: "/guides/", name: "Guides", icon: itemIcon("DIAMOND_PICKAXE"), lore: "Mining, foraging and fishing, checked against your profile." },
+  { href: "/player/", name: "Players", icon: itemIcon("DIVAN_CHESTPLATE"), lore: "Look up anyone's stats, gear and next upgrades." },
+  ...TOOLS.map((t) => ({ href: t.href, name: t.href === "/gear/" ? "Armor" : t.label, icon: itemIcon(ICONS[t.href]), lore: t.text })),
+  { href: "/reference/", name: "Reference", icon: itemIcon("PERFECT_RUBY_GEM"), lore: "Where each stat and attribute comes from." },
+  { href: "/about/", name: "About", icon: { kind: "texture" as const, src: "/icons/minecraft/emerald.png", size: 16 }, lore: "Who wrote the guides, and credits." },
+];
 ---
 
 <Base>
@@ -13,12 +29,32 @@ import ModrinthButton from "../components/ModrinthButton.astro";
     <div class="intro">
       <h1>SkyBlock guides and player lookup</h1>
       <p class="lead">Mining, foraging and fishing guides checked against your profile.</p>
+      <LookupBox />
     </div>
-    <LookupBox />
-  </section>
 
-  <h2 class="tools-title">Tools</h2>
-  <Cards cards={TOOLS} label="Tools" />
+    <nav class="chest" aria-labelledby="chest-title">
+      <p class="chest-title" id="chest-title">SkyProgression Menu</p>
+      <ul>
+        {
+          menu.map((m) => (
+            <li>
+              <a href={m.href} aria-describedby={`tip-${m.name.replace(" ", "-")}`}>
+                <span class="cell">
+                  <Icon icon={m.icon} size={48} />
+                </span>
+                <span class="name">{m.name}</span>
+              </a>
+              <span class="tip" id={`tip-${m.name.replace(" ", "-")}`} role="tooltip">
+                <b>{m.name}</b>
+                <span>{m.lore}</span>
+                <em>Click to open</em>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
 
   <h2 class="guides-title">Guides <a class="all" href="/guides/">All guides with summaries</a></h2>
   <GuideList headingLevel={3} showSummary={false} />
@@ -34,31 +70,148 @@ import ModrinthButton from "../components/ModrinthButton.astro";
 </Base>
 
 <style>
-  /* Intro on the left, the lookup beside it, so the first screen has no empty band. */
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 1.5rem 3rem;
-    align-items: end;
-    margin: 0.5rem 0 0;
-    padding-bottom: 2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31rem);
+    gap: 2rem 3rem;
+    align-items: center;
+    padding: 0.5rem 0 2rem;
     border-bottom: 1px solid var(--line);
   }
   .hero h1 {
     margin-bottom: 0.4em;
   }
   .hero .lead {
-    margin: 0;
+    margin: 0 0 1.5rem;
   }
-  @media (max-width: 860px) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr);
-      padding-bottom: 1.5rem;
+
+  /* A chest inventory in the site's slate: a raised panel of item slots. */
+  .chest {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    box-shadow:
+      inset 3px 3px 0 var(--slot-light),
+      inset -3px -3px 0 var(--slot-dark);
+    padding: 0.7rem 1rem 1rem;
+  }
+  .chest-title {
+    font-family: var(--font-pixel);
+    font-size: 1.25rem;
+    color: var(--text);
+    margin: 0 0 0.5rem;
+  }
+  .chest ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .chest li {
+    position: relative;
+  }
+  .chest a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+  /* The same sunken slot as item icons elsewhere on the site. Hovering lights it up. */
+  .cell {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 5rem;
+    background: var(--slot-bg);
+    box-shadow:
+      inset 3px 3px 0 var(--slot-dark),
+      inset -3px -3px 0 var(--slot-light);
+  }
+  .chest a:hover .cell,
+  .chest a:focus-visible .cell {
+    background: var(--surface-2);
+  }
+  .chest a:hover .name {
+    color: var(--accent);
+  }
+  .name {
+    font-size: var(--step--1);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+    text-align: center;
+  }
+
+  /* The item tooltip. Hover or keyboard focus only; phones go straight to the page. */
+  .tip {
+    position: absolute;
+    left: 50%;
+    top: 3.75rem;
+    z-index: 5;
+    display: grid;
+    gap: 0.35rem;
+    width: 15rem;
+    padding: 0.6rem 0.75rem;
+    background: var(--bg);
+    border: 2px solid var(--accent-deep);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: left;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .tip b {
+    font-family: var(--font-pixel);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--accent);
+  }
+  .tip em {
+    font-style: normal;
+    color: var(--xp);
+  }
+  /* The right-hand columns open leftwards so the tooltip stays on screen. */
+  .chest li:nth-child(4n) .tip,
+  .chest li:nth-child(4n + 3) .tip {
+    left: auto;
+    right: 50%;
+  }
+  @media (hover: hover) {
+    .chest li:hover .tip {
+      visibility: visible;
     }
   }
-  .tools-title {
-    margin: 2rem 0 0;
+  .chest li:has(a:focus-visible) .tip {
+    visibility: visible;
   }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .chest {
+      max-width: 31rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .chest {
+      padding: 0.6rem 0.65rem 0.65rem;
+    }
+    .cell {
+      height: 4rem;
+    }
+    .name {
+      font-size: 0.6875rem;
+    }
+    .tip {
+      display: none;
+    }
+  }
+
   .guides-title {
     display: flex;
     flex-wrap: wrap;
