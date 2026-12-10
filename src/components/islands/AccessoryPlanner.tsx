@@ -80,7 +80,12 @@ function Details({ row, ix }: { row: Row; ix: Index }) {
           {row.lines.map((l) => (
             <li key={l.id}>
               {l.id === "COINS" ? `${coins(l.qty)} coins` : `${num(l.qty, 0)} × ${l.name}`}
-              {l.id !== "COINS" && <span class="muted"> {l.how === "owned" ? "(you have it)" : `${coins(l.coins)} ${HOW[l.how]}`}</span>}
+              {l.id !== "COINS" && (
+                <span class="muted">
+                  {" "}
+                  {l.how === "owned" ? "(yours, no market price)" : `${coins(l.coins)} ${HOW[l.how]}${l.yours ? ", you have one" : ""}`}
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -421,7 +426,7 @@ export default function AccessoryPlanner({ icons }: { icons: IconTable }) {
         Buy or craft <span class="acc-count">{rows.length}</span>
       </h2>
       <p class="small muted acc-explain">
-        Cost per Magical Power gained: the cheapest of buying it and crafting it, after what its family already gives you. Ingredients you own are free.
+        Cost per Magical Power gained: the cheapest of buying it and crafting it, after what its family already gives you. Crafting costs every ingredient at market price, including ones you already have.
       </p>
       <BuyTable rows={rows} icons={icons} ix={ix} sort={filters.sort} />
 
