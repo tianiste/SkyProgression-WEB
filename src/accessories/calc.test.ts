@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Catalog, Quotes } from "./calc.ts";
-import { DEFAULT_FILTERS, Index, applyFilters, evaluate, mpOf, sortEarn } from "./calc.ts";
+import { DEFAULT_FILTERS, Index, applyFilters, evaluate, mpOf, plan, sortEarn } from "./calc.ts";
 
 const catalog: Catalog = {
   generatedAt: "2026-12-10",
@@ -79,6 +79,19 @@ test("recombobulating owned accessories, grouped by rarity", () => {
   assert.equal(common.gain, 2);
   const hege = r.rows.find((x) => x.key === "recomb:HEGEMONY_ARTIFACT")!;
   assert.equal(hege.gain, 12); // (22 - 16) x 2
+});
+
+test("a plan adds up picks, counting only the best of a family", () => {
+  const r = evaluate(ix, none, quotes);
+  const all = [...r.rows, ...r.earn];
+  const p = plan(all, new Set(["SPEED_RING", "SPEED_ARTIFACT", "ZOMBIE_TALISMAN", "SURVIVOR_CUBE"]));
+  assert.equal(p.gain, 8 + 3 + 8); // the artifact, the zombie talisman, the cube; not the ring
+  assert.equal(p.cost, 3300 + 30);
+  assert.deepEqual(p.covered.map((c) => [c.row.id, c.by.id]), [["SPEED_RING", "SPEED_ARTIFACT"]]);
+  assert.equal(p.earned, 1);
+  assert.equal(p.unpriced, 0);
+  assert.equal(plan(all, new Set()).cost, 0);
+  assert.equal(r.rows.find((x) => x.id === "ZOMBIE_TALISMAN")!.buyMarket, "ah");
 });
 
 test("sorting and one row per family", () => {

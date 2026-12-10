@@ -184,18 +184,107 @@
   margin: 0;
   padding-left: 1.1rem;
 }
-.acc-more {
+.acc-pick,
+.acc-pager button {
   font: inherit;
-  min-height: 2.5rem;
-  padding: 0.3rem 1rem;
+  font-size: var(--step--1);
+  min-height: 2.25rem;
+  min-width: 2.25rem;
+  padding: 0.2rem 0.7rem;
   color: var(--text);
   background: var(--surface);
   border: 2px solid var(--line);
   border-radius: var(--radius);
   cursor: pointer;
 }
-.acc-more:hover {
+.acc-pick {
+  min-width: 4.75rem;
+}
+.acc-pick:hover,
+.acc-pick[aria-pressed="true"],
+.acc-pager button:hover:not(:disabled),
+.acc-pager button[aria-current="page"] {
   border-color: var(--accent);
+}
+.acc-pick[aria-pressed="true"],
+.acc-pager button[aria-current="page"] {
+  background: var(--surface-2);
+}
+.acc-pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.acc-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.acc-pick-cell {
+  text-align: right !important;
+}
+.acc-table tr.acc-picked,
+.acc-earn li.acc-picked {
+  background: var(--surface-2);
+}
+.acc-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+/* Keeps the pager and the plan bar from covering what scrollIntoView lands on. */
+.acc h2 {
+  scroll-margin-top: 4rem;
+}
+
+.acc-plan {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+.acc-plan-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+.acc-plan-totals p:not(.small) {
+  display: flex;
+  flex-direction: column;
+}
+.acc-plan-totals button {
+  margin-left: auto;
+}
+.acc-plan summary {
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+.acc-plan ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  max-height: 35vh;
+  overflow-y: auto;
+}
+.acc-plan li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.acc-plan li button {
+  margin-left: auto;
 }
 
 .acc-earn {
@@ -215,7 +304,11 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+.acc-earn li > button {
+  margin-left: auto;
+}
 .acc-earn li > div {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;

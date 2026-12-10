@@ -106,8 +106,9 @@ export interface Row {
   method: Method;
   /** What the cheapest way is made of (recipes) or a note. */
   lines: CostLine[];
-  /** Buying outright, when a recipe is cheaper (to compare). */
+  /** Buying it outright: the Auction House lowest BIN or the Bazaar instant-buy price; null when it isn't sold. */
   buy: number | null;
+  buyMarket?: Market;
   perMp: number | null;
   family: string;
   /** Owned family member this replaces, if any. */
@@ -278,7 +279,7 @@ export function evaluate(ix: Index, owned: Owned, quotes: Quotes): Result {
     const q = unit(quotes, a.id);
     rows.push(
       priced
-        ? { ...base, cost: priced.coins, method: priced.method, lines: priced.lines, buy: q ? q.buy : null, perMp: priced.coins / gain }
+        ? { ...base, cost: priced.coins, method: priced.method, lines: priced.lines, buy: q ? q.buy : null, buyMarket: q?.market, perMp: priced.coins / gain }
         : base,
     );
   }
@@ -310,6 +311,7 @@ export function evaluate(ix: Index, owned: Owned, quotes: Quotes): Result {
       method: "recomb",
       lines: [],
       buy: recomb ? recomb.buy : null,
+      buyMarket: recomb?.market,
       perMp: recomb ? recomb.buy / g.gain : null,
       family: key,
       obtain: one ? "One Recombobulator 3000 raises it one rarity." : `${g.ids.length} in your bag: ${g.ids.map((id) => ix.name(id)).join(", ")}.`,
@@ -399,8 +401,35 @@ export function sortEarn(rows: Row[], f: Pick<Filters, "rarities" | "search" | "
   return out;
 }
 
-/** Totals for the first n rows: buying them in order. */
-export function cumulative(rows: Row[]): { cost: number; gain: number }[] {
-  let cost = 0, gain = 0;
-  return rows.map((r) => ({ cost: (cost += r.cost ?? 0), gain: (gain += r.gain) }));
+export interface Plan {
+  /** The picks that count: one per family, the one adding the most. */
+  counted: Row[];
+  /** Picks a better pick of the same family makes pointless; they add no Magical Power and no cost. */
+  covered: { row: Row; by: Row }[];
+  gain: number;
+  /** Cheapest way to get every counted pick that has a price. */
+  cost: number;
+  /** Counted picks that cost coins but nothing could price. */
+  unpriced: number;
+  /** Counted picks with no price because they are soulbound: earned, not bought. */
+  earned: number;
+}
+
+/** What getting all the picked rows would add and cost. */
+export function plan(rows: Row[], picked: ReadonlySet<string>): Plan {
+  const best = new Map<string, Row>();
+  const chosen = rows.filter((r) => picked.has(r.key));
+  for (const r of chosen) {
+    const old = best.get(r.family);
+    if (!old || r.gain > old.gain || (r.gain === old.gain && (r.cost ?? Infinity) < (old.cost ?? Infinity))) best.set(r.family, r);
+  }
+  const counted = chosen.filter((r) => best.get(r.family) === r);
+  return {
+    counted,
+    covered: chosen.filter((r) => best.get(r.family) !== r).map((row) => ({ row, by: best.get(row.family)! })),
+    gain: counted.reduce((t, r) => t + r.gain, 0),
+    cost: counted.reduce((t, r) => t + (r.cost ?? 0), 0),
+    unpriced: counted.filter((r) => r.cost === null && r.method !== "earn").length,
+    earned: counted.filter((r) => r.method === "earn").length,
+  };
 }
