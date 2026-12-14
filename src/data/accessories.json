@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10",
+ "generatedAt": "2026-12-14",
  "sources": [
   "Hypixel items resource",
   "NotEnoughUpdates-REPO (families, recipes)"
@@ -923,7 +923,7 @@
    "name": "Auto Recombobulator 3000",
    "rarity": "LEGENDARY",
    "obtain": "Dropped rarely from the Bedrock Chest in The Catacombs - Floor VII.",
-   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Auto_Recombobulator"
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Auto_Recombobulator_3000"
   },
   {
    "id": "AUTOSTEP_TALISMAN",
@@ -1342,21 +1342,21 @@
    "name": "Brass Artifact",
    "rarity": "RARE",
    "obtain": "Upgrade purchased from SkyMart.",
-   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Copper_Artifact"
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Brass_Artifact"
   },
   {
    "id": "COPPER_RING",
    "name": "Brass Ring",
    "rarity": "UNCOMMON",
    "obtain": "Upgrade purchased from SkyMart.",
-   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Copper_Ring"
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Brass_Ring"
   },
   {
    "id": "COPPER_TALISMAN",
    "name": "Brass Talisman",
    "rarity": "COMMON",
    "obtain": "Purchased from SkyMart.",
-   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Copper_Talisman"
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Brass_Talisman"
   },
   {
    "id": "BROKEN_PIGGY_BANK",
@@ -2233,7 +2233,7 @@
      }
     }
    ],
-   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hunter_Ring"
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ethologist_Ring"
   },
   {
    "id": "HUNTER_TALISMAN",
@@ -2250,7 +2250,7 @@
      }
     }
    ],
-   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hunter_Talisman"
+   "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ethologist_Talisman"
   },
   {
    "id": "BEASTMASTER_CREST_LEGENDARY",
