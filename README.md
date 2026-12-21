@@ -32,6 +32,7 @@ npm test          # unit tests (Node's test runner): the Bestiary planner and it
 | `src/schema/guide.ts` | The guide data model (zod); also served as JSON Schema at `/schema/guide.json` |
 | `src/data/` | Perk layout, item names, credited people |
 | `src/lib/skills.ts`, `src/lib/categories.ts` | The skills, in tab order, and the guide categories under each |
+| `src/lib/skill-pill.ts` | The sliding highlight behind the current skill tab (see docs/DESIGN.md, Skill tabs) |
 | `src/pages/` | Routes: `/`, `/guides` (a tab per skill: `#mining`, `#foraging`, `#fishing`), `/guides/<guide>` (with its HOTM trees), `/player`, `/magic-find`, `/bestiary`, `/reference` (an index) and `/reference/*`, `/about`, and `/search.json` (what the header search can open) |
 | `src/pages/player-page/` | Static shells for `/player/<name>/` (Mining: Overview, `gear/`, `upgrades/`, `methods/`, `start/`, `hotm/`) and `/player/<name>/foraging/` and `/player/<name>/fishing/` (the upgrade paths) |
 | `src/magic-find/`, `src/components/magic-find/`, `src/components/islands/MagicFindPlanner.tsx` | The Magic Find planner at `/magic-find/` (see below) |
