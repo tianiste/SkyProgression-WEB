@@ -44,14 +44,27 @@ function writeUrl(sets: string[], use: string, open: boolean) {
   history.replaceState(null, "", `${location.pathname}${s ? `?${s}` : ""}${location.hash}`);
 }
 
-function Item({ id, icons, size = 32 }: { id?: string; icons: IconTable; size?: 16 | 32 }) {
+/** 8x8 pixel-art helmet silhouette for armor sets without a mapped texture. */
+const HELMET_PATH =
+  "M2 1h4v1h1v4H6V4H2v2H1V2h1V1zm1 2h2v1H3V3z";
+
+function Item({ id, icons, size = 32, rarity }: { id?: string; icons: IconTable; size?: 16 | 32; rarity?: string }) {
   const t = id ? icons[id] : undefined;
   return (
     <span className="slot" aria-hidden="true">
       {t ? (
         <img className={t.smooth ? undefined : "pixelated"} src={t.src} width={size} height={size} alt="" loading="lazy" decoding="async" />
       ) : (
-        <span className="block" style={{ width: size, height: size }} />
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 8 8"
+          shapeRendering="crispEdges"
+          className="block opacity-70"
+          style={{ color: rarityColor(rarity) ?? "var(--muted)" }}
+        >
+          <path fill="currentColor" fillRule="evenodd" d={HELMET_PATH} />
+        </svg>
       )}
     </span>
   );
@@ -190,7 +203,7 @@ export default function ArmorSets(props: { index: string }) {
                     aria-label={s.full === s.name || s.full === `${s.name} Armor` ? undefined : `${s.name} (${s.full})`}
                     className="gr-tile w-full"
                   >
-                    <Item id={s.icon} icons={icons} />
+                    <Item id={s.icon} icons={icons} rarity={s.rarity} />
                     <span className="min-w-0 font-semibold [overflow-wrap:anywhere]" style={{ color: rarityColor(s.rarity) }}>
                       {s.name}
                     </span>
@@ -255,7 +268,7 @@ function TierTile({ name, tiers, picked, full, toggle, icons }: { name: string; 
         aria-label={`${current.name} (${current.full})`}
         className="gr-tile min-w-0 flex-1"
       >
-        <Item id={current.icon} icons={icons} />
+        <Item id={current.icon} icons={icons} rarity={current.rarity} />
         <span className="flex flex-col">
           <span className="font-semibold" style={{ color: rarityColor(current.rarity) }}>
             {name}
@@ -445,7 +458,7 @@ function Compare(props: {
                 {sets.map((s) => (
                   <th key={s.id} scope="col" className={cn("sticky top-0 z-10 bg-card text-left align-top font-normal", pad, colW)}>
                     <span className="flex items-start gap-2">
-                      <Item id={s.icon} icons={icons} />
+                      <Item id={s.icon} icons={icons} rarity={s.rarity} />
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span className="leading-tight font-semibold" style={{ color: rarityColor(s.rarity) }} title={s.full !== s.name ? s.full : undefined}>
                           {s.name}

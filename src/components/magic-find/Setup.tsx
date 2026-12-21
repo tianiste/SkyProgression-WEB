@@ -267,6 +267,7 @@ export function FarmingPanel({ s, update, value }: { s: State; update: Update; v
 export function StatsPanel({ s, update }: { s: State; update: Update }) {
   const stats = PROGRESS.filter(appliesTo(s));
   const valueOf = (p: ProgressStat) => s.prog[p.id] ?? 0;
+  const activeToggles = TOGGLES.filter((g) => !!s.tog[g.id]).length;
   return (
     <section class="mf-block" aria-labelledby="mf-stats">
       <h2 id="mf-stats">Your stats</h2>
@@ -312,15 +313,20 @@ export function StatsPanel({ s, update }: { s: State; update: Update }) {
           </label>
         ))}
       </div>
-      <div class="mf-toggles">
-        {TOGGLES.map((g) => (
-          <label key={g.id} class="mf-check">
-            <input type="checkbox" checked={!!s.tog[g.id]} onChange={(e) => update((st) => (st.tog[g.id] = (e.currentTarget as HTMLInputElement).checked))} />
-            {g.id !== "aatrox" && <MfIcon toggle={g.id} />}
-            <span>{g.name}</span>
-          </label>
-        ))}
-      </div>
+      <details class="mf-more">
+        <summary>
+          Buffs &amp; events{activeToggles > 0 && <span class="mf-note"> ({activeToggles} on)</span>}
+        </summary>
+        <div class="mf-toggles">
+          {TOGGLES.map((g) => (
+            <label key={g.id} class="mf-check">
+              <input type="checkbox" checked={!!s.tog[g.id]} onChange={(e) => update((st) => (st.tog[g.id] = (e.currentTarget as HTMLInputElement).checked))} />
+              {g.id !== "aatrox" && <MfIcon toggle={g.id} />}
+              <span>{g.name}</span>
+            </label>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }

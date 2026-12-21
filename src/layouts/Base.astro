@@ -73,6 +73,7 @@ const page = (href: string) => (current(href) ? "page" : undefined);
         <nav class="nav-wide" aria-label="Main">
           <ul>
             <li><a href="/guides/" aria-current={page("/guides/")}>Guides</a></li>
+            <li><a href="/player/" aria-current={page("/player/")}>Players</a></li>
             <li>
               {/* <details> opens and closes without a script; the script below adds closing on Escape and outside clicks. */}
               <details class="nav-drop" data-menu>

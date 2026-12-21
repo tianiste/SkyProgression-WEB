@@ -37,6 +37,7 @@ const inputValue = (e: Event) => (e.currentTarget as HTMLInputElement).value;
 const nameOf = (h: Hunt) => h.family.name ?? h.family.id;
 const doingOf = (activity: string | null) => (activity ? (ACTIVITIES.find((a) => a.id === activity)?.doing ?? "") : "");
 const GUIDE = "/guides/bestiary/";
+const GRID_STEP = 48;
 const isDefault = (f: Filters) => !f.activity && !f.island && f.status === "unfinished" && !f.search.trim();
 
 /** The Bestiary next-hunt guide: one hunt in front, the next four after it, every family below, all filtered together. */
@@ -45,6 +46,7 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
   const [, rerender] = useReducer((n: number) => n + 1, 0);
   const [why, setWhy] = useState(false);
   const [tipOpen, setTipOpen] = useState(false);
+  const [limit, setLimit] = useState(GRID_STEP);
   const update: Update = (change) => {
     change(s);
     saveHunt(s);
@@ -81,6 +83,14 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
   const tiers = firstFive.reduce((t, h) => t + h.to - h.cur, 0);
   const doing = doingOf(f.activity);
   const grid = sortHunts(shown, s.sort);
+  const filterKey = `${f.activity ?? ""}|${f.island ?? ""}|${f.status}|${f.search}|${s.sort}`;
+  const [limitKey, setLimitKey] = useState(filterKey);
+  if (limitKey !== filterKey) {
+    setLimitKey(filterKey);
+    if (limit !== GRID_STEP) setLimit(GRID_STEP);
+  }
+  const visibleGrid = grid.slice(0, limit);
+  const remaining = grid.length - visibleGrid.length;
 
   const actCounts = optionCounts(all, f, "activity");
   const islandCounts = optionCounts(all, f, "island");
@@ -319,7 +329,7 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
             </label>
           </div>
           <div class="bh-grid">
-            {grid.map((h) => {
+            {visibleGrid.map((h) => {
               const place = queue.indexOf(h);
               const isNext = place === 0;
               const need = family(h.family.id)?.fishing;
@@ -347,6 +357,16 @@ export default function BestiaryHunt({ icons, tips }: { icons: FamilyIcons; tips
               );
             })}
           </div>
+          {remaining > 0 && (
+            <div class="bh-more">
+              <button type="button" class="bh-btn" onClick={() => setLimit((n) => n + GRID_STEP)}>
+                Show {Math.min(GRID_STEP, remaining)} more ({remaining} left)
+              </button>
+              <button type="button" class="link-button" onClick={() => setLimit(grid.length)}>
+                Show all {grid.length}
+              </button>
+            </div>
+          )}
           <RatesBox s={s} update={update} hunts={grid} />
         </>
       )}

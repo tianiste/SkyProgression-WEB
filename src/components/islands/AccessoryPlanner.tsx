@@ -169,9 +169,11 @@ function Pager({ page, pages, go, label, anchor }: { page: number; pages: number
   );
 }
 
-function BuyTable({ rows, icons, ix, picking, resetKey }: { rows: Row[]; icons: IconTable; ix: Index; picking: Picking; resetKey: string }) {
+function BuyTable({ rows, icons, ix, picking, resetKey, loading }: { rows: Row[]; icons: IconTable; ix: Index; picking: Picking; resetKey: string; loading: boolean }) {
   const { items, ...pager } = usePage(rows, PAGE_SIZE, resetKey);
-  if (!rows.length) return <p class="muted">Nothing matches these filters.</p>;
+  if (!rows.length) {
+    return <p class="muted">{loading ? "Loading Bazaar and Auction House prices…" : "Nothing matches these filters."}</p>;
+  }
   return (
     <>
       <table class="table acc-table">
@@ -569,12 +571,12 @@ export default function AccessoryPlanner({ icons }: { icons: IconTable }) {
       </section>
 
       <h2 id="buy">
-        Buy or craft <span class="acc-count">{rows.length}</span>
+        Buy or craft <span class="acc-count">{prices.loading && rows.length === 0 ? "…" : rows.length}</span>
       </h2>
       <p class="small muted acc-explain">
         Cost per Magical Power gained: the cheapest of buying it and crafting it, after what its family already gives you. Crafting costs every ingredient at market price, including ones you already have. Add accessories to see their total cost and the Magical Power you'd have.
       </p>
-      <BuyTable rows={rows} icons={icons} ix={ix} picking={picking} resetKey={resetKey} />
+      <BuyTable rows={rows} icons={icons} ix={ix} picking={picking} resetKey={resetKey} loading={prices.loading} />
 
       <h2 id="earn">
         Earn it yourself <span class="acc-count">{earn.length}</span>
