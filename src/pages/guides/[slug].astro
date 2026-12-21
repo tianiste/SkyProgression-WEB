@@ -801,5 +801,26 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
     display: block;
     max-width: 100%;
     overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin: 0 0 1.5rem;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.55rem 1rem 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .prose :global(th) {
+    font-weight: 650;
+    font-size: var(--step--1);
+    color: var(--muted);
+    border-bottom: 2px solid var(--line);
+    white-space: nowrap;
+  }
+  .prose :global(tbody tr:hover) {
+    background: var(--surface);
   }
 </style>
