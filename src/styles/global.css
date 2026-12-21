@@ -32,8 +32,14 @@
   --grid-line: rgb(255 255 255 / 0.035);
   /* Inventory slot behind icons: a sunken square like Minecraft's item slots. */
   --slot-bg: #171920;
-  --slot-dark: rgb(0 0 0 / 0.55);
-  --slot-light: rgb(255 255 255 / 0.09);
+  --slot-dark: rgb(0 0 0 / 0.45);
+  --slot-light: rgb(255 255 255 / 0.06);
+  --elev-border: color-mix(in srgb, var(--line) 75%, transparent);
+  --elev-highlight: rgb(255 255 255 / 0.045);
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.22);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.34);
+  --glow-accent: rgb(79 227 236 / 0.14);
+  --glow-xp: rgb(142 240 74 / 0.12);
   --stone: #4d5263;
   /* Hypixel stat and rarity colours, used for icons. */
   --stat-gold: #ffaa00;
@@ -61,7 +67,7 @@
   --space: 1rem;
   --page: 72rem;
   --measure: 44rem;
-  --radius: 4px;
+  --radius: 6px;
 }
 
 @media (prefers-color-scheme: light) {
@@ -85,8 +91,14 @@
     --core: #b23a33;
     --grid-line: rgb(28 30 38 / 0.04);
     --slot-bg: #dde1e8;
-    --slot-dark: rgb(28 30 38 / 0.24);
+    --slot-dark: rgb(28 30 38 / 0.14);
     --slot-light: #ffffff;
+    --elev-border: color-mix(in srgb, var(--line) 85%, transparent);
+    --elev-highlight: rgb(255 255 255 / 0.7);
+    --shadow-sm: 0 2px 8px rgb(28 30 38 / 0.06);
+    --shadow-md: 0 10px 28px rgb(28 30 38 / 0.1);
+    --glow-accent: rgb(11 111 120 / 0.08);
+    --glow-xp: rgb(47 122 22 / 0.07);
     --stone: #aeb5c2;
     --stat-gold: #b06f00;
     --stat-purple: #8a2bb0;
@@ -120,8 +132,14 @@
   --core: #b23a33;
   --grid-line: rgb(28 30 38 / 0.04);
   --slot-bg: #dde1e8;
-  --slot-dark: rgb(28 30 38 / 0.24);
+  --slot-dark: rgb(28 30 38 / 0.14);
   --slot-light: #ffffff;
+  --elev-border: color-mix(in srgb, var(--line) 85%, transparent);
+  --elev-highlight: rgb(255 255 255 / 0.7);
+  --shadow-sm: 0 2px 8px rgb(28 30 38 / 0.06);
+  --shadow-md: 0 10px 28px rgb(28 30 38 / 0.1);
+  --glow-accent: rgb(11 111 120 / 0.08);
+  --glow-xp: rgb(47 122 22 / 0.07);
   --stone: #aeb5c2;
   --stat-gold: #b06f00;
   --stat-purple: #8a2bb0;
@@ -149,10 +167,14 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  /* The banner's faint 16 px grid, one logo pixel per cell. */
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+  /* Subtle atmospheric glow over the faint 16 px grid. */
+  background-image:
+    radial-gradient(60rem 28rem at 15% -6rem, var(--glow-accent), transparent 70%),
+    radial-gradient(48rem 24rem at 85% -8rem, var(--glow-xp), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
   color: var(--text);
   font: 400 var(--step-0) / 1.6 var(--font-text);
   font-variant-numeric: tabular-nums;
@@ -312,17 +334,22 @@ img {
 .table td {
   text-align: left;
   vertical-align: top;
-  padding: 0.55rem 0.75rem 0.55rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.75rem 0.65rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
 }
 .table th {
   font-weight: 650;
-  font-size: var(--step--1);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--muted);
-  border-bottom: 2px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.table tbody tr {
+  transition: background-color 140ms ease;
 }
 .table tbody tr:hover {
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
 }
 .table td.num,
 .table th.num {
@@ -381,20 +408,22 @@ img {
   border-color: currentColor;
 }
 
-/* An icon set in an inventory slot. Padding is a quarter of a 16 px pixel grid so textures stay on whole pixels. */
+/* Icon container: clean borderless presentation by default so icons breathe without heavy boxes; .slot.lg keeps a subtle framed plate for hero headers. */
 .slot {
   display: inline-grid;
   place-items: center;
   flex: none;
-  padding: 4px;
-  background: var(--slot-bg);
-  box-shadow:
-    inset 2px 2px 0 var(--slot-dark),
-    inset -2px -2px 0 var(--slot-light);
+  padding: 2px;
+  background: transparent;
+  border-radius: var(--radius);
   line-height: 0;
 }
 .slot.lg {
-  padding: 8px;
+  padding: 10px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--slot-bg));
+  border: 1px solid var(--elev-border);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: inset 0 1px 0 var(--elev-highlight), var(--shadow-sm);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -549,27 +578,36 @@ img {
   font: inherit;
   color: var(--text);
   background: var(--bg);
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.lookup-row input:focus,
+.lookup-who select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .lookup-row input {
   flex: 1;
   min-width: 0;
-  padding: 0.5rem 0.7rem;
+  padding: 0.5rem 0.75rem;
 }
 .lookup-row button {
   font: inherit;
   font-weight: 600;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 1rem;
   color: var(--accent-ink);
   background: var(--accent);
   border: 0;
   border-radius: var(--radius);
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 140ms ease, transform 140ms ease;
 }
 .lookup-row button:hover {
   background: var(--accent-hover);
+  transform: translateY(-1px);
 }
 .lookup-row button:disabled {
   background: var(--surface-2);
@@ -694,61 +732,62 @@ img {
   margin: 0 0 0.5rem;
 }
 
-/* Skill tabs: the top level of the guide list and the player pages, larger than the pages inside a skill. */
+/* Skill tabs: refined segmented pill bar with borderless icons and clean active state. */
 .skill-tabs {
-  margin: 1.5rem 0 1rem;
+  margin: 1.5rem 0 1.25rem;
 }
 .skill-tabs ul {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 0.5rem;
-  border-bottom: 2px solid var(--line);
+  padding: 0.3rem;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border: 1px solid var(--elev-border);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: inset 0 1px 0 var(--elev-highlight);
 }
 .skill-tabs li {
-  flex: 1 1 0;
+  flex: 0 0 auto;
   min-width: 0;
-  max-width: 13rem;
 }
 .skill-tabs a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.25rem 0.5rem;
-  font-weight: 650;
-  font-size: var(--step-0);
-  color: var(--text);
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 1rem;
+  font-weight: 600;
+  font-size: var(--step--1);
+  color: var(--muted);
   text-decoration: none;
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: var(--radius) var(--radius) 0 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 .skill-tabs a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
 }
 .skill-tabs a[aria-current] {
-  background: var(--surface);
-  box-shadow: inset 0 -3px 0 var(--xp);
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--xp) 45%, var(--line));
+  box-shadow: inset 0 -2px 0 var(--xp), var(--shadow-sm);
 }
-/* Four tabs do not fit one row on a phone: two rows of two. */
+/* Four tabs on narrow phones: clean 2x2 grid. */
 @media (max-width: 36rem) {
   .skill-tabs ul {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
     gap: 0.25rem;
-  }
-  .skill-tabs li {
-    flex: 1 1 calc(50% - 0.25rem);
-    max-width: none;
   }
   .skill-tabs a {
     min-height: 2.5rem;
-    font-size: var(--step-0);
-    border-bottom: 1px solid var(--line);
-    border-radius: var(--radius);
+    padding: 0.25rem 0.65rem;
   }
 }
 

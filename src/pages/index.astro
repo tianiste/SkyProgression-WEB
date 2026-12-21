@@ -27,13 +27,17 @@ const menu = [
 <Base>
   <section class="hero">
     <div class="intro">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Hypixel SkyBlock · Live profile checks</p>
       <h1>SkyBlock guides and player lookup</h1>
       <p class="lead">Mining, foraging and fishing guides checked against your profile.</p>
       <LookupBox />
     </div>
 
     <nav class="chest" aria-labelledby="chest-title">
-      <p class="chest-title" id="chest-title">SkyProgression Menu</p>
+      <div class="chest-head">
+        <p class="chest-title" id="chest-title">SkyProgression Menu</p>
+        <span class="chest-hint">Hover for details</span>
+      </div>
       <ul>
         {
           menu.map((m) => (
@@ -72,38 +76,70 @@ const menu = [
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 31rem);
-    gap: 2rem 3rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+    gap: 2.25rem 3.25rem;
     align-items: center;
-    padding: 0.5rem 0 2rem;
-    border-bottom: 1px solid var(--line);
+    padding: 1.25rem 0 2.75rem;
+    border-bottom: 1px solid var(--elev-border);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.85rem;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    border: 1px solid var(--elev-border);
+    border-radius: 999px;
+  }
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--xp);
+    box-shadow: 0 0 8px var(--xp);
   }
   .hero h1 {
-    margin-bottom: 0.4em;
+    margin-bottom: 0.45em;
   }
   .hero .lead {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.6rem;
   }
 
-  /* A chest inventory in the site's slate: a raised panel of item slots. */
+  /* Refined launcher panel: clean game-inspired tiles without heavy nested icon boxes. */
   .chest {
-    background: var(--surface);
-    border: 2px solid var(--line);
-    box-shadow:
-      inset 3px 3px 0 var(--slot-light),
-      inset -3px -3px 0 var(--slot-dark);
-    padding: 0.7rem 1rem 1rem;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 94%, transparent), color-mix(in srgb, var(--bg) 90%, var(--surface)));
+    border: 1px solid var(--elev-border);
+    border-radius: calc(var(--radius) + 6px);
+    box-shadow: inset 0 1px 0 var(--elev-highlight), var(--shadow-md);
+    padding: 1rem 1.1rem 1.1rem;
+  }
+  .chest-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
   }
   .chest-title {
     font-family: var(--font-pixel);
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     color: var(--text);
-    margin: 0 0 0.5rem;
+    margin: 0;
+  }
+  .chest-hint {
+    font-size: 0.75rem;
+    color: var(--muted);
   }
   .chest ul {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
+    gap: 0.5rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -115,48 +151,60 @@ const menu = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    gap: 0.35rem;
+    gap: 0.4rem;
+    padding: 0.75rem 0.4rem 0.65rem;
     text-decoration: none;
     color: var(--text);
+    background: color-mix(in srgb, var(--bg) 52%, transparent);
+    border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+    border-radius: calc(var(--radius) + 2px);
+    transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
   }
-  /* The same sunken slot as item icons elsewhere on the site. Hovering lights it up. */
   .cell {
     display: grid;
     place-items: center;
-    width: 100%;
-    height: 5rem;
-    background: var(--slot-bg);
-    box-shadow:
-      inset 3px 3px 0 var(--slot-dark),
-      inset -3px -3px 0 var(--slot-light);
+    width: 3.25rem;
+    height: 3.25rem;
+    background: transparent;
+    transition: transform 150ms ease;
+  }
+  .chest a:hover,
+  .chest a:focus-visible {
+    background: color-mix(in srgb, var(--surface-2) 85%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--line));
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.22), inset 0 1px 0 var(--elev-highlight);
+    transform: translateY(-2px);
   }
   .chest a:hover .cell,
   .chest a:focus-visible .cell {
-    background: var(--surface-2);
+    transform: scale(1.06);
   }
   .chest a:hover .name {
     color: var(--accent);
   }
   .name {
-    font-size: var(--step--1);
+    font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.2;
-    margin-bottom: 0.35rem;
+    margin: 0;
     text-align: center;
+    transition: color 140ms ease;
   }
 
-  /* The item tooltip. Hover or keyboard focus only; phones go straight to the page. */
+  /* Floating item tooltip. */
   .tip {
     position: absolute;
     left: 50%;
-    top: 3.75rem;
-    z-index: 5;
+    top: calc(100% + 0.5rem);
+    z-index: 15;
     display: grid;
     gap: 0.35rem;
-    width: 15rem;
-    padding: 0.6rem 0.75rem;
-    background: var(--bg);
-    border: 2px solid var(--accent-deep);
+    width: 15.5rem;
+    padding: 0.7rem 0.85rem;
+    background: color-mix(in srgb, var(--bg) 96%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+    border-radius: calc(var(--radius) + 2px);
+    box-shadow: var(--shadow-md);
     color: var(--muted);
     font-size: 0.8125rem;
     line-height: 1.45;
@@ -232,11 +280,15 @@ const menu = [
     margin: 1rem 0 0;
   }
   .mod {
-    margin-top: 2.5rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--line);
+    margin-top: 3rem;
+    padding: 1.4rem 1.6rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--bg) 88%, var(--surface)));
+    border: 1px solid var(--elev-border);
+    border-left: 3px solid var(--accent);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: inset 0 1px 0 var(--elev-highlight), var(--shadow-sm);
   }
   .mod h2 {
-    margin-top: 1rem;
+    margin-top: 0;
   }
 </style>
