@@ -425,7 +425,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
     }
     .toc {
       position: sticky;
-      top: 1.5rem;
+      top: calc(var(--header-h) + 1rem);
       align-self: start;
     }
   }
@@ -473,7 +473,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
   }
   .toc-mobile {
     position: sticky;
-    top: 0;
+    top: var(--header-h);
     z-index: 10;
     margin: 0 0 2rem;
     border: 1px solid var(--line);
@@ -547,7 +547,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
   @media (max-width: 999px) {
     section[id],
     .prose :global(h2) {
-      scroll-margin-top: 4rem;
+      scroll-margin-top: 3.5rem;
     }
   }
   .with-icon {
@@ -669,7 +669,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
     font-size: var(--step--1);
   }
   .callout-notes li {
-    scroll-margin-top: 4rem;
+    scroll-margin-top: 1rem;
   }
   .callout-notes li:target {
     color: var(--text);
