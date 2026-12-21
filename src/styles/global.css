@@ -960,3 +960,43 @@ button:not(:disabled):active,
     block-size: auto;
   }
 }
+
+/* The sliding highlight behind the current skill tab (see src/lib/skill-pill.ts). */
+.skill-tabs {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.skill-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--xp) 45%, var(--line));
+  border-radius: var(--pill);
+  box-shadow: inset 0 -2px 0 var(--xp), var(--shadow-sm);
+  transition: transform 460ms var(--ease-out), width 460ms var(--ease-out), height 460ms var(--ease-out);
+}
+.skill-tabs.has-pill a[aria-current] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.skill-tabs.has-pill a:hover:not([aria-current]) {
+  background: transparent;
+}
+.skill-tabs a {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 36rem) {
+  .skill-tabs {
+    width: 100%;
+  }
+  .skill-tabs ul,
+  .skill-pill {
+    border-radius: 1.5rem;
+  }
+}

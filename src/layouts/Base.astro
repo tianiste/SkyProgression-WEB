@@ -172,6 +172,9 @@ const page = (href: string) => (current(href) ? "page" : undefined);
       })();
     </script>
     <script>
+      import "../lib/skill-pill";
+    </script>
+    <script>
       import { NAME_EVENT, rememberedName } from "../lib/me";
 
       const link = document.querySelector<HTMLAnchorElement>("[data-me]")!;
