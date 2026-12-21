@@ -701,6 +701,11 @@
    "size": 32,
    "source": "head"
   },
+  "BLADE_OIL": {
+   "file": "hypixel/blade_oil.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "BLAZEN_SPHERE": {
    "file": "items/blazen_sphere.png",
    "size": 16,
@@ -780,6 +785,11 @@
    "file": "heads/blood_god_sigil.png",
    "size": 32,
    "source": "head"
+  },
+  "BLOOD_INJECTOR": {
+   "file": "hypixel/blood_injector.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "BLOOMING_THORNS": {
    "file": "hypixel/blooming_thorns.png",
@@ -1381,6 +1391,16 @@
    "size": 16,
    "source": "hypixel"
   },
+  "CHALLENGE_ROD": {
+   "file": "items/challenge_rod.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "CHAMP_ROD": {
+   "file": "items/champ_rod.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "CHARLIE_TROUSERS": {
    "file": "vanilla/charlie_trousers.png",
    "size": 16,
@@ -1466,6 +1486,11 @@
    "size": 16,
    "source": "minecraft"
   },
+  "COAL_BLOCK": {
+   "file": "vanilla/coal_block.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "COBBLESTONE": {
    "file": "vanilla/cobblestone.png",
    "size": 16,
@@ -1480,6 +1505,11 @@
    "file": "heads/combo_mania_talisman.png",
    "size": 32,
    "source": "head"
+  },
+  "COMMON_HOOK": {
+   "file": "items/common_hook.png",
+   "size": 16,
+   "source": "furfsky"
   },
   "COMPASS_TALISMAN": {
    "file": "minecraft/item_compass_16.png",
@@ -1496,10 +1526,40 @@
    "size": 16,
    "source": "hypixel"
   },
+  "CONTROL_SWITCH": {
+   "file": "items/control_switch.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "COPPER_ARTIFACT": {
    "file": "heads/copper_artifact.png",
    "size": 32,
    "source": "head"
+  },
+  "COPPER_BOOTS": {
+   "file": "vanilla/copper_boots.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "COPPER_CHESTPLATE": {
+   "file": "vanilla/copper_chestplate.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "COPPER_HELMET": {
+   "file": "vanilla/copper_helmet.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "COPPER_LEGGINGS": {
+   "file": "vanilla/copper_leggings.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "COPPER_PICKAXE": {
+   "file": "vanilla/copper_pickaxe.png",
+   "size": 16,
+   "source": "minecraft"
   },
   "COPPER_RING": {
    "file": "heads/copper_ring.png",
@@ -1595,6 +1655,11 @@
    "file": "items/cropie_talisman.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "CROSSGUARD_POLISH": {
+   "file": "hypixel/crossguard_polish.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "CROWN_OF_AVARICE": {
    "file": "items/crown_of_avarice.png",
@@ -1791,6 +1856,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "DIAMOND_BLOCK": {
+   "file": "vanilla/diamond_block.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "DIAMOND_BONZO_HEAD": {
    "file": "heads/diamond_bonzo_head.png",
    "size": 32,
@@ -1805,6 +1875,11 @@
    "file": "vanilla/diamond_chestplate.png",
    "size": 16,
    "source": "minecraft"
+  },
+  "DIAMOND_FLESH": {
+   "file": "hypixel/diamond_flesh.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "DIAMOND_HELMET": {
    "file": "vanilla/diamond_helmet.png",
@@ -2111,6 +2186,11 @@
    "size": 16,
    "source": "minecraft"
   },
+  "ELECTRON_TRANSMITTER": {
+   "file": "items/electron_transmitter.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "ELEGANT_TUXEDO_BOOTS": {
    "file": "items/elegant_tuxedo_boots.png",
    "size": 16,
@@ -2226,8 +2306,28 @@
    "size": 16,
    "source": "minecraft"
   },
+  "ENCHANTED_COAL": {
+   "file": "vanilla/enchanted_coal.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "ENCHANTED_COAL_BLOCK": {
+   "file": "vanilla/enchanted_coal_block.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "ENCHANTED_COBBLESTONE": {
    "file": "vanilla/enchanted_cobblestone.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "ENCHANTED_DIAMOND": {
+   "file": "vanilla/enchanted_diamond.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "ENCHANTED_DIAMOND_BLOCK": {
+   "file": "vanilla/enchanted_diamond_block.png",
    "size": 16,
    "source": "minecraft"
   },
@@ -2251,6 +2351,16 @@
    "size": 16,
    "source": "minecraft"
   },
+  "ENCHANTED_GLOWSTONE_DUST": {
+   "file": "vanilla/enchanted_glowstone_dust.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "ENCHANTED_GOLD": {
+   "file": "vanilla/enchanted_gold.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "ENCHANTED_GOLD_BLOCK": {
    "file": "vanilla/enchanted_gold_block.png",
    "size": 16,
@@ -2258,6 +2368,11 @@
   },
   "ENCHANTED_HARD_STONE": {
    "file": "vanilla/enchanted_hard_stone.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "ENCHANTED_IRON": {
+   "file": "vanilla/enchanted_iron.png",
    "size": 16,
    "source": "minecraft"
   },
@@ -2276,6 +2391,11 @@
    "size": 16,
    "source": "minecraft"
   },
+  "ENCHANTED_LAVA_BUCKET": {
+   "file": "vanilla/enchanted_lava_bucket.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "ENCHANTED_MITHRIL": {
    "file": "items/enchanted_mithril.png",
    "size": 16,
@@ -2286,8 +2406,33 @@
    "size": 16,
    "source": "furfsky"
   },
+  "ENCHANTED_REDSTONE_BLOCK": {
+   "file": "vanilla/enchanted_redstone_block.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "ENCHANTED_RED_SAND": {
+   "file": "vanilla/enchanted_red_sand.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "ENCHANTED_RED_SAND_CUBE": {
    "file": "items/enchanted_red_sand_cube.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "ENCHANTED_SULPHUR": {
+   "file": "items/enchanted_sulphur.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "ENCHANTED_SULPHUR_CUBE": {
+   "file": "items/enchanted_sulphur_cube.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "ENCHANTED_TITANIUM": {
+   "file": "items/enchanted_titanium.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -2355,6 +2500,11 @@
    "file": "minecraft/block_end_stone.png",
    "size": 16,
    "source": "minecraft"
+  },
+  "ENDLESS_BUSHEL": {
+   "file": "hypixel/endless_bushel.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "ENDSTONE_GEODE": {
    "file": "items/endstone_geode.png",
@@ -2931,6 +3081,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "FLAMES": {
+   "file": "items/flames.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "FLAME_BREAKER_BOOTS": {
    "file": "items/flame_breaker_boots.png",
    "size": 16,
@@ -3206,6 +3361,11 @@
    "size": 32,
    "source": "head"
   },
+  "FTX_3070": {
+   "file": "items/ftx_3070.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "FUEL_TANK": {
    "file": "items/fuel_tank.png",
    "size": 16,
@@ -3346,6 +3506,16 @@
    "size": 16,
    "source": "furfsky"
   },
+  "GIANT_DOLPHIN_CHARM": {
+   "file": "hypixel/giant_dolphin_charm.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "GIANT_FISHING_ROD": {
+   "file": "items/giant_fishing_rod.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "GIANT_SLOTH_CLAW": {
    "file": "hypixel/giant_sloth_claw.png",
    "size": 16,
@@ -3476,6 +3646,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "GLOWSTONE_DUST": {
+   "file": "vanilla/glowstone_dust.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "GLOWSTONE_GAUNTLET": {
    "file": "items/glowstone_gauntlet.png",
    "size": 16,
@@ -3565,6 +3740,11 @@
    "file": "items/golden_plate.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "GOLD_BLOCK": {
+   "file": "vanilla/gold_block.png",
+   "size": 16,
+   "source": "minecraft"
   },
   "GOLD_BONZO_HEAD": {
    "file": "heads/gold_bonzo_head.png",
@@ -3686,6 +3866,11 @@
    "size": 32,
    "source": "head"
   },
+  "GORDIAN_KNOT": {
+   "file": "hypixel/gordian_knot.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "GRANDMAS_KNITTING_NEEDLE": {
    "file": "vanilla/grandmas_knitting_needle.png",
    "size": 16,
@@ -3806,6 +3991,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "GUARDIAN_SPIRIT_STONE": {
+   "file": "hypixel/guardian_spirit_stone.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "GUNTHER_SNEAKERS": {
    "file": "vanilla/gunther_sneakers.png",
    "size": 16,
@@ -3898,6 +4088,11 @@
   },
   "HEAT_CHESTPLATE": {
    "file": "items/heat_chestplate.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "HEAT_CORE": {
+   "file": "items/heat_core.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -4026,6 +4221,11 @@
    "size": 32,
    "source": "head"
   },
+  "HIGH_CLASS_ARCHFIEND_HELMET": {
+   "file": "heads/high_class_archfiend_helmet.png",
+   "size": 32,
+   "source": "head"
+  },
   "HOCUS_POCUS_CIPHER": {
    "file": "heads/hocus_pocus_cipher.png",
    "size": 32,
@@ -4106,10 +4306,20 @@
    "size": 16,
    "source": "hypixel"
   },
+  "HOTSPOT_HOOK": {
+   "file": "items/hotspot_hook.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "HOTSPOT_RING": {
    "file": "hypixel/hotspot_ring.png",
    "size": 16,
    "source": "hypixel"
+  },
+  "HOTSPOT_SINKER": {
+   "file": "items/hotspot_sinker.png",
+   "size": 16,
+   "source": "furfsky"
   },
   "HOTSPOT_TALISMAN": {
    "file": "hypixel/hotspot_talisman.png",
@@ -4376,6 +4586,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "INFERNO_ROD": {
+   "file": "items/inferno_rod.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "INFINIPOT": {
    "file": "hypixel/infinipot.png",
    "size": 16,
@@ -4511,6 +4726,11 @@
    "size": 32,
    "source": "head"
   },
+  "JUNK_SINKER": {
+   "file": "items/junk_sinker.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "JUNK_TALISMAN": {
    "file": "heads/junk_talisman.png",
    "size": 32,
@@ -4601,6 +4821,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "LAPIS_BLOCK": {
+   "file": "vanilla/lapis_block.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "LAPIS_CRYSTAL": {
    "file": "items/lapis_crystal.png",
    "size": 16,
@@ -4610,6 +4835,11 @@
    "file": "items/lapis_pickaxe.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "LARGE_DOLPHIN_CHARM": {
+   "file": "hypixel/large_dolphin_charm.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "LARGE_FISH_BOWL": {
    "file": "items/large_fish_bowl.png",
@@ -4686,6 +4916,11 @@
    "size": 16,
    "source": "hypixel"
   },
+  "LEGEND_ROD": {
+   "file": "items/legend_rod.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "LEGGINGS_OF_THE_COVEN": {
    "file": "vanilla/leggings_of_the_coven.png",
    "size": 16,
@@ -4705,6 +4940,11 @@
    "file": "vanilla/lively_sepulture_chestplate.png",
    "size": 16,
    "source": "minecraft"
+  },
+  "LIVING_ALLOY": {
+   "file": "hypixel/living_alloy.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "LOTUS_BELT": {
    "file": "items/lotus_belt.png",
@@ -4730,6 +4970,11 @@
    "file": "items/lotus_necklace.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "LOTUS_SINKER": {
+   "file": "hypixel/lotus_sinker.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "LUCKY_DICE": {
    "file": "items/lucky_dice.png",
@@ -4796,6 +5041,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "MAGMA_BUCKET": {
+   "file": "items/magma_bucket.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "MAGMA_CORE": {
    "file": "hypixel/magma_core.png",
    "size": 16,
@@ -4838,6 +5088,11 @@
   },
   "MAGMA_NECKLACE": {
    "file": "items/magma_necklace.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "MAGMA_ROD": {
+   "file": "items/magma_rod.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -4898,6 +5153,11 @@
   },
   "MARSHROOM": {
    "file": "hypixel/marshroom.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "MASSIVE_DOLPHIN_CHARM": {
+   "file": "hypixel/massive_dolphin_charm.png",
    "size": 16,
    "source": "hypixel"
   },
@@ -4975,6 +5235,11 @@
    "file": "items/mastiff_leggings.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "MEDIUM_DOLPHIN_CHARM": {
+   "file": "hypixel/medium_dolphin_charm.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "MEDIUM_FISH_BOWL": {
    "file": "items/medium_fish_bowl.png",
@@ -5556,6 +5821,11 @@
    "size": 32,
    "source": "head"
   },
+  "ORE_LASER": {
+   "file": "hypixel/ore_laser.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "ORGAN_DONOR_ARTIFACT": {
    "file": "heads/organ_donor_artifact.png",
    "size": 32,
@@ -5598,6 +5868,11 @@
   },
   "OXIDIZED_POCKET_LIGHTNING_ROD": {
    "file": "hypixel/oxidized_pocket_lightning_rod.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "OXIDIZING_SUBSTANCE": {
+   "file": "hypixel/oxidizing_substance.png",
    "size": 16,
    "source": "hypixel"
   },
@@ -6481,6 +6756,11 @@
    "size": 32,
    "source": "head"
   },
+  "PHANTOM_HOOK": {
+   "file": "items/phantom_hook.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "PHD_GRIMOIRE": {
    "file": "heads/phd_grimoire.png",
    "size": 32,
@@ -6521,6 +6801,11 @@
    "size": 32,
    "source": "head"
   },
+  "PLASMA_BUCKET": {
+   "file": "items/plasma_bucket.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "POCKET_ESPRESSO_MACHINE": {
    "file": "items/pocket_espresso_machine.png",
    "size": 16,
@@ -6538,6 +6823,11 @@
   },
   "POLARVOID_BOOK": {
    "file": "items/polarvoid_book.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "POLISHED_TOPAZ_ROD": {
+   "file": "items/polished_topaz_rod.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -6726,6 +7016,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "PUDDLE_JUMPER_HOOK": {
+   "file": "hypixel/puddle_jumper_hook.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "PUFFERFISH_HAT": {
    "file": "heads/pufferfish_hat.png",
    "size": 32,
@@ -6895,6 +7190,11 @@
    "file": "items/recombobulator_3000.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "REDSTONE_REPULSOR": {
+   "file": "hypixel/redstone_repulsor.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "RED_CLAW_ARTIFACT": {
    "file": "items/red_claw_artifact.png",
@@ -7086,6 +7386,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "ROBOTRON_REFLECTOR": {
+   "file": "items/robotron_reflector.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "ROCK_CANDY": {
    "file": "items/rock_candy.png",
    "size": 16,
@@ -7221,6 +7526,11 @@
    "size": 16,
    "source": "hypixel"
   },
+  "RUBY_CRYSTAL": {
+   "file": "hypixel/ruby_crystal.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "RUBY_POLISHED_DRILL_ENGINE": {
    "file": "items/ruby_polished_drill_engine.png",
    "size": 16,
@@ -7335,6 +7645,11 @@
    "file": "items/sapphire_cloak.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "SAPPHIRE_CRYSTAL": {
+   "file": "hypixel/sapphire_crystal.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "SAPPHIRE_POLISHED_DRILL_ENGINE": {
    "file": "items/sapphire_polished_drill_engine.png",
@@ -7616,6 +7931,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "SHREDDED_LINE": {
+   "file": "items/shredded_line.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "SHRIVELED_BRACELET": {
    "file": "hypixel/shriveled_bracelet.png",
    "size": 16,
@@ -7781,15 +8101,30 @@
    "size": 16,
    "source": "hypixel"
   },
+  "SLIMERALD": {
+   "file": "hypixel/slimerald.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "SLIME_HAT": {
    "file": "heads/slime_hat.png",
    "size": 32,
    "source": "head"
   },
+  "SLUDGE_JUICE": {
+   "file": "items/sludge_juice.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "SLUG_BOOTS": {
    "file": "items/slug_boots.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "SMALL_DOLPHIN_CHARM": {
+   "file": "hypixel/small_dolphin_charm.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "SMALL_FISH_BOWL": {
    "file": "items/small_fish_bowl.png",
@@ -8091,8 +8426,33 @@
    "size": 32,
    "source": "head"
   },
+  "SPARE_WOOD_PICKAXE": {
+   "file": "vanilla/spare_wood_pickaxe.png",
+   "size": 16,
+   "source": "minecraft"
+  },
   "SPARKLING_AMULET": {
    "file": "hypixel/sparkling_amulet.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "SPECKLED_BELT": {
+   "file": "hypixel/speckled_belt.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "SPECKLED_CLOAK": {
+   "file": "hypixel/speckled_cloak.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "SPECKLED_GAUNTLET": {
+   "file": "hypixel/speckled_gauntlet.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "SPECKLED_NECKLACE": {
+   "file": "hypixel/speckled_necklace.png",
    "size": 16,
    "source": "hypixel"
   },
@@ -8113,6 +8473,11 @@
   },
   "SPEEDSTER_LEGGINGS": {
    "file": "items/speedster_leggings.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "SPEEDY_LINE": {
+   "file": "items/speedy_line.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -8376,6 +8741,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "STARRED_ANNIHILATION_CLOAK": {
+   "file": "hypixel/starred_annihilation_cloak.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "STARRED_BONE_NECKLACE": {
    "file": "items/starred_bone_necklace.png",
    "size": 16,
@@ -8383,6 +8753,66 @@
   },
   "STARRED_BONZO_MASK": {
    "file": "heads/starred_bonzo_mask.png",
+   "size": 32,
+   "source": "head"
+  },
+  "STARRED_FINAL_DESTINATION_BOOTS": {
+   "file": "vanilla/starred_final_destination_boots.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_FINAL_DESTINATION_CHESTPLATE": {
+   "file": "vanilla/starred_final_destination_chestplate.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_FINAL_DESTINATION_HELMET": {
+   "file": "heads/starred_final_destination_helmet.png",
+   "size": 32,
+   "source": "head"
+  },
+  "STARRED_FINAL_DESTINATION_LEGGINGS": {
+   "file": "vanilla/starred_final_destination_leggings.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_PRIMORDIAL_BOOTS": {
+   "file": "vanilla/starred_primordial_boots.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_PRIMORDIAL_CHESTPLATE": {
+   "file": "vanilla/starred_primordial_chestplate.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_PRIMORDIAL_HELMET": {
+   "file": "heads/starred_primordial_helmet.png",
+   "size": 32,
+   "source": "head"
+  },
+  "STARRED_PRIMORDIAL_LEGGINGS": {
+   "file": "vanilla/starred_primordial_leggings.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_REAPER_BOOTS": {
+   "file": "vanilla/starred_reaper_boots.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_REAPER_CHESTPLATE": {
+   "file": "vanilla/starred_reaper_chestplate.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_REAPER_LEGGINGS": {
+   "file": "vanilla/starred_reaper_leggings.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_REAPER_MASK": {
+   "file": "heads/starred_reaper_mask.png",
    "size": 32,
    "source": "head"
   },
@@ -8416,8 +8846,48 @@
    "size": 32,
    "source": "head"
   },
+  "STARRED_THE_PRIMORDIAL": {
+   "file": "hypixel/starred_the_primordial.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "STARRED_THORNS_BOOTS": {
    "file": "items/starred_thorns_boots.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "STARRED_VENGEFUL_MONARCH_GLOVES": {
+   "file": "hypixel/starred_vengeful_monarch_gloves.png",
+   "size": 16,
+   "source": "hypixel"
+  },
+  "STARRED_WARDEN_HELMET": {
+   "file": "heads/starred_warden_helmet.png",
+   "size": 32,
+   "source": "head"
+  },
+  "STARRED_WOLFHOUND_BOOTS": {
+   "file": "vanilla/starred_wolfhound_boots.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_WOLFHOUND_CHESTPLATE": {
+   "file": "vanilla/starred_wolfhound_chestplate.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARRED_WOLFHOUND_HELMET": {
+   "file": "heads/starred_wolfhound_helmet.png",
+   "size": 32,
+   "source": "head"
+  },
+  "STARRED_WOLFHOUND_LEGGINGS": {
+   "file": "vanilla/starred_wolfhound_leggings.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "STARTER_LAVA_ROD": {
+   "file": "items/starter_lava_rod.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -8450,6 +8920,11 @@
    "file": "vanilla/stick.png",
    "size": 16,
    "source": "minecraft"
+  },
+  "STINGY_SINKER": {
+   "file": "items/stingy_sinker.png",
+   "size": 16,
+   "source": "furfsky"
   },
   "STONE_CHESTPLATE": {
    "file": "items/stone_chestplate.png",
@@ -8491,6 +8966,11 @@
    "size": 32,
    "source": "head"
   },
+  "SULPHUR_ORE": {
+   "file": "items/sulphur_ore.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "SUNFLOWER_BUTTER": {
    "file": "hypixel/sunflower_butter.png",
    "size": 16,
@@ -8528,6 +9008,11 @@
   },
   "SUPERIOR_DRAGON_LEGGINGS": {
    "file": "items/superior_dragon_leggings.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "SUPERLITE_MOTOR": {
+   "file": "items/superlite_motor.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -8578,6 +9063,11 @@
   },
   "SYNTHESIZER_V3": {
    "file": "items/synthesizer_v3.png",
+   "size": 16,
+   "source": "furfsky"
+  },
+  "SYNTHETIC_HEART": {
+   "file": "items/synthetic_heart.png",
    "size": 16,
    "source": "furfsky"
   },
@@ -8831,6 +9321,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "TITANIUM_ORE": {
+   "file": "items/titanium_ore.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "TITANIUM_PICKAXE": {
    "file": "items/titanium_pickaxe.png",
    "size": 16,
@@ -8876,6 +9371,11 @@
    "size": 16,
    "source": "minecraft"
   },
+  "TITAN_LINE": {
+   "file": "items/titan_line.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "TOIL_LOG": {
    "file": "items/toil_log.png",
    "size": 16,
@@ -8916,6 +9416,11 @@
    "size": 16,
    "source": "furfsky"
   },
+  "TREASURE_HOOK": {
+   "file": "items/treasure_hook.png",
+   "size": 16,
+   "source": "furfsky"
+  },
   "TREASURE_RING": {
    "file": "items/treasure_ring.png",
    "size": 16,
@@ -8930,6 +9435,11 @@
    "file": "items/treasurite.png",
    "size": 16,
    "source": "furfsky"
+  },
+  "TROPHY_LINE": {
+   "file": "hypixel/trophy_line.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "TUNGSTEN": {
    "file": "items/tungsten.png",
@@ -9081,6 +9591,11 @@
    "size": 16,
    "source": "minecraft"
   },
+  "VENGEFUL_MONARCH_GLOVES": {
+   "file": "hypixel/vengeful_monarch_gloves.png",
+   "size": 16,
+   "source": "hypixel"
+  },
   "VERMIN_BELT": {
    "file": "hypixel/vermin_belt.png",
    "size": 16,
@@ -9155,6 +9670,11 @@
    "file": "heads/watcher_eye.png",
    "size": 32,
    "source": "head"
+  },
+  "WATERMENS_ENCYCLOPEDIA": {
+   "file": "hypixel/watermens_encyclopedia.png",
+   "size": 16,
+   "source": "hypixel"
   },
   "WATER_HYDRA_HEAD": {
    "file": "heads/water_hydra_head.png",
@@ -9370,6 +9890,26 @@
    "file": "heads/wizard_face.png",
    "size": 32,
    "source": "head"
+  },
+  "WOLFHOUND_BOOTS": {
+   "file": "vanilla/wolfhound_boots.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "WOLFHOUND_CHESTPLATE": {
+   "file": "vanilla/wolfhound_chestplate.png",
+   "size": 16,
+   "source": "minecraft"
+  },
+  "WOLFHOUND_HELMET": {
+   "file": "heads/wolfhound_helmet.png",
+   "size": 32,
+   "source": "head"
+  },
+  "WOLFHOUND_LEGGINGS": {
+   "file": "vanilla/wolfhound_leggings.png",
+   "size": 16,
+   "source": "minecraft"
   },
   "WOLF_ARTIFACT": {
    "file": "hypixel/wolf_artifact.png",
