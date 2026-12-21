@@ -67,7 +67,9 @@
   --space: 1rem;
   --page: 72rem;
   --measure: 44rem;
-  --radius: 6px;
+  --radius: 10px;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --pill: 999px;
   --header-h: 4rem;
 }
@@ -837,5 +839,124 @@ a.estimate:hover {
 @media (max-width: 720px) {
   :root {
     --header-h: 0px;
+  }
+}
+
+/*
+ * Shape and motion, after Apple's interface language: continuous ("squircle") corners where the browser supports
+ * corner-shape, and short springy transitions. Every transition and animation is switched off under
+ * prefers-reduced-motion by the rule above.
+ */
+@supports (corner-shape: squircle) {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+  }
+  /* Real circles stay circles. */
+  .dot,
+  .info summary,
+  .cell.ability,
+  .cell.selected .glyph,
+  .hcell .glyph.ability {
+    corner-shape: round;
+  }
+}
+/* An icon plate scales its corners with its size, like an app icon. */
+.slot {
+  border-radius: 27%;
+}
+.slot.lg {
+  border-radius: 24%;
+}
+
+/* Pages cross-fade instead of flashing; the header stays put. */
+@view-transition {
+  navigation: auto;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Content eases in once per page load. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+main {
+  animation: rise 480ms var(--ease-out) both;
+}
+
+/* Press: controls sink slightly and spring back. */
+a,
+button,
+summary,
+.slot {
+  transition-timing-function: var(--ease-out);
+}
+button:not(:disabled):active,
+.skill-tabs a:active,
+.chest a:active,
+.nav-drop summary:active,
+.category li:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+.skill-tabs a,
+.category li,
+.chest a,
+.lookup-row button {
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: 320ms;
+  transition-timing-function: var(--ease-spring);
+}
+.category li:hover .slot {
+  transform: scale(1.08);
+}
+.category li .slot {
+  transition: transform 320ms var(--ease-spring);
+}
+.chest a:hover,
+.chest a:focus-visible {
+  transition-duration: 220ms;
+}
+
+/* Menus and disclosures open with a soft scale and fade; <details> content slides open where supported. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nav-drop[open] ul {
+  transform-origin: 20% 0;
+  animation: pop 220ms var(--ease-out) both;
+}
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 320ms var(--ease-out), content-visibility 320ms var(--ease-out) allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
   }
 }
