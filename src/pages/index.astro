@@ -27,7 +27,10 @@ const menu = [
 <Base>
   <section class="hero">
     <div class="intro">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Hypixel SkyBlock · Live profile checks</p>
+      <p class="eyebrow">
+        <span class="xpbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span><b>Hypixel SkyBlock</b> · live profile checks</span>
+      </p>
       <h1>SkyBlock guides and player lookup</h1>
       <p class="lead">Mining, foraging and fishing guides checked against your profile.</p>
       <LookupBox />
@@ -82,27 +85,56 @@ const menu = [
     padding: 1.25rem 0 2.75rem;
     border-bottom: 1px solid var(--elev-border);
   }
+  /* The logo's XP bar as a status mark: five pixel segments that fill in on load, then the plain-spoken label. */
   .eyebrow {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 0.85rem;
-    padding: 0.25rem 0.7rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    gap: 0.7rem;
+    margin: 0 0 0.9rem;
+    font-size: var(--step--1);
     color: var(--muted);
-    background: color-mix(in srgb, var(--surface) 85%, transparent);
-    border: 1px solid var(--elev-border);
-    border-radius: 999px;
   }
-  .eyebrow .dot {
-    width: 7px;
+  .eyebrow b {
+    color: var(--text);
+    font-weight: 650;
+  }
+  .xpbar {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    background: var(--slot-bg);
+    border: 1px solid var(--elev-border);
+    border-radius: 0;
+    corner-shape: round;
+  }
+  .xpbar i {
+    width: 9px;
     height: 7px;
-    border-radius: 50%;
-    background: var(--xp);
-    box-shadow: 0 0 8px var(--xp);
+    background: color-mix(in srgb, var(--line) 70%, transparent);
+    border-radius: 0;
+    corner-shape: round;
+    animation: xp-fill 420ms var(--ease-out) both;
+    animation-delay: calc(var(--n) * 90ms + 250ms);
+  }
+  .xpbar i:nth-child(1) { --n: 0; }
+  .xpbar i:nth-child(2) { --n: 1; }
+  .xpbar i:nth-child(3) { --n: 2; }
+  .xpbar i:nth-child(4) { --n: 3; }
+  .xpbar i:nth-child(5) { --n: 4; }
+  .xpbar i:nth-child(-n + 3) {
+    --lit: 1;
+  }
+  @keyframes xp-fill {
+    from {
+      background: color-mix(in srgb, var(--line) 70%, transparent);
+    }
+    to {
+      background: var(--seg, color-mix(in srgb, var(--line) 70%, transparent));
+    }
+  }
+  .xpbar i:nth-child(-n + 3) {
+    --seg: var(--xp);
+    box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.22), 0 0 8px -2px var(--xp);
   }
   .hero h1 {
     margin-bottom: 0.45em;

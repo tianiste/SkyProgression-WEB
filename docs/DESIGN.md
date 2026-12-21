@@ -63,6 +63,8 @@ Find sidebar. A new sticky element or anchor target must use it, or it will hide
 
 ## Home menu
 
+Above the home heading sits a small status mark: the logo's XP bar as five pixel segments (three lit XP green, filled in one by one on load) and a plain label, "Hypixel SkyBlock · live profile checks". It is square-cornered on purpose, so it reads as part of the pixel art and not as a generic rounded badge.
+
 Beside the intro and player lookup, every page of the site is an item in a chest menu: a frosted panel of icon tiles,
 four across, each with its name under it. Hover or keyboard focus opens an item tooltip with one line about the page;
 below 480 px the tooltips are off and a tap opens the page.
