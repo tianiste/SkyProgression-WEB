@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14",
+ "generatedAt": "2026-12-21",
  "sources": [
   "Hypixel items resource",
   "NotEnoughUpdates-REPO (families, recipes)"
@@ -4778,7 +4778,7 @@
    "id": "SCAVENGER_TALISMAN",
    "name": "Scavenger Talisman",
    "rarity": "COMMON",
-   "obtain": "Purchased from the Adventurer.",
+   "obtain": "Recipe unlocked from Gold Ingot V.",
    "requirement": "Gold Ingot V",
    "recipes": [
     {
