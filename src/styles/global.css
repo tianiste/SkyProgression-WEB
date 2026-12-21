@@ -32,8 +32,14 @@
   --grid-line: rgb(255 255 255 / 0.035);
   /* Inventory slot behind icons: a sunken square like Minecraft's item slots. */
   --slot-bg: #171920;
-  --slot-dark: rgb(0 0 0 / 0.55);
-  --slot-light: rgb(255 255 255 / 0.09);
+  --slot-dark: rgb(0 0 0 / 0.45);
+  --slot-light: rgb(255 255 255 / 0.06);
+  --elev-border: color-mix(in srgb, var(--line) 75%, transparent);
+  --elev-highlight: rgb(255 255 255 / 0.045);
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.22);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.34);
+  --glow-accent: rgb(79 227 236 / 0.14);
+  --glow-xp: rgb(142 240 74 / 0.12);
   --stone: #4d5263;
   /* Hypixel stat and rarity colours, used for icons. */
   --stat-gold: #ffaa00;
@@ -43,8 +49,8 @@
   --stat-aqua: #55ffff;
   --r-common: #e6e8ef;
   --r-uncommon: #55ff55;
-  --r-rare: #5577ff;
-  --r-epic: #c040ff;
+  --r-rare: #7ea1ff;
+  --r-epic: #d782ff;
   --r-legendary: #ffaa00;
 
   --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -61,7 +67,11 @@
   --space: 1rem;
   --page: 72rem;
   --measure: 44rem;
-  --radius: 4px;
+  --radius: 10px;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pill: 999px;
+  --header-h: 4rem;
 }
 
 @media (prefers-color-scheme: light) {
@@ -85,8 +95,14 @@
     --core: #b23a33;
     --grid-line: rgb(28 30 38 / 0.04);
     --slot-bg: #dde1e8;
-    --slot-dark: rgb(28 30 38 / 0.24);
+    --slot-dark: rgb(28 30 38 / 0.14);
     --slot-light: #ffffff;
+    --elev-border: color-mix(in srgb, var(--line) 85%, transparent);
+    --elev-highlight: rgb(255 255 255 / 0.7);
+    --shadow-sm: 0 2px 8px rgb(28 30 38 / 0.06);
+    --shadow-md: 0 10px 28px rgb(28 30 38 / 0.1);
+    --glow-accent: rgb(11 111 120 / 0.08);
+    --glow-xp: rgb(47 122 22 / 0.07);
     --stone: #aeb5c2;
     --stat-gold: #b06f00;
     --stat-purple: #8a2bb0;
@@ -120,8 +136,14 @@
   --core: #b23a33;
   --grid-line: rgb(28 30 38 / 0.04);
   --slot-bg: #dde1e8;
-  --slot-dark: rgb(28 30 38 / 0.24);
+  --slot-dark: rgb(28 30 38 / 0.14);
   --slot-light: #ffffff;
+  --elev-border: color-mix(in srgb, var(--line) 85%, transparent);
+  --elev-highlight: rgb(255 255 255 / 0.7);
+  --shadow-sm: 0 2px 8px rgb(28 30 38 / 0.06);
+  --shadow-md: 0 10px 28px rgb(28 30 38 / 0.1);
+  --glow-accent: rgb(11 111 120 / 0.08);
+  --glow-xp: rgb(47 122 22 / 0.07);
   --stone: #aeb5c2;
   --stat-gold: #b06f00;
   --stat-purple: #8a2bb0;
@@ -142,6 +164,8 @@
 }
 
 html {
+  /* The header sticks, so anchor jumps and focus must clear it. */
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -149,10 +173,14 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  /* The banner's faint 16 px grid, one logo pixel per cell. */
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+  /* Subtle atmospheric glow over the faint 16 px grid. */
+  background-image:
+    radial-gradient(60rem 28rem at 15% -6rem, var(--glow-accent), transparent 70%),
+    radial-gradient(48rem 24rem at 85% -8rem, var(--glow-xp), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
   color: var(--text);
   font: 400 var(--step-0) / 1.6 var(--font-text);
   font-variant-numeric: tabular-nums;
@@ -312,17 +340,22 @@ img {
 .table td {
   text-align: left;
   vertical-align: top;
-  padding: 0.55rem 0.75rem 0.55rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.75rem 0.65rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
 }
 .table th {
   font-weight: 650;
-  font-size: var(--step--1);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--muted);
-  border-bottom: 2px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.table tbody tr {
+  transition: background-color 140ms ease;
 }
 .table tbody tr:hover {
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
 }
 .table td.num,
 .table th.num {
@@ -366,9 +399,9 @@ img {
   display: inline-block;
   font-size: 0.8125rem;
   line-height: 1.4;
-  padding: 0 0.4em;
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  padding: 0 0.65em;
+  border: 1px solid var(--elev-border);
+  border-radius: var(--pill);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -381,20 +414,24 @@ img {
   border-color: currentColor;
 }
 
-/* An icon set in an inventory slot. Padding is a quarter of a 16 px pixel grid so textures stay on whole pixels. */
+/* Icon container: a soft glass plate, the same material as the hero pill, so empty and loading slots stay visible. */
 .slot {
   display: inline-grid;
   place-items: center;
   flex: none;
-  padding: 4px;
-  background: var(--slot-bg);
-  box-shadow:
-    inset 2px 2px 0 var(--slot-dark),
-    inset -2px -2px 0 var(--slot-light);
+  padding: 3px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border: 1px solid var(--elev-border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 var(--elev-highlight);
   line-height: 0;
 }
 .slot.lg {
-  padding: 8px;
+  padding: 10px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--slot-bg));
+  border: 1px solid var(--elev-border);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: inset 0 1px 0 var(--elev-highlight), var(--shadow-sm);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -549,27 +586,36 @@ img {
   font: inherit;
   color: var(--text);
   background: var(--bg);
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.lookup-row input:focus,
+.lookup-who select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .lookup-row input {
   flex: 1;
   min-width: 0;
-  padding: 0.5rem 0.7rem;
+  padding: 0.5rem 0.75rem;
 }
 .lookup-row button {
   font: inherit;
   font-weight: 600;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 1rem;
   color: var(--accent-ink);
   background: var(--accent);
   border: 0;
   border-radius: var(--radius);
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 140ms ease, transform 140ms ease;
 }
 .lookup-row button:hover {
   background: var(--accent-hover);
+  transform: translateY(-1px);
 }
 .lookup-row button:disabled {
   background: var(--surface-2);
@@ -694,61 +740,62 @@ img {
   margin: 0 0 0.5rem;
 }
 
-/* Skill tabs: the top level of the guide list and the player pages, larger than the pages inside a skill. */
+/* Skill tabs: refined segmented pill bar with borderless icons and clean active state. */
 .skill-tabs {
-  margin: 1.5rem 0 1rem;
+  margin: 1.5rem 0 1.25rem;
 }
 .skill-tabs ul {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 0.5rem;
-  border-bottom: 2px solid var(--line);
+  padding: 0.3rem;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border: 1px solid var(--elev-border);
+  border-radius: var(--pill);
+  box-shadow: inset 0 1px 0 var(--elev-highlight);
 }
 .skill-tabs li {
-  flex: 1 1 0;
+  flex: 0 0 auto;
   min-width: 0;
-  max-width: 13rem;
 }
 .skill-tabs a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.25rem 0.5rem;
-  font-weight: 650;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.15rem;
+  font-weight: 600;
   font-size: var(--step-0);
-  color: var(--text);
+  color: var(--muted);
   text-decoration: none;
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: var(--radius) var(--radius) 0 0;
+  border: 1px solid transparent;
+  border-radius: var(--pill);
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 .skill-tabs a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
 }
 .skill-tabs a[aria-current] {
-  background: var(--surface);
-  box-shadow: inset 0 -3px 0 var(--xp);
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--xp) 45%, var(--line));
+  box-shadow: inset 0 -2px 0 var(--xp), var(--shadow-sm);
 }
-/* Four tabs do not fit one row on a phone: two rows of two. */
+/* Four tabs on narrow phones: clean 2x2 grid. */
 @media (max-width: 36rem) {
   .skill-tabs ul {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
     gap: 0.25rem;
   }
-  .skill-tabs li {
-    flex: 1 1 calc(50% - 0.25rem);
-    max-width: none;
-  }
   .skill-tabs a {
-    min-height: 2.5rem;
-    font-size: var(--step-0);
-    border-bottom: 1px solid var(--line);
-    border-radius: var(--radius);
+    min-height: 2.75rem;
+    padding: 0.25rem 0.65rem;
   }
 }
 
@@ -786,4 +833,170 @@ img {
 a.estimate:hover {
   color: var(--accent);
   border-color: currentColor;
+}
+
+/* The header only sticks from 720 px up; on phones it scrolls away, so nothing needs to clear it. */
+@media (max-width: 720px) {
+  :root {
+    --header-h: 0px;
+  }
+}
+
+/*
+ * Shape and motion, after Apple's interface language: continuous ("squircle") corners where the browser supports
+ * corner-shape, and short springy transitions. Every transition and animation is switched off under
+ * prefers-reduced-motion by the rule above.
+ */
+@supports (corner-shape: squircle) {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+  }
+  /* Real circles stay circles. */
+  .dot,
+  .info summary,
+  .cell.ability,
+  .cell.selected .glyph,
+  .hcell .glyph.ability {
+    corner-shape: round;
+  }
+}
+/* An icon plate scales its corners with its size, like an app icon. */
+.slot {
+  border-radius: 27%;
+}
+.slot.lg {
+  border-radius: 24%;
+}
+
+/* Pages cross-fade instead of flashing; the header stays put. */
+@view-transition {
+  navigation: auto;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Content eases in once per page load. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+main {
+  animation: rise 480ms var(--ease-out) both;
+}
+
+/* Press: controls sink slightly and spring back. */
+a,
+button,
+summary,
+.slot {
+  transition-timing-function: var(--ease-out);
+}
+button:not(:disabled):active,
+.skill-tabs a:active,
+.chest a:active,
+.nav-drop summary:active,
+.category li:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+.skill-tabs a,
+.category li,
+.chest a,
+.lookup-row button {
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: 320ms;
+  transition-timing-function: var(--ease-spring);
+}
+.category li:hover .slot {
+  transform: scale(1.08);
+}
+.category li .slot {
+  transition: transform 320ms var(--ease-spring);
+}
+.chest a:hover,
+.chest a:focus-visible {
+  transition-duration: 220ms;
+}
+
+/* Menus and disclosures open with a soft scale and fade; <details> content slides open where supported. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nav-drop[open] ul {
+  transform-origin: 20% 0;
+  animation: pop 220ms var(--ease-out) both;
+}
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 320ms var(--ease-out), content-visibility 320ms var(--ease-out) allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* The sliding highlight behind the current skill tab (see src/lib/skill-pill.ts). */
+.skill-tabs {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.skill-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--xp) 45%, var(--line));
+  border-radius: var(--pill);
+  box-shadow: inset 0 -2px 0 var(--xp), var(--shadow-sm);
+  transition: transform 460ms var(--ease-out), width 460ms var(--ease-out), height 460ms var(--ease-out);
+}
+.skill-tabs.has-pill a[aria-current] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.skill-tabs.has-pill a:hover:not([aria-current]) {
+  background: transparent;
+}
+.skill-tabs a {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 36rem) {
+  .skill-tabs {
+    width: 100%;
+  }
+  .skill-tabs ul,
+  .skill-pill {
+    border-radius: 1.5rem;
+  }
 }

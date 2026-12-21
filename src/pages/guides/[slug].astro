@@ -170,7 +170,8 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
 
       {g.stages.length > 0 && <UpgradePath stages={g.stages} requirements={reqs} />}
 
-      <div class:list={["gear-hotm", { solo: !hasHotm }]}>
+      {(hasHotm || gear.length > 0) && (
+        <div class:list={["gear-hotm", { solo: !hasHotm || gear.length === 0 }]}>
         {
           hasHotm && (            <section id="hotm" class="hotm-col" aria-labelledby="hotm-title" data-progress-scope>
               <h2 id="hotm-title">Heart of the Mountain <span class="section-progress" data-progress hidden /></h2>
@@ -259,7 +260,8 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
             ))
           }
         </section>}
-      </div>
+        </div>
+      )}
 
       {
         attributeReqs.length > 0 && (
@@ -423,7 +425,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
     }
     .toc {
       position: sticky;
-      top: 1.5rem;
+      top: calc(var(--header-h) + 1rem);
       align-self: start;
     }
   }
@@ -471,7 +473,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
   }
   .toc-mobile {
     position: sticky;
-    top: 0;
+    top: var(--header-h);
     z-index: 10;
     margin: 0 0 2rem;
     border: 1px solid var(--line);
@@ -545,7 +547,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
   @media (max-width: 999px) {
     section[id],
     .prose :global(h2) {
-      scroll-margin-top: 4rem;
+      scroll-margin-top: 3.5rem;
     }
   }
   .with-icon {
@@ -667,7 +669,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
     font-size: var(--step--1);
   }
   .callout-notes li {
-    scroll-margin-top: 4rem;
+    scroll-margin-top: 1rem;
   }
   .callout-notes li:target {
     color: var(--text);
@@ -679,24 +681,19 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
     gap: 0 2.5rem;
   }
   @media (min-width: 1100px) {
-    .gear-hotm {
+    .gear-hotm:not(.solo) {
       grid-template-columns: minmax(0, 1fr) 17.5rem;
     }
-    .gear-hotm > #gear {
+    .gear-hotm:not(.solo) > #gear {
       grid-column: 1;
       grid-row: 1;
     }
-    .gear-hotm > .hotm-col {
+    .gear-hotm:not(.solo) > .hotm-col {
       grid-column: 2;
       grid-row: 1;
     }
-    .hotm-col h2 {
+    .gear-hotm:not(.solo) .hotm-col h2 {
       font-size: var(--step-2);
-    }
-  }
-  @media (min-width: 1100px) {
-    .gear-hotm.solo {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
   .hotf-trees {
