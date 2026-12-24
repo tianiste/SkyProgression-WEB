@@ -14,8 +14,8 @@ blocks:
   - "Mycelium and Red Sand: strength 0.5, no Breaking Power listed; instamined at any normal Mining Speed"
   - "Highest Mining Fortune for the setup: 1,522 with Block Fortune (1,497 without the Magic 8 Ball roll)"
 rates:
-  - { label: Mycelium, value: about 4.6M per hour, note: "About 29,000 Enchanted Mycelium; about 29,700 holding W with A or D." }
-  - { label: Red Sand, value: about 4.8M per hour, note: "About 30,000 Enchanted Red Sand; about 30,700 holding W with A or D." }
+  - { label: Mycelium, value: about 4.6M per hour, note: "About 29,000 Enchanted Mycelium; about 29,700 holding W with A or D.", live: { items: [{ id: MYCEL, qty: 4600000 }] } }
+  - { label: Red Sand, value: about 4.8M per hour, note: "About 30,000 Enchanted Red Sand; about 30,700 holding W with A or D.", live: { items: [{ id: "SAND:1", qty: 4800000 }] } }
 ratesMeasured: Player-reported figures, not measured by SkyProgression.
 hotm:
   - label: HOTM tree (shared block tree)

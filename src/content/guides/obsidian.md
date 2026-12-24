@@ -14,7 +14,7 @@ blocks:
   - "Obsidian: Breaking Power 4, strength 500"
   - "4 ticks above 3,333 Mining Speed; instamine above 30,000 (60 × strength)"
 rates:
-  - { label: Obsidian, value: about 3.5M per hour, note: "About 21,875 Enchanted Obsidian." }
+  - { label: Obsidian, value: about 3.5M per hour, note: "About 21,875 Enchanted Obsidian.", live: { items: [{ id: OBSIDIAN, qty: 3500000 }] } }
 ratesMeasured: Player-reported figure with high Magical Power, not measured by SkyProgression. Crafting Null Ovoids from the Obsidian can add profit.
 hotm:
   - label: HOTM tree
@@ -99,6 +99,7 @@ requirements:
 | 1 (instamine) | 30,000 |
 
 - Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum unless instamined.
+- Since 11 November 2026, time spent on a block after it breaks carries over to the next block, capped by ping ([patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/November_11)). Real rates can sit a little above what whole ticks give.
 - Obsidian uses the 60 × strength instamine rule, like ores and gemstones (wiki Block Strength).
 - Instamining needs Mining Speed Boost plus the speed sources in the setup list (Haste, Speed relics, Will-o'-wisp).
 

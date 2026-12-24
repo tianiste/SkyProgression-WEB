@@ -1001,3 +1001,54 @@ button:not(:disabled):active,
     border-radius: 1.5rem;
   }
 }
+
+/* Guide rates priced live, and the lookup's "Do next" list. */
+.live {
+  display: block;
+  color: var(--gold);
+}
+.live[hidden],
+.live-controls[hidden] {
+  display: none;
+}
+.live-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step--1);
+}
+.live-controls select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.5rem;
+}
+.next-up h3 {
+  font-size: var(--step-0);
+  margin: 0.75rem 0 0.35rem;
+}
+.next-up ol {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+.next-up li {
+  margin: 0.2rem 0;
+}
+.hide-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  font-size: var(--step--1);
+}
+article[data-hide-done] [data-requirement][data-state="owned"] {
+  display: none;
+}
+.tree-progress {
+  font-size: var(--step--1);
+  font-weight: 650;
+  margin: 0.5rem 0 0;
+}

@@ -7,15 +7,14 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block and pet data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-08
+updated: 2026-12-24
 where: Pure Diamond veins in the Dwarven Mines, linked by Etherwarp.
 blocks:
   - "Pure Diamond: Breaking Power 3, strength 600"
   - "4 ticks above 4,000 Mining Speed; instamine above 36,000 (60 × strength)"
   - "Highest Mining Fortune: 1,878 with 110 Ore Fortune and no temporary buffs; 1,953 with Filet O' Fortune, a Cacao Truffle and the Magic 8 Ball"
 rates:
-  - { label: Diamond, value: about 4M to 6.5M per hour }
-  - { label: Coins, value: about 32M to 52M per hour }
+  - { label: Diamond, value: about 4M to 6.5M per hour, note: "Reported before 0.28. Pure Diamond now drops 4 instead of 5, so the coins below use four fifths of it.", live: { items: [{ id: DIAMOND, qty: [3200000, 5200000] }] } }
 ratesMeasured: Player-reported range with Maniac Miner, not measured by SkyProgression. Setup chosen to also work on Ironman profiles.
 hotm:
   - label: Max Spread and Fortune
@@ -81,6 +80,7 @@ requirements:
 | 1 (instamine) | 36,000 |
 
 - Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum unless instamined.
+- Since 11 November 2026, time spent on a block after it breaks carries over to the next block, capped by ping ([patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/November_11)). Real rates can sit a little above what whole ticks give.
 
 ## Route
 
@@ -110,6 +110,10 @@ requirements:
 - Scatha: 125 base Mining Fortune ([Scatha](https://hypixelskyblock.minecraft.wiki/w/Scatha_Pet)).
 - Bal: 100 base Mining Fortune. Since patch 0.27 (4 Aug 2026) it no longer lowers pickaxe ability cooldown ([Bal](https://hypixelskyblock.minecraft.wiki/w/Bal_Pet)).
 - Pet items: Quick Claw, or Hephaestus Relic (+50% base stats, so it raises Scatha's Fortune) ([Quick Claw](https://hypixelskyblock.minecraft.wiki/w/Quick_Claw), [Hephaestus Relic](https://hypixelskyblock.minecraft.wiki/w/Hephaestus_Relic)). Minos Relic boosts combat stats only since patch 0.24.1 ([Minos Relic](https://hypixelskyblock.minecraft.wiki/w/Minos_Relic)).
+
+## Updates since the guide
+
+- 8 December 2026: Pure Diamond drops 4, down from 5 ([0.28 patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8)). The reported Diamond per hour is from before that.
 
 ## Sources
 

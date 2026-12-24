@@ -16,13 +16,25 @@ blocks:
   - "Brown terracotta: 2 Umber"
   - "Terracotta, and cobblestone with its slabs and stairs: 1 Umber or Tungsten"
 rates:
-  - label: Refined metal
-    value: Refined Umber or Tungsten price ÷ 160 × enchanted metal per hour
-  - label: Keys
+  - label: Refined Umber
+    value: Refined Umber price ÷ 160 × enchanted metal per hour
+    live: { per: per enchanted metal, items: [{ id: REFINED_UMBER, qty: 0.00625 }] }
+  - label: Refined Tungsten
+    value: Refined Tungsten price ÷ 160 × enchanted metal per hour
+    live: { per: per enchanted metal, items: [{ id: REFINED_TUNGSTEN, qty: 0.00625 }] }
+  - label: Umber keys
     value: (key price − Bejeweled Handle price) ÷ 192 × enchanted metal per hour
-  - label: Plates
+    live: { per: per enchanted metal, items: [{ id: UMBER_KEY, qty: 0.005208333333333333 }, { id: BEJEWELED_HANDLE, qty: -0.005208333333333333 }] }
+  - label: Tungsten keys
+    value: (key price − Bejeweled Handle price) ÷ 192 × enchanted metal per hour
+    live: { per: per enchanted metal, items: [{ id: TUNGSTEN_KEY, qty: 0.005208333333333333 }, { id: BEJEWELED_HANDLE, qty: -0.005208333333333333 }] }
+  - label: Umber plates
     value: (plate price − Glacite Amalgamation price) ÷ 640 × enchanted metal per hour
-ratesMeasured: Coins-per-hour formulas, not measured rates. Mithril is left out because forging it rarely pays.
+    live: { per: per enchanted metal, items: [{ id: UMBER_PLATE, qty: 0.0015625 }, { id: GLACITE_AMALGAMATION, qty: -0.0015625 }] }
+  - label: Tungsten plates
+    value: (plate price − Glacite Amalgamation price) ÷ 640 × enchanted metal per hour
+    live: { per: per enchanted metal, items: [{ id: TUNGSTEN_PLATE, qty: 0.0015625 }, { id: GLACITE_AMALGAMATION, qty: -0.0015625 }] }
+ratesMeasured: Coins-per-hour formulas, not measured rates. The live figure is what one Enchanted Umber or Tungsten mined is worth once forged; forge time and slots are not counted. Mithril is left out because forging it rarely pays.
 hotm:
   - label: Minimum
     hotm: 10
@@ -170,6 +182,7 @@ requirements:
 | Glacite | 6,000 | 40,000 |
 
 - Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum.
+- Since 11 November 2026, time spent on a block after it breaks carries over to the next block, capped by ping ([patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/November_11)). Real rates can sit a little above what whole ticks give.
 - The wiki notes the Glacite Tunnels do not follow vanilla-like block hardness for every block.
 
 ## Which blocks

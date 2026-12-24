@@ -118,6 +118,16 @@ export const hotmPreset = z.strictObject({
 /** A short badge beside one fact or rate that is old or disagrees with another page, explained under the box. */
 export const callout = z.strictObject({ label: z.string().max(24), note: z.string() });
 
+/** What a rate is worth: the items (ids, or the cheapest of several) and how many, priced live (src/lib/sell.ts). */
+export const live = z.strictObject({
+  /** What the quantities are per, after "coins"; per hour when missing. */
+  per: z.string().optional(),
+  items: z.array(z.strictObject({
+    id: z.union([hypixelId, z.array(hypixelId).min(1)]),
+    qty: z.union([z.number(), z.tuple([z.number(), z.number()])]),
+  })).min(1),
+});
+
 export const guideSchema = z.strictObject({
   title: z.string(),
   /** Matches the mod's MiningMethod names when the mod covers the method. */
@@ -130,7 +140,7 @@ export const guideSchema = z.strictObject({
   updated: z.coerce.date(),
   where: z.string(),
   blocks: z.array(z.union([z.string(), z.strictObject({ text: z.string(), callout })])).default([]),
-  rates: z.array(z.strictObject({ label: z.string(), value: z.string(), note: z.string().optional(), callout: callout.optional() })).default([]),
+  rates: z.array(z.strictObject({ label: z.string(), value: z.string(), note: z.string().optional(), callout: callout.optional(), live: live.optional() })).default([]),
   ratesMeasured: z.string().optional(),
   /**
    * Dated notices shown at the top: "outdated" when the author marked the source thread outdated, "stale" when a later

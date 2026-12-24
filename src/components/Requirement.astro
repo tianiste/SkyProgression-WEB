@@ -28,11 +28,11 @@ const notes = mods.filter(({ m }) => m.kind === "note").map(({ m }) => modifierT
 const options = r.kind === "any_of" ? r.options : [];
 ---
 
-<li class="req" data-requirement={r.id} data-tier={r.tier}>
+<li class="req" id={`req-${r.id}`} data-requirement={r.id} data-tier={r.tier} data-priority={r.priority}>
   <span class="box" data-box aria-hidden="true"></span>
   <span class="slot"><Icon icon={requirementIcon(r, rarityOf)} size={32} class="main" /></span>
   <div class="body">
-    <span class="name">{title(r, attributeNames)}</span>
+    <span class="name" data-name>{title(r, attributeNames)}</span>
     {r.priority === "optional" && <span class="tag">optional</span>}
     {showTier && r.tier && <span class={`tag ${r.tier}`}>{r.tier}</span>}
     {

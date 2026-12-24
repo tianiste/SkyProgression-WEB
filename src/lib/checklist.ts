@@ -30,6 +30,8 @@ export interface Answer {
   fetchedAt: string;
   api: { inventory: boolean; vault: boolean; collections: boolean; skills: boolean };
   results: Result[];
+  /** The HOTM tree tiles' own results, kept out of the guide's counts. */
+  tree: Result[];
 }
 
 const LABEL: Record<State, string> = {
@@ -50,12 +52,20 @@ export async function requestChecklist(guide: string, player: string, profile = 
     const r = await fetch(`/guides/${guide}.json`, { signal });
     requirements.set(guide, ((await r.json()) as { requirements: unknown[] }).requirements);
   }
+  // The page's HOTM trees are checked in the same request: one entry per tile the tree takes.
+  const tiles = [...document.querySelectorAll<HTMLElement>("figure.hotm [data-perk]")].map((el) => ({
+    id: el.getAttribute("popovertarget")!,
+    kind: "hotm",
+    perk: el.dataset.perk,
+    ...(el.dataset.target === "max" ? {} : { level: Number(el.dataset.target) }),
+  }));
+  const tileIds = new Set(tiles.map((t) => t.id));
   let response: Response;
   try {
     response = await fetch(`${SITE.api}/checklist`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ign: player, profile, requirements: requirements.get(guide) }),
+      body: JSON.stringify({ ign: player, profile, requirements: [...requirements.get(guide)!, ...tiles] }),
       signal,
     });
   } catch (e) {
@@ -66,7 +76,27 @@ export async function requestChecklist(guide: string, player: string, profile = 
   const body = (await response.json().catch(() => ({}))) as Partial<Answer> & { error?: string; code?: string };
   if (!response.ok) throw lookupError(response.status, body.code, body.error, player, NOT_AVAILABLE);
   rememberName(body.player);
-  return body as Answer;
+  const all = body.results ?? [];
+  return { ...body, results: all.filter((r) => !tileIds.has(r.id)), tree: all.filter((r) => tileIds.has(r.id)) } as Answer;
+}
+
+export interface Next { id: string; name: string; state: "partial" | "missing"; detail: string }
+
+/** What to get next: the budget setup before the max one, required before recommended, started before not started. */
+export function nextUp(results: Result[], limit = 5): Next[] {
+  const rank: Record<string, number> = { required: 0, recommended: 1 };
+  return results
+    .flatMap((r, order) => {
+      if (r.state !== "partial" && r.state !== "missing") return [];
+      const row = document.querySelector<HTMLElement>(`[data-requirement="${CSS.escape(r.id)}"]`);
+      const name = row?.querySelector("[data-name]")?.textContent?.trim();
+      if (!row || !name || row.dataset.priority === "optional") return [];
+      const key = [row.dataset.tier === "max" ? 1 : 0, rank[row.dataset.priority ?? "required"] ?? 0, r.state === "partial" ? 0 : 1, order];
+      return [{ key, item: { id: r.id, name, state: r.state, detail: detail(r, row) } }];
+    })
+    .sort((a, b) => a.key.reduce((d, v, i) => d || v - b.key[i]!, 0))
+    .slice(0, limit)
+    .map((x) => x.item);
 }
 
 export interface Counts {
@@ -113,8 +143,9 @@ export function apply(a: Answer) {
       status.hidden = false;
     }
   }
+  applyTrees(a.tree);
   const bar = document.querySelector<HTMLElement>(".progress .xp span");
-  if (bar) {
+  if (bar && a.results.length > 0) {
     bar.style.width = `${progressPercent(count(a.results), a.results.length)}%`;
     bar.parentElement!.hidden = false;
   }
@@ -135,7 +166,45 @@ export function apply(a: Answer) {
   }
 }
 
+/** Each tile gets the player's level as a badge and in its popover; each tree gets its own count. */
+function applyTrees(results: Result[]) {
+  const byId = new Map(results.map((r) => [r.id, r]));
+  for (const figure of document.querySelectorAll<HTMLElement>("figure.hotm")) {
+    let done = 0;
+    let known = 0;
+    let total = 0;
+    for (const cell of figure.querySelectorAll<HTMLElement>("[data-perk]")) {
+      const id = cell.getAttribute("popovertarget")!;
+      const r = byId.get(id);
+      if (!r || r.state === "manual") continue;
+      total++;
+      if (r.state !== "unknown") known++;
+      if (r.state === "owned") done++;
+      cell.dataset.youState = r.state;
+      cell.dataset.youBadge = r.state === "owned" ? "✓" : r.state === "unknown" ? "?" : String(r.have ?? 0);
+      const text = r.state === "unknown" ? "Your level: unknown." : `Your level: ${r.have ?? 0}, the tree has ${r.need}.`;
+      const you = document.getElementById(id)?.querySelector<HTMLElement>("[data-you]");
+      if (you) {
+        you.textContent = text;
+        you.hidden = false;
+      }
+      cell.setAttribute("aria-description", text);
+    }
+    const out = figure.parentElement?.querySelector<HTMLElement>("[data-tree-progress]");
+    if (out && total > 0) {
+      out.textContent = known === 0 ? "Your tree: unknown." : `Your tree: ${done} of ${total} perks at this level. A number on a tile is your level.`;
+      out.hidden = false;
+    }
+  }
+}
+
 export function reset() {
+  for (const cell of document.querySelectorAll<HTMLElement>("figure.hotm [data-you-state]")) {
+    delete cell.dataset.youState;
+    delete cell.dataset.youBadge;
+    cell.removeAttribute("aria-description");
+  }
+  document.querySelectorAll<HTMLElement>("[data-you], [data-tree-progress]").forEach((el) => { el.hidden = true; el.textContent = ""; });
   for (const row of document.querySelectorAll<HTMLElement>("[data-requirement][data-state]")) delete row.dataset.state;
   document.querySelectorAll("[data-unmet]").forEach((el) => el.removeAttribute("data-unmet"));
   document.querySelectorAll("[data-chosen]").forEach((el) => el.removeAttribute("data-chosen"));

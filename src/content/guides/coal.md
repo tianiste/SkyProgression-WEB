@@ -8,8 +8,8 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression engine and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-08
-where: Crystal Hollows (the engine's default zone for Coal). The wiki also lists Coal Ore in the Coal Mine, Gold Mine, Gunpowder Mines and Dwarven Mines.
+updated: 2026-12-24
+where: Crystal Hollows (the engine's default zone for Coal). The wiki also lists Coal Ore in the Coal Mine, Golemforge (the former Gold Mine), Gunpowder Mines and Dwarven Mines.
 blocks:
   - "Coal Ore: Breaking Power 1, strength 30"
   - "Drop: 1 Coal; the wiki lists 4–6 in the Crystal Hollows, marked as needing confirmation"
@@ -18,9 +18,11 @@ rates:
   - label: Test profile
     value: about 3.9M Coal / hour
     note: Mining Speed 7,250, Fortune 1,767 + 100 Ore Fortune, Spread 300, 82.5% efficiency.
+    live: { items: [{ id: COAL, qty: 3900000 }] }
   - label: Assumed top setup
     value: about 8.3M Coal / hour
     note: Mining Speed above 9,001, Fortune + Ore Fortune about 2,700, Spread 400, 82.5% efficiency.
+    live: { items: [{ id: COAL, qty: 8300000 }] }
 ratesMeasured: Estimates from the SkyProgression rate model, not a measured session. Coal only; Hard Stone is not counted.
 hotm:
   - label: HOTM tree
@@ -34,6 +36,7 @@ requirements: []
 ## Mining Speed
 
 - Ticks per block = round(30 × strength ÷ Mining Speed). 4 ticks is the floor unless you instamine.
+- Since 11 November 2026, time spent on a block after it breaks carries over to the next block, capped by ping ([patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/November_11)). Real rates can sit a little above what whole ticks give.
 - Coal Ore instamines above 1,800 Mining Speed on the ground.
 - In the air, break time is ×5, so instamining needs above 9,000. Below that an airborne block takes 4 ticks.
 - Hard Stone instamines above 1,500 on the ground, 7,500 in the air.

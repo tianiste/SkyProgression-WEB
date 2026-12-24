@@ -13,8 +13,8 @@ where: The End, on a flat End Stone area.
 blocks:
   - "End Stone: Breaking Power 1, strength 30, instamine above 900 Mining Speed"
 rates:
-  - { label: End Stone, value: about 11M to 16M per hour }
-ratesMeasured: Player-reported range, not measured by SkyProgression. Coins per hour = End Stone per hour × the price you sell at.
+  - { label: End Stone, value: about 11M to 16M per hour, live: { items: [{ id: ENDER_STONE, qty: [11000000, 16000000] }] } }
+ratesMeasured: Player-reported range, not measured by SkyProgression.
 hotm:
   - label: HOTM tree (shared block tree)
     hotm: 7

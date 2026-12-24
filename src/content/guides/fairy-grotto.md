@@ -15,10 +15,10 @@ blocks:
   - "Breaking Power 7 gemstones (Amber, Jade, Sapphire, Amethyst): strength 3,000, mined around the grotto as filler"
   - "Jasper 4 ticks: above 26,667 Mining Speed (wiki strength)"
 rates:
-  - { label: Mansion, value: up to 12 Flawless Jasper and 3.1 other Flawless per hour }
-  - { label: Palace, value: up to 11 Flawless Jasper and 4.6 other Flawless per hour }
+  - { label: Mansion, value: up to 12 Flawless Jasper and 3.1 other Flawless per hour, live: { items: [{ id: FLAWLESS_JASPER_GEM, qty: 12 }, { id: [FLAWLESS_AMBER_GEM, FLAWLESS_SAPPHIRE_GEM, FLAWLESS_JADE_GEM, FLAWLESS_AMETHYST_GEM], qty: 3.1 }] } }
+  - { label: Palace, value: up to 11 Flawless Jasper and 4.6 other Flawless per hour, live: { items: [{ id: FLAWLESS_JASPER_GEM, qty: 11 }, { id: [FLAWLESS_AMBER_GEM, FLAWLESS_SAPPHIRE_GEM, FLAWLESS_JADE_GEM, FLAWLESS_AMETHYST_GEM], qty: 4.6 }] } }
   - { label: Fully in the Magma Fields, value: about ×1.15 }
-ratesMeasured: Player-calculated figures at about 65% efficiency, low lag and a grotto outside the Magma Fields; not measured by SkyProgression. Ping up to about 220 ms, TPS, griefed veins, layout and prices all move the rate.
+ratesMeasured: Player-calculated figures at about 65% efficiency, low lag and a grotto outside the Magma Fields; not measured by SkyProgression. Coins count the other gems as the cheapest of Amber, Sapphire, Jade and Amethyst. Ping up to about 220 ms, TPS, griefed veins, layout and prices all move the rate.
 hotm:
   - label: HOTM tree (shared with Magma Fields Gemstones)
     hotm: 10
@@ -146,6 +146,7 @@ requirements:
 | Amber, Jade, Sapphire, Amethyst | 3,000 | 20,000 | 5,714 |
 
 - Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum.
+- Since 11 November 2026, time spent on a block after it breaks carries over to the next block, capped by ping ([patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/November_11)). Real rates can sit a little above what whole ticks give.
 - Jasper went from 4,800 to 4,000 strength on 3 November 2026 (wiki Block Strength history).
 
 ## Grotto prep

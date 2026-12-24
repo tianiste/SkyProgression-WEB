@@ -14,8 +14,8 @@ blocks:
   - "Cobblestone: Breaking Power 1, strength 20, instamine above 600 Mining Speed"
   - "Stone: Breaking Power 1, strength 15, instamine above 450 Mining Speed"
 rates:
-  - { label: Cobblestone, value: about 13M to 16M per hour }
-ratesMeasured: Player-reported range, not measured by SkyProgression. Coins per hour = Cobblestone per hour × the price you sell at.
+  - { label: Cobblestone, value: about 13M to 16M per hour, live: { items: [{ id: COBBLESTONE, qty: [13000000, 16000000] }] } }
+ratesMeasured: Player-reported range, not measured by SkyProgression.
 hotm:
   - label: HOTM tree
     hotm: 7

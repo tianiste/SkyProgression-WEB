@@ -113,6 +113,11 @@ Borrowed from Apple's interface language, kept small. Every rule is in the "Shap
   dotted diamond-blue square. Every row also gets a status line that starts with the state in words, then what is still
   needed and where the counted copy is stored. Gear groups, tiers, HOTM and attributes show "N of M done" with a thin
   XP bar.
+- **Rates show what they are worth.** A guide rate with items gets a gold "≈ coins" line under it and one "Sell at"
+  select (instant-sell, sell offer, NPC). A price that is missing says so; it is never 0.
+- **After a check, say what is next.** A "Do next" list (budget setup first, optional items left out) links to the
+  rows, "Hide what is done" folds them away, and each HOTM tile gets a badge: a tick at the tree's level, else the
+  player's level. The page checks the remembered name by itself until "Clear" is pressed.
 - **The HOTM tree is the one bold element.** Perks are pixel tiles; state is shown by colour and shape (diamond for
   maxed, small square for bridging, ring for abilities, dashed outline for not taken), with a text list as well.
   Tapping a perk opens a popover; no script is needed.

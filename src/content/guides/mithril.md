@@ -36,6 +36,7 @@ requirements: []
 | Titanium (2,000) | 13,333 | 120,000 |
 
 - Ticks per block = round(30 × strength ÷ Mining Speed); 4 is the floor unless you instamine.
+- Since 11 November 2026, time spent on a block after it breaks carries over to the next block, capped by ping ([patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/November_11)). Real rates can sit a little above what whole ticks give.
 - Speed for n ticks: above 30 × strength ÷ (n + 0.5).
 - The wiki notes Light Blue Wool can't be instamined, even in the Crystal Hollows.
 

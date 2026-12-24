@@ -69,6 +69,14 @@ function levelText(p: Perk, s: State): string {
   return "";
 }
 
+/** The level a player needs for this tile, for the lookup: "max", a number, or nothing when the tree does not take it. */
+function target(p: Perk, s: State): string | undefined {
+  if (s === "selected" || s === "standby") return "1";
+  if (s === "max") return "max";
+  if (s === "level" || s === "bridge") return String(perks[p.id]);
+  return undefined;
+}
+
 const cells = PERKS.map((p) => ({ perk: p, state: stateOf(p), src: hotmPiece(p.id, PIECE[stateOf(p)]) }));
 const groups: State[] = ["selected", "standby", "max", "level", "bridge", "disabled"];
 const used = new Set(cells.map((c) => c.state));
@@ -95,6 +103,8 @@ const legend: { state: State; perk: string; text: string }[] = [
               class={`cell ${state}${src ? " piece" : ""}`}
               style={`grid-column:${perk.x + 1};grid-row:${perk.y + 1}`}
               popovertarget={pid}
+              data-perk={target(perk, state) === undefined ? undefined : perk.id}
+              data-target={target(perk, state)}
               aria-label={`${perk.name}: ${text}`}
               title={perk.name}
             >
@@ -103,6 +113,7 @@ const legend: { state: State; perk: string; text: string }[] = [
             <div id={pid} popover class="tip">
               <strong>{perk.name}</strong>
               <span>{`Tier ${tierOf(perk)}. ${text}.`}</span>
+              <span data-you hidden></span>
             </div>
           </>
         );
@@ -242,6 +253,45 @@ const legend: { state: State; perk: string; text: string }[] = [
   }
   .cell.disabled .glyph {
     background: linear-gradient(45deg, transparent 42%, #d4524a 42% 58%, transparent 58%);
+  }
+  /* The looked-up player's level on the tile: a tick when it matches the tree, else the level they have. */
+  .cell[data-you-state] {
+    position: relative;
+  }
+  .cell[data-you-state]::after {
+    content: attr(data-you-badge);
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    min-width: 13px;
+    height: 13px;
+    padding: 0 2px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 13px;
+    color: #1c1e26;
+    background: #ffc766;
+    pointer-events: none;
+  }
+  .cell[data-you-state="owned"]::after {
+    background: #8ef04a;
+  }
+  .cell[data-you-state="missing"]::after {
+    color: #fff;
+    background: #b3403a;
+  }
+  .cell[data-you-state="unknown"]::after {
+    color: #e6e8ef;
+    background: #3a3e4c;
+  }
+  .tip [data-you] {
+    display: block;
+    margin-top: 0.25rem;
+    font-weight: 650;
+  }
+  .tip [data-you][hidden] {
+    display: none;
   }
   .tip {
     margin: auto;

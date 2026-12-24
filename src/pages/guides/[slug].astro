@@ -17,6 +17,7 @@ import { groupIcon, guideIcon, powderIcon, shardIcon } from "../../lib/icons";
 import { CATEGORIES, skillOf } from "../../lib/categories";
 import { GEAR_GROUPS, GROUP_LABELS } from "../../lib/requirements";
 import { formatDate, formatPowder } from "../../lib/format";
+import { MODES } from "../../lib/sell";
 
 export async function getStaticPaths() {
   const guides = await getCollection("guides");
@@ -79,7 +80,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
 <Base
   title={`${g.title} guide`}
   description={g.summary}
-  lookups={reqs.length > 0}
+  lookups={reqs.length > 0 || trees.length > 0}
   ogImage={{ src: `/og/guides/${guide.id}.png`, alt: `${g.title}: a ${skill.label} guide (${category.label}) on SkyProgression` }}
 >
   <div class="layout">
@@ -105,7 +106,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
         {g.notices.map((n) => <Notice {...n} />)}
       </header>
 
-      {reqs.length > 0 && <section class="progress" aria-labelledby="progress-title">
+      {(reqs.length > 0 || trees.length > 0) && <section class="progress" aria-labelledby="progress-title">
         <h2 id="progress-title" class="visually-hidden">Check a player</h2>
         {/* Shown once a check has filled it: an empty bar before any check reads as broken. */}
         <div class="xp" aria-hidden="true" hidden><span></span></div>
@@ -152,9 +153,21 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
                         <span class="rate-label">{r.label}</span> <strong class="rate-value">{r.value}</strong>
                         {r.callout && <a class="callout" href={`#note-${noteNumber(r.callout)}`}>{r.callout.label} · note {noteNumber(r.callout)}</a>}
                         {r.note && <span class="rate-note muted small">{r.note}</span>}
+                        {r.live && (
+                          <span class="live" data-live={JSON.stringify(r.live.items)} data-per={r.live.per && ` ${r.live.per}`} hidden>
+                            <strong data-live-value></strong> <span class="muted small" data-live-detail></span>
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>}
+                  {g.rates.some((r) => r.live) && (
+                    <p class="live-controls" data-live-controls hidden>
+                      <label for="sell-mode">Sell at</label>
+                      <select id="sell-mode" data-live-mode>{MODES.map((m) => <option value={m.id}>{m.label}</option>)}</select>
+                      <span class="muted small" data-live-note aria-live="polite"></span>
+                    </p>
+                  )}
                   {g.ratesMeasured && <p class="muted small">{g.ratesMeasured}</p>}
                 </dd>
               </div>
@@ -203,6 +216,7 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
                   <p class="muted small">
                     {t.data.author && <span class="credit-line">Picture: <Credit id={t.data.author.id} />{t.data.collector && <>, via the HOTM tree guide by <Credit id={t.data.collector.id} /></>}.</span>} {t.data.note}
                   </p>
+                  <p class="tree-progress" data-tree-progress hidden />
                   <HotmTree id={t.id} label={`${t.data.title} HOTM tree`} perks={t.data.perks} ability={t.data.ability} disabled={t.data.disabled} unlocked={t.data.unlocked} />
                 </div>
               ))}
@@ -281,9 +295,9 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
                 {attributeReqs.map((r) => {
                   const a = r.kind === "attribute" ? attrById.get(r.attribute) : undefined;
                   return (
-                    <tr data-requirement={r.id} data-tier={r.tier}>
+                    <tr id={`req-${r.id}`} data-requirement={r.id} data-tier={r.tier} data-priority={r.priority}>
                       <td data-label="Attribute">
-                        <span class="attr"><span class="box" data-box aria-hidden="true" /><Icon icon={shardIcon(a?.rarity)} size={16} /><strong>{a?.name ?? (r.kind === "attribute" ? r.attribute : r.id)}</strong></span>
+                        <span class="attr"><span class="box" data-box aria-hidden="true" /><Icon icon={shardIcon(a?.rarity)} size={16} /><strong data-name>{a?.name ?? (r.kind === "attribute" ? r.attribute : r.id)}</strong></span>
                         <p class="status" data-status hidden></p>
                       </td>
                       <td data-label="Shard">{a ? `${a.shard} (${a.rarity})` : "–"}</td>
@@ -371,6 +385,9 @@ const tierCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
       <ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul>
     </aside>
   </div>
+  <script>
+    import "../../lib/live-rates";
+  </script>
   <script>
     const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a, .toc-mobile a")];
     const ids = [...new Set(links.map((a) => decodeURIComponent(a.hash.slice(1))))];

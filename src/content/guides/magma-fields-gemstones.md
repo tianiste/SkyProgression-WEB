@@ -14,12 +14,12 @@ blocks:
   - "Ruby: Breaking Power 6, strength 2,500. Amber, Sapphire, Jade, Amethyst: Breaking Power 7, strength 3,000. Topaz: Breaking Power 8, strength 3,500 (wiki)"
   - "Bal's Furnace perk: up to +3 Pristine inside the Magma Fields"
 rates:
-  - { label: Ruby, value: up to 23.5 Flawless per hour }
-  - { label: Amber, value: up to 20.1 Flawless per hour }
-  - { label: Sapphire, value: up to 20.1 Flawless per hour }
-  - { label: Jade, value: up to 20.1 Flawless per hour }
-  - { label: Amethyst, value: up to 20.1 Flawless per hour }
-  - { label: Topaz, value: up to 16.5 Flawless per hour }
+  - { label: Ruby, value: up to 23.5 Flawless per hour, live: { items: [{ id: FLAWLESS_RUBY_GEM, qty: 23.5 }] } }
+  - { label: Amber, value: up to 20.1 Flawless per hour, live: { items: [{ id: FLAWLESS_AMBER_GEM, qty: 20.1 }] } }
+  - { label: Sapphire, value: up to 20.1 Flawless per hour, live: { items: [{ id: FLAWLESS_SAPPHIRE_GEM, qty: 20.1 }] } }
+  - { label: Jade, value: up to 20.1 Flawless per hour, live: { items: [{ id: FLAWLESS_JADE_GEM, qty: 20.1 }] } }
+  - { label: Amethyst, value: up to 20.1 Flawless per hour, live: { items: [{ id: FLAWLESS_AMETHYST_GEM, qty: 20.1 }] } }
+  - { label: Topaz, value: up to 16.5 Flawless per hour, live: { items: [{ id: FLAWLESS_TOPAZ_GEM, qty: 16.5 }] } }
 ratesMeasured: Calculated with max stats at 60% block efficiency, not measured by SkyProgression. The SkyProgression engine uses the same figures as its reference.
 hotm:
   - label: Mining Speed Boost, minimum
@@ -187,6 +187,7 @@ requirements:
 | Topaz | 3,500 | 16,154 | 19,091 | 23,333 |
 
 - Ticks per block = round(30 × strength ÷ Mining Speed), 4 at minimum.
+- Since 11 November 2026, time spent on a block after it breaks carries over to the next block, capped by ping ([patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/November_11)). Real rates can sit a little above what whole ticks give.
 - Mining Speed Boost adds +300% at level 3 and +250% at level 2.
 - Ruby went from 2,300 to 2,500 strength and Topaz from 3,800 to 3,500 on 3 November 2026 (wiki Block Strength history).
 - A Royal Pendant of Divan is reported to be just enough Mining Speed for 6-tick Ruby.

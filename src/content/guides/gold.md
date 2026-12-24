@@ -8,15 +8,15 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression data and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-08
+updated: 2026-12-24
 where: Mines of Divan in the Mithril Deposits of the Crystal Hollows (located with a Wishing Compass).
 blocks:
-  - "Pure Gold: Breaking Power 3, strength 600; 5–7 Gold per block before Fortune (wiki)"
+  - "Pure Gold: Breaking Power 3, strength 600; 4 Raw Gold per block before Fortune since 0.28"
   - "4 ticks above 4,000 Mining Speed; instamine above 36,000 (60 × strength)"
   - "Gold blocks at your own height; the pillars are skipped"
   - "Instamine needs 36,001. A level 100 Goblin adds 250 (Grunt Work, on Ores) and maxed Strong Arm 500 (its hidden Pure Ore buff, capped at 500 even with the omelette), so the rest of the setup needs 35,251 during Mining Speed Boost, 8,813 before its +300%"
 rates: []
-ratesMeasured: No rate figure yet. The SkyProgression engine models Gold at 6 Gold per block before Fortune.
+ratesMeasured: No rate figure yet. The SkyProgression engine still models 6 Gold per block, from before the 8 December 2026 cut to 4.
 hotm:
   - label: Maniac Miner
     hotm: 7
@@ -128,6 +128,10 @@ requirements:
 
 - Anything not in the table is the max gear from the setup list.
 - The 4/4 Glossy setup relies on Heated: it needs a Mines of Divan inside the Magma Fields at 89 Heat or more.
+
+## Updates since the guide
+
+- 8 December 2026: Pure Gold drops 4 Raw Gold, down from 5 ([0.28 patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8)). Gold now earns less than this page was written for.
 
 ## Sources
 

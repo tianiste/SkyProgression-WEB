@@ -7,12 +7,12 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Block data }
 source: { name: SkyProgression engine and the official Hypixel SkyBlock Wiki }
-updated: 2026-12-07
+updated: 2026-12-24
 where: Royal Mines and other parts of the Dwarven Mines, the Mines of Divan in the Crystal Hollows. Pure Quartz is in the Abandoned Quarry.
 blocks:
   - "Pure Coal, Iron, Gold, Lapis, Emerald, Diamond, Quartz: strength 600"
   - "Breaking Power 3 (Pure Coal, Iron, Gold, Lapis, Diamond, Emerald, Redstone)"
-  - "Drops per block: 5 Coal, Iron, Gold, Emerald or Quartz; 9 Lapis; 5 Diamond (9 in the Obsidian Sanctuary)"
+  - "Drops per block: 4 Coal, Raw Iron, Raw Gold, Emerald, Diamond or Nether Quartz; 16–36 Lapis; 16–20 Redstone"
 ratesMeasured: No rate model for a mix of pure ores. The engine models Pure Gold on its own; see the Gold page.
 hotm:
   - label: HOTM tree
@@ -44,6 +44,11 @@ Pure ores, strength 600:
 ## Rate
 
 - Not modelled. For Pure Gold alone the engine estimates about 5.5M Gold / hour on its test profile (Mining Speed 7,250, Fortune 1,767 + 100 Ore Fortune, Spread 300, 65% efficiency). An estimate, not measured.
+
+## Updates since the guide
+
+- 8 December 2026: Pure ores drop less. Coal, Iron, Gold, Emerald, Diamond and Quartz went from 5 to 4; Lapis is now 16–36 and Redstone 16–20 ([0.28 patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8)).
+- The Gold estimate above was made with the old drops, so it is too high.
 
 ## Sources
 
