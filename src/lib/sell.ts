@@ -39,6 +39,9 @@ const FORMS: Record<string, Form[]> = {
   OBSIDIAN: forms("OBSIDIAN", 7, "Obsidian", [["ENCHANTED_OBSIDIAN", 160, 1120]]),
   MYCEL: forms("MYCEL", 5, "Mycelium", [["ENCHANTED_MYCELIUM", 160, 800], ["ENCHANTED_MYCELIUM_CUBE", 25_600, 128_000]]),
   "SAND:1": forms("SAND:1", 5, "Red Sand", [["ENCHANTED_RED_SAND", 160, 800], ["ENCHANTED_RED_SAND_CUBE", 25_600, 128_000]]),
+  FIG_LOG: forms("FIG_LOG", 8, "Fig Log", [["ENCHANTED_FIG_LOG", 160, 1280]]),
+  MANGROVE_LOG: forms("MANGROVE_LOG", 14, "Mangrove Log", [["ENCHANTED_MANGROVE_LOG", 160, 2240]]),
+  HELIX_LOG: forms("HELIX_LOG", 20, "Helix Log", [["ENCHANTED_HELIX_LOG", 160, 3200]]),
 };
 
 /** NPC prices of items sold as they are. Flawless gems: the resource's price (the Rough gem's x 512,000). */

@@ -18,7 +18,7 @@ blocks:
 rates:
   - { label: Top setups, value: "50m to 65m coins per hour", note: "logs and drops only; community estimate" }
   - { label: With pet leveling, value: "95m to 100m coins per hour", note: "about 45m pet XP per hour valued at 1 coin per XP; community estimate" }
-  - { label: Collection, value: "1.3m to 2.2m per hour", note: "depends on setup, ping and how many players share the route" }
+  - { label: Collection, value: "1.3m to 2.2m per hour", note: "depends on setup, ping and how many players share the route", live: { per: per hour from logs alone, items: [{ id: HELIX_LOG, qty: [1300000, 2200000] }] } }
 ratesMeasured: Community estimates, not measured by SkyProgression. Ping matters more than on Fig or Mangrove; above about 150, those woods are usually better.
 requirements:
   - { id: sweep-shards, tier: budget, group: attributes, kind: manual, label: All Sweep attributes maxed }

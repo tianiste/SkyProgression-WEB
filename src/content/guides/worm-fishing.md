@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Sea creature and item data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-08
+updated: 2026-12-24
 where: Any lava source in the Precursor Remnants of the Crystal Hollows, above Y 64.
 blocks:
   - "Flaming Worm: Rare, Fishing 19, weight 180; the only sea creature in this lava, so every sea creature catch is one"
@@ -73,6 +73,10 @@ Gemstone Chambers unlock slots on Armor of Divan and the Pendant of Divan. 20 fi
 - Lava rods: Topaz Rod (Fishing 19), Magma Rod (27), Inferno Rod (30), Hellfire Rod (35).
 - Double Hook Chance means more worms per cast.
 - Magmatic Ruler (Stridersurfer Shard) adds 30% damage against Magmatic mobs.
+
+## Updates since the guide
+
+- 8 December 2026: Dark Bait is now Epic Bait and Light Bait is now Legendary Bait, with new effects ([0.28 patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8)). What this page says about weight from Light or Dark Bait is out of date.
 
 ## Sources
 

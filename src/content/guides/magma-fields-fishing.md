@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Sea creature and item data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-08
+updated: 2026-12-24
 where: Magma Fields, the part of the Crystal Hollows at or below Y 64. Any lava there, with a lava rod (wiki Magma Fields, Lava Blaze).
 blocks:
   - "Sea creatures: Lava Blaze (Fishing 20) and Lava Pigman (Fishing 22), both Epic, weight 36 each, so 50% / 50%"
@@ -65,6 +65,10 @@ requirements: []
 | Dominance | Thorn | +15% damage at full health |
 | Blazing Fortune | Lava Flame | +5 Magic Find on Magmatic mobs (+10 before 0.27.3) |
 | Magic Find | Cinderbat | +5 Magic Find |
+
+## Updates since the guide
+
+- 8 December 2026: Dark Bait is now Epic Bait and Light Bait is now Legendary Bait, with new effects ([0.28 patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8)). What this page says about weight from Light or Dark Bait is out of date.
 
 ## Sources
 

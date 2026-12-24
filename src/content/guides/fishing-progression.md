@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Item and sea creature data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-07
+updated: 2026-12-24
 where: Fishing level requirements and stats for gear, in level order. Stats are per item or per full set as noted; SCC = Sea Creature Chance.
 blocks:
   - "Fishing levels give +0.1 Treasure Chance each and Health; max level 50"
@@ -81,6 +81,10 @@ Single pieces: Froggles, Silver, Golden and Diamond Froggles (Fishing 5 / 10 / 1
 | Baby Yeti (Mythic) | +50 Fishing Speed, +5 SCC | Yeti |
 | Hermit Crab (Legendary, Mythic) | +20 Fishing Speed, +2 SCC | Junker Joel |
 | Squid (Legendary) | +30 Fishing Wisdom | Great or Outstanding water treasure |
+
+## Updates since the guide
+
+- 8 December 2026: the Dolphin pet was reworked and Sea Creature milestones no longer award it, so the Dolphin row above is out of date ([0.28 patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8)).
 
 ## Sources
 

@@ -18,7 +18,7 @@ blocks:
 rates:
   - { label: Top setups, value: "50m to 55m coins per hour", note: community estimate, callout: { label: Rankings disagree, note: "The Foraging Quick Reference ranks Mangrove above Fig for profit, but the Fig page's top estimate (about 100m coins per hour) is about double this one. Neither has been measured." } }
   - { label: Starting setups, value: "about 20m coins per hour", note: community estimate }
-  - { label: Collection, value: "600k to 1.1m per hour", note: "depends on setup, ping and how many players share the trees" }
+  - { label: Collection, value: "600k to 1.1m per hour", note: "depends on setup, ping and how many players share the trees", live: { per: per hour from logs alone, items: [{ id: MANGROVE_LOG, qty: [600000, 1100000] }] } }
 ratesMeasured: Community estimates, not measured by SkyProgression. Ping above about 150 lowers rates noticeably.
 requirements:
   - { id: sweep-shards, tier: budget, group: attributes, kind: manual, label: All Sweep attributes maxed }

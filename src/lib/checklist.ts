@@ -91,7 +91,9 @@ export function nextUp(results: Result[], limit = 5): Next[] {
       const row = document.querySelector<HTMLElement>(`[data-requirement="${CSS.escape(r.id)}"]`);
       const name = row?.querySelector("[data-name]")?.textContent?.trim();
       if (!row || !name || row.dataset.priority === "optional") return [];
-      const key = [row.dataset.tier === "max" ? 1 : 0, rank[row.dataset.priority ?? "required"] ?? 0, r.state === "partial" ? 0 : 1, order];
+      // Staged guides: an earlier stage comes before anything later.
+      const stage = [...document.querySelectorAll(".stage")].indexOf(row.closest(".stage")!);
+      const key = [stage, row.dataset.tier === "max" ? 1 : 0, rank[row.dataset.priority ?? "required"] ?? 0, r.state === "partial" ? 0 : 1, order];
       return [{ key, item: { id: r.id, name, state: r.state, detail: detail(r, row) } }];
     })
     .sort((a, b) => a.key.reduce((d, v, i) => d || v - b.key[i]!, 0))

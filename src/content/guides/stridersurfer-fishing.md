@@ -7,7 +7,7 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Sea creature and item data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-08
+updated: 2026-12-24
 where: Stride-Ember Fissure, a lava pool in Moonglade Marsh, Galatea (around -673, 78, -54). Reached through Side-Ember Way from the North Wetlands or Dive-Ember Pass from the Murkwater Depths.
 blocks:
   - "Stridersurfer: Rare, Fishing 17, weight 200; the only sea creature in this pool, so every sea creature catch is one"
@@ -64,6 +64,10 @@ Its three mob types each have a damage attribute:
 | Woodland Ruler | Ent | +30% damage against Woodland mobs |
 | Dominance | Thorn | +15% damage at full health |
 | Warrior | Barbarian Duke X | +25% melee damage |
+
+## Updates since the guide
+
+- 8 December 2026: Dark Bait is now Epic Bait and Light Bait is now Legendary Bait, with new effects ([0.28 patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8)). What this page says about weight from Light or Dark Bait is out of date.
 
 ## Sources
 

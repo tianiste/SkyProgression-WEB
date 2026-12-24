@@ -16,7 +16,7 @@ blocks:
   - "Fig and Mangrove Tree Gifts share a loot table; Fig gives more gifts per hour"
 rates: []
 requirements:
-  - { id: center, group: progress, kind: hotf, perk: center_of_the_forest, level: max, label: Center of the Forest maxed }
+  - { id: center, group: progress, kind: hotf, perk: center_of_the_forest, level: 5, label: Center of the Forest maxed }
 ---
 
 ## Unlocking and levelling

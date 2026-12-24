@@ -7,11 +7,11 @@ authors:
 contributors:
   - { id: hypixel-wiki, role: Stat data }
 source: { name: Official Hypixel SkyBlock Wiki and SkyProgression data }
-updated: 2026-12-08
+updated: 2026-12-24
 where: Applies everywhere you fish. Caps and island rules are listed per stat.
 blocks:
   - "Sea Creature Chance: base 20, 100 means every catch is a sea creature; ÷4 on your Private Island and the Garden"
-  - "Fishing Speed cap: 300 by default, 200 in the Backwater Bayou, 250 in the Lotus Atoll, 350 on the Crimson Isle"
+  - "Fishing Speed cap: 300 by default, 100 in the Hub, 200 in the Backwater Bayou, 250 in the Lotus Atoll, 350 on the Crimson Isle"
   - "Double Hook Chance: base 0, max 100"
   - "Trophy Chance: capped at 150 (×2.5 on each fish's base chance)"
   - "Treasure Hook turns off Sea Creature Chance and Double Hook Chance without changing the numbers"
@@ -74,7 +74,7 @@ Chance of treasure when the catch isn't a sea creature. Base 0; Fishing levels g
 | Source | Value |
 | --- | --- |
 | Luck of the Sea | +0.5 per level (VII: 3.5) |
-| Bait | Golden 4, Treasure 2 |
+| Bait | Golden 4, Treasure 2.5 |
 | Junk Sinker | 10 in the Backwater Bayou (turns treasure into junk) |
 | Armor | Stereo Pants 1, Abyssal up to 2.5 / Diver's up to 1.5 underwater, Backwater 0.4 |
 | Attributes | Treasure Fisher 1, Bayou Treasure 1 (Backwater Bayou) |
@@ -114,6 +114,11 @@ Fishing XP × (1 + Fishing Wisdom ÷ 100). No cap given.
 | Spiked Hook | VII | +5% rod damage per level |
 | Flash (ultimate) | V | 1–5% chance to hook a fish instantly (+50% with a Mythic Flying Fish) |
 | Bobbin' Time (ultimate, armor) | V | Per fishing bobber within 30 blocks, up to 5: +1% to all fishing stats, +1 Magic Find and +1 Tracking on sea creatures (III: 0.6, IV: 0.8) |
+
+## Updates since the guide
+
+- 8 December 2026: the Hub has a Fishing Speed cap of 100, Treasure Bait gives +2.5 Treasure Chance and +25 Fishing Speed, and the Rod of the Sea line gained Treasure Chance ([0.28 patch notes](https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8)).
+- The same patch reworked the Dolphin pet; its numbers above are from before it.
 
 ## Sources
 
