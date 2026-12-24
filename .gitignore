@@ -8,3 +8,7 @@ Thumbs.db
 *.log
 lighthouse*/
 .wrangler/
+
+# Local working notes (kept on disk, not published)
+AGENTS.md
+PROGRESS.md
