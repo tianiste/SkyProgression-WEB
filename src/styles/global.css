@@ -883,14 +883,15 @@ a.estimate:hover {
   animation-timing-function: var(--ease-out);
 }
 
-/* Content eases in once per page load. */
+/*
+ * Content eases up once per page load. Movement only: Chrome does not count content painted at opacity 0 towards
+ * Largest Contentful Paint, so a fade here made the armor page's LCP wait for its island to hydrate.
+ */
 @keyframes rise {
   from {
-    opacity: 0;
     transform: translateY(10px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
